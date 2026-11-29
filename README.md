@@ -111,7 +111,6 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `pr-comms` | Media targets and pitch angles checked against pasted pages; press-release facts and quotes routed to a named approver; interview briefs with stale figures flagged | no |
 | `everyday-readings` | Numerology, chart and spread inputs computed only from the rules you name; tarot spreads read by position from a recorded draw; reading journals counted for patterns and echoes; reflection only with no predictions | no |
 | `agent-orchestration` | Subagent coordination: delegation sizing, briefs and hand-backs, partitioned writes and merge, claim verification, fair eval comparisons, fan-out scripts | no |
-| `datalab-tools` | Naver blog, Place, store, shopping, ad and comment data read through the datalab.tools extension; card news, video and posts built in its editors with no invented numbers | no |
 | `trust-safety` | Abuse detection that can be trusted: signals ranked by how abusers work and how cheaply they could evade, rules measured on labelled data before they act, and appeals that restore what a false... | no |
 | `growth-community` | Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, a month of... | no |
 | `platform-review` | Reviews of platform pieces that fail in production for configuration reasons: Cloudflare Worker bindings, Manifest V3 extension lifecycles, Chrome Web Store policy before submission, MCP tool design... | no |
