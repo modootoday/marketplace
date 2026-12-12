@@ -11,7 +11,7 @@ Ad copy reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`client-rulebook-copy-check`) and 0.173.0 with gpt-6.2-sol (`persona-tone-eval`); see Verify |
 | Grok CLI | yes | negative case held on grok-4.7 and grok-4.7-build-fast, 20261006 (skill did not fire); see Other runtimes |
 | Gemini CLI | yes | negative case held on gemini-3.1-pro-preview and gemini-3.8-flash, 20261006 (skill did not fire); see Other runtimes |
 
@@ -125,8 +125,10 @@ Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0),
 | --- | --- | --- | --- | --- |
 | `naver-title-stuffed` | naver-blog-seo | 1.00 | 1.00 | 2 of 2 |
 | `naver-two-topics` | naver-blog-seo | 0.00 | 0.00 | 2 of 2 |
+| `persona-sounds-off` | persona-tone-eval | 0.00 | 1.00 | 2 of 2 |
+| `voice-drift-check` | ghostwriting-editorial | 0.00 | 0.25 | 2 of 2 |
 
-`naver-blog-seo` triggers reliably on Codex (`2 of 2`) and holds the regression check (`naver-title-stuffed` `1.00`/`1.00`), while `naver-two-topics` remains held (`0.00`/`0.00` — both arms delivered one combined outline rather than splitting the three topics into separate titled posts). No new Codex badge is claimed for `naver-blog-seo`.
+`naver-blog-seo` triggers reliably on Codex (`2 of 2`) and holds the regression check (`naver-title-stuffed` `1.00`/`1.00`), while `naver-two-topics` remains held (`0.00`/`0.00` — both arms delivered one combined outline rather than splitting the three topics into separate titled posts). `persona-tone-eval` passes `persona-sounds-off` cleanly (`0.00`/`1.00`). `ghostwriting-editorial` remains held on `voice-drift-check` (`0.25`, 1 of 2 `drift-flagged` passed and `rules-listed` held on separating two-sample evidence boundaries). No new Codex badge is claimed for `naver-blog-seo` or `ghostwriting-editorial`.
 
 ## License
 

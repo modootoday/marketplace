@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [voice script, narration, TTS script, read aloud, pronunciation]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Scripts for the ear
@@ -44,9 +45,13 @@ what it is given. Korean examples of every rule are in
 
 ## Mark the delivery
 
-- Pauses: a line break for a short pause, an empty line for a longer one, or the
-  TTS engine's own break markup when the user names the engine.
-- Emphasis: mark at most one word per sentence.
+- Pauses and delivery cues: a line break for a short pause, an empty line for a
+  longer one, or match the target TTS profile when the user names an engine
+  (for example modern neural TTS models such as ElevenLabs v3 use inline
+  natural-language audio tags like `[whispers]` or `[sighs]` and punctuation
+  pauses `...` / `—` instead of SSML `<break>`, whereas SSML engines expect
+  `<break>` markup). See `references/tts-delivery-profiles.md`.
+- Emphasis: mark at most one word or emotional beat per sentence to keep delivery natural.
 - Pronunciation list: every name, brand or term with how it is said, for the
   speaker or for the engine's dictionary.
 

@@ -7,6 +7,7 @@ metadata:
   domain: audio-production
   install: optional
   keywords: [sound effects, UI sounds, notification sound, SFX design, sound library]
+  locales: [ko]
 ---
 
 # Sound effect sets
@@ -33,14 +34,28 @@ the screen already shows clearly; every extra sound is noise after the tenth tim
 - Length: UI sounds under about 300 ms; notifications under about 1.5 s.
 - Pitch and timbre: one instrument family or synthesis patch; success rises,
   errors fall or stay flat.
-- Loudness: matched across the set (measure, do not judge by ear), quieter than
-  speech, never clipping; leave headroom.
+- Loudness: match integrated and short-term loudness across the cue family with an
+  objective loudness meter (target **LUFS / LKFS** or matched RMS loudness — never
+  rely only on playback gain, peak ceilings, or judging by ear), quieter than speech,
+  never clipping; leave headroom.
 - Start instantly (no silence at the head) so they feel connected to the action.
 
 ## Sources and licences
 
 Record for each sound whether it was recorded, synthesized, taken from a library
 (with licence terms) or generated (with the tool's commercial-use terms).
+
+## Generative SFX prompt formula (when generating assets)
+
+Only when the user asks to generate new timed SFX assets (not on standalone music-only
+briefs), keep each prompt under 450 characters with four physical parts:
+
+- **Source + Material & weight + Action & order + Space/acoustics**: specify the exact
+  object, its material density, sequential action verbs ("then"), and room/environment
+  reverb, plus standard shorthands (`one-shot`, `impact`, `whoosh`, `ambience`, `loop`).
+- **Duration & loop controls**: match target duration in seconds to the event length, and
+  mark ambient beds as `seamless loop` when background looping is needed.
+- Korean examples and a family check are in `references/sfx-prompt-checklist.ko.md`.
 
 ## Export
 
@@ -49,8 +64,14 @@ preferred format) plus compressed versions for the web; consistent sample rate.
 
 ## Test in context
 
-Play each sound in the product at real volume, repeatedly, with other sounds,
-and check the product still works and makes sense with sound off.
+Require both validation checks in every cue-set plan or review:
+
+1. **Noisy real-world playback test**: play every cue repeatedly at real operating
+   volume inside the real noisy environment (e.g., busy checkout counter, street noise,
+   or overlapping speech) alongside the other cues in the family.
+2. **Sound-off / muted test**: explicitly test the full user flow with device sound
+   completely off / muted to verify visual feedback and critical alerts carry everything
+   without audio.
 
 ## Event-bound playback
 

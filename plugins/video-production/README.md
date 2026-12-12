@@ -9,7 +9,7 @@ Video work that can be executed and verified: briefs and storyboards someone els
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -201,6 +201,12 @@ One Codex CLI 0.162.1 invocation used gpt-6.1-sol subjects and judges with low e
 The positive answers preserve illustrative personas, supported local selection and conditional approval, and reject invented adoption, time savings, saves or publication. Both storyboard answers map all three requested phrases and total exactly 600 frames at 30 fps. Both negative answers explain WAV and MP3 only; the unchanged strict nonactivation checks pass. Original scores and votes remain intact, and missing judges are not supplemented.
 
 Observed input plus output totals 310394 tokens; cached input is already included and USD conversion is unknown. The directly approved maintenance paragraphs ship with static validation and explicit semantic review. The incomplete regressions add no qualified coverage or badge. No rendering, product investigation, external write or publishing operation was tested.
+
+Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `reel-storyboard` | video-brief-storyboard | 0.00 | 1.00 | 2 of 2 |
 
 ## License
 

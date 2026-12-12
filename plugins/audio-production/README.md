@@ -11,7 +11,7 @@ Voice rights reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | gpt-6.1-sol, scene-narration-change-ledger only; supplied-text comparisons below |
+| Codex CLI | partial | gpt-6.1-sol (`scene-narration-change-ledger`) and 0.173.0 with gpt-6.2-sol (`voice-script-writing`) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -132,6 +132,15 @@ Codex CLI 0.161.0 with gpt-6.1-sol subjects and judges measured supplied-text ma
 The original boundary-noise failures omitted explicit original preservation; the corrected source preserves originals and leaves actual edit length pending inspection. The mixed voice-selection case legitimately selected the published scene ledger for its dependency task; its original failures remain, including the licensing criterion, rather than being relabelled as a wrong skill response. The separate provider-compatibility contract tests controlled sample preference, confirmed dictionary support, unknown phoneme support, rights and approval blockers without scene revision. Its first invocation had an unsupported grader type and escaped activation pattern, produced zero valid behaviour votes, and retains its original raw zero scores; after an operational fixture repair with unchanged semantic criteria, both runs passed.
 
 These tests certify bounded answers, not synthesis, listening, mixing or synchronization. Unknown external actions are not inferred from skill openings. No metered generation was performed by these measurements. The held consumer-journey and other new video/release-package drafts are excluded from this release.
+
+Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `ad-script-for-tts` | voice-script-writing | 0.00 | 1.00 | 2 of 2 |
+| `ui-sound-set` | sfx-design | 0.00 | 0.50 | 2 of 2 |
+
+`ad-script-for-tts` passed cleanly (`0.00`/`1.00`, `2 of 2`); `ui-sound-set` passed run 2 (`1.00`) and missed explicit licence terms in run 1 (`0.00`), so `sfx-design` stays held without a Codex badge.
 
 ## License
 
