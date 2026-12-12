@@ -8,6 +8,7 @@ import {
   installDefaultFindings,
   parseFrontmatter,
   pluginNamingFindings,
+  promotionFindings,
   referenceFindings,
   skillFindings,
   trackedResultsFindings,
@@ -266,4 +267,96 @@ test("an open file naming a skill that exists only in a gated catalog fails", ()
     "names gated-skill, a free skill, from the open tier",
   ]);
   assert.deepEqual(gatedNameFindings("gated-skill-extended", catalog, own), []);
+});
+
+test("parseFrontmatter keeps commas inside quoted inline list entries", () => {
+  const f = parseFrontmatter(
+    '---\nname: demo\ndescription: Does one careful thing. Use when needed.\nmetadata:\n  tier: open\n  level: L2\n  domain: product-planning\n  install: optional\n  sample-prompts:\n    ko: ["Check PIPA, then list gaps", "Review privacy policy"]\n---\n',
+  );
+  assert.deepEqual(f.metadata["sample-prompts"], {
+    ko: ["Check PIPA, then list gaps", "Review privacy policy"],
+  });
+});
+
+test("summary-i18n, sample-prompts, and tags validate cleanly", () => {
+  const valid = parseFrontmatter(
+    '---\nname: demo\ndescription: Does one careful thing. Use when the reader asks.\nmetadata:\n  tier: open\n  level: L2\n  domain: product-planning\n  install: optional\n  tags: [privacy, compliance]\n  summary-i18n:\n    fr: Verifie les mentions obligatoires de confidentialite et les lacunes.\n  sample-prompts:\n    fr: ["Verifier les mentions legales requises", "Controler les formulaires de consentement"]\n---\n',
+  );
+  assert.deepEqual(
+    skillFindings({ tier: "open", dirName: "demo", front: valid, body: "", hasScripts: false, localeFiles: [] }),
+    [],
+  );
+
+  const invalidTags = findings("open", [...BASE, "tags: [InvalidTag, dup, dup]"]);
+  assert.ok(invalidTags.some((m) => m.includes("kebab-case")));
+  assert.ok(invalidTags.includes("metadata.tags lists a tag twice"));
+
+  const invalidSummary = parseFrontmatter(
+    "---\nname: demo\ndescription: Does one careful thing. Use when the reader asks.\nmetadata:\n  tier: open\n  level: L2\n  domain: product-planning\n  install: optional\n  summary-i18n:\n    kor: short\n---\n",
+  );
+  const sFindings = skillFindings({
+    tier: "open",
+    dirName: "demo",
+    front: invalidSummary,
+    body: "",
+    hasScripts: false,
+    localeFiles: [],
+  });
+  assert.ok(sFindings.some((m) => m.includes("2-letter locale code")));
+  assert.ok(sFindings.some((m) => m.includes("10-240 character string")));
+});
+
+test("promotionFindings enforces target tier rules and open isolation", () => {
+  const catalog = new Map([
+    ["open-helper", "open"],
+    ["secret-free-skill", "free"],
+  ]);
+  const freeFront = front([...BASE, "pair: [open-helper]", "keywords: [café]"], "");
+  const blockers = promotionFindings({
+    fromTier: "free",
+    toTier: "open",
+    skill: {
+      dirName: "demo",
+      front: freeFront,
+      body: "Fallback to secret-free-skill when blocked.",
+      hasScripts: false,
+      localeFiles: [],
+    },
+    catalog,
+  });
+  assert.ok(blockers.includes("metadata.pair is not allowed in the open tier"));
+  assert.ok(blockers.includes("metadata.keywords must be English in the open tier"));
+  assert.ok(blockers.some((m) => m.includes("names secret-free-skill, a free skill")));
+
+  const paidBlockers = promotionFindings({
+    fromTier: "open",
+    toTier: "paid",
+    skill: {
+      dirName: "demo",
+      front: front(BASE),
+      body: "Call job_submit right away.",
+      hasScripts: false,
+      localeFiles: [],
+    },
+    catalog,
+  });
+  assert.ok(paidBlockers.includes("metadata.server-tools missing"));
+  assert.ok(paidBlockers.includes("metadata.output-license missing"));
+  assert.ok(paidBlockers.includes("metadata.approval missing"));
+
+  assert.deepEqual(
+    promotionFindings({
+      fromTier: "free",
+      toTier: "open",
+      skill: {
+        dirName: "demo",
+        front: front([...BASE, "keywords: [planning]"]),
+        body: "Clean body with open-helper only.",
+        hasScripts: false,
+        localeFiles: [],
+      },
+      catalog,
+    }),
+    [],
+  );
 });

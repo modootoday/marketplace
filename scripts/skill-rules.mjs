@@ -9,16 +9,61 @@ export const SCHEMA = JSON.parse(
 const META = SCHEMA.properties.metadata;
 const RULES = SCHEMA["x-tier-rules"];
 
+function splitInlineList(inner) {
+  const items = [];
+  let current = "";
+  let quote = null;
+  let escape = false;
+  for (const ch of inner) {
+    if (escape) {
+      current += ch;
+      escape = false;
+      continue;
+    }
+    if (ch === "\\" && quote === '"') {
+      current += ch;
+      escape = true;
+      continue;
+    }
+    if (quote) {
+      if (ch === quote) quote = null;
+      current += ch;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === ",") {
+      const trimmed = current.trim();
+      if (trimmed) items.push(trimmed);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  const tail = current.trim();
+  if (tail) items.push(tail);
+  return items;
+}
+
+function unwrapQuoted(token) {
+  if (token.length >= 2 && ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'")))) {
+    return token.slice(1, -1);
+  }
+  return token;
+}
+
 function scalar(raw) {
   const value = raw.trim();
   if (value.startsWith("[") && value.endsWith("]")) {
-    return value
-      .slice(1, -1)
-      .split(",")
-      .map((item) => item.trim().replace(/^["'](.*)["']$/u, "$1"))
+    return splitInlineList(value.slice(1, -1))
+      .map(unwrapQuoted)
+      .map((item) => item.trim())
       .filter(Boolean);
   }
-  return value.replace(/^["'](.*)["']$/u, "$1");
+  return unwrapQuoted(value);
 }
 
 // The YAML subset skills use: top-level scalars, a metadata map, and one nested
@@ -163,6 +208,44 @@ export function skillFindings({ tier, dirName, front, body, hasScripts, localeFi
   const declared = [...list(m.locales)].sort().join(",");
   const present = [...new Set(localeFiles)].sort().join(",");
   if (declared !== present) add(`metadata.locales [${declared}] does not match references/*.<locale>.md [${present}]`);
+  if (m["summary-i18n"] !== undefined) {
+    if (typeof m["summary-i18n"] !== "object" || m["summary-i18n"] === null || Array.isArray(m["summary-i18n"])) {
+      add("metadata.summary-i18n must be a map");
+    } else {
+      for (const [locale, text] of Object.entries(m["summary-i18n"])) {
+        if (!/^[a-z]{2}$/u.test(locale)) add(`metadata.summary-i18n.${locale} key must be a 2-letter locale code`);
+        if (typeof text !== "string" || text.trim().length < 10 || text.trim().length > 240) {
+          add(`metadata.summary-i18n.${locale} must be a 10-240 character string`);
+        }
+      }
+    }
+  }
+  if (m["sample-prompts"] !== undefined) {
+    if (typeof m["sample-prompts"] !== "object" || m["sample-prompts"] === null || Array.isArray(m["sample-prompts"])) {
+      add("metadata.sample-prompts must be a map");
+    } else {
+      for (const [locale, prompts] of Object.entries(m["sample-prompts"])) {
+        if (!/^[a-z]{2}$/u.test(locale)) add(`metadata.sample-prompts.${locale} key must be a 2-letter locale code`);
+        const entries = Array.isArray(prompts) ? prompts : [prompts];
+        if (entries.length < 1 || entries.length > 4) {
+          add(`metadata.sample-prompts.${locale} must list 1-4 prompts`);
+        }
+        for (const prompt of entries) {
+          if (typeof prompt !== "string" || prompt.trim().length < 8 || prompt.trim().length > 180) {
+            add(`metadata.sample-prompts.${locale} entries must be 8-180 characters`);
+          }
+        }
+      }
+    }
+  }
+  if (m.tags !== undefined) {
+    const tags = list(m.tags);
+    if (tags.length > 8) add("metadata.tags allows at most 8 entries");
+    if (new Set(tags).size !== tags.length) add("metadata.tags lists a tag twice");
+    for (const tag of tags) {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/u.test(tag)) add(`metadata.tags ${tag} must be kebab-case`);
+    }
+  }
   return found;
 }
 
@@ -243,6 +326,38 @@ export function descriptionDriftFindings({ name, entry, plugin, gemini }) {
   const present = Object.entries(sources).filter(([, v]) => v !== undefined);
   if (new Set(present.map(([, v]) => v)).size <= 1) return [];
   return [`plugin ${name} descriptions differ: ${present.map(([k, v]) => `${k} "${v.slice(0, 60)}"`).join(" | ")}`];
+}
+
+/**
+ * Checks whether moving `skill` from `fromTier` to `toTier` satisfies the target tier's rules.
+ * @param {{ fromTier: string, toTier: string, skill: { dirName: string, front: any, body: string, hasScripts: boolean, localeFiles: string[] }, catalog: Map<string, string> }} opts
+ */
+export function promotionFindings({ fromTier, toTier, skill, catalog }) {
+  const tiers = new Set(META.properties.tier.enum);
+  if (!tiers.has(fromTier)) return [`unknown source tier ${fromTier}`];
+  if (!tiers.has(toTier)) return [`unknown target tier ${toTier}`];
+  if (fromTier === toTier) return [`fromTier and toTier must differ (${toTier})`];
+  if (!skill.front) return ["frontmatter missing"];
+  const nextFront = {
+    ...skill.front,
+    metadata: skill.front.metadata ? { ...skill.front.metadata, tier: toTier } : undefined,
+  };
+  const found = [
+    ...skillFindings({
+      tier: toTier,
+      dirName: skill.dirName,
+      front: nextFront,
+      body: skill.body,
+      hasScripts: skill.hasScripts,
+      localeFiles: skill.localeFiles,
+    }),
+    ...referenceFindings({ tier: toTier, name: skill.dirName, front: nextFront, body: skill.body }, catalog),
+  ];
+  if (toTier === "open") {
+    const text = `${skill.front.description ?? ""}\n${skill.body}`;
+    found.push(...gatedNameFindings(text, catalog, new Set([skill.dirName])));
+  }
+  return found;
 }
 
 /**
