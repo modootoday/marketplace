@@ -1,13 +1,14 @@
 ---
 name: seo-audit-to-fix-plan
-description: Turn a site-audit export, a list of pages or a sample of search results into a fix plan grouped by root cause, with affected URL counts, internal link placements built only from pages and anchors that exist, a staged rollout for large page sets, and a verification step per fix. Use when you hold a crawl or audit export, a page list to interlink, or a SERP sample to shape a landing page outline. Not for writing robots.txt or sitemaps (static-site-crawl-files) or submitting to search engines (search-engine-submission).
+description: Turn a site-audit export, a list of pages or a sample of search results into a fix plan grouped by root cause, with affected URL counts, internal link placements built only from pages and anchors that exist, a staged rollout for large page sets, AI search and answer-engine readiness checks (GEO, AEO, SAEO), and a verification step per fix. Use when you hold a crawl or audit export, a page list to interlink, a SERP sample to shape a landing page outline, or want to audit pages for AI answer-engine visibility. Not for writing robots.txt or sitemaps (static-site-crawl-files) or submitting to search engines (search-engine-submission).
 metadata:
   tier: open
   level: L3
   domain: growth
   install: optional
-  keywords: [seo audit, duplicate title, redirect chain, internal links, pagination, serp, landing page structure, indexing rollout]
-  verified-runtimes: [claude-code]
+  keywords: [seo audit, duplicate title, redirect chain, internal links, pagination, serp, landing page structure, indexing rollout, geo, aeo]
+  locales: [ko]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # From audit export to fix plan
@@ -79,7 +80,24 @@ When thousands of pages exist or will be published at once:
   to themselves and appear in the sitemap, then read the indexing report. If a tranche is not
   indexed, reduce what is published rather than resubmitting the same set.
 
-## 7. Report
+## 7. AI search and answer-engine readiness (GEO / AEO)
 
-Fix plan table, the "no action" list, the placements or outline, the rollout order, and a last
-line listing what you could not verify (live indexing state, pages you were not shown).
+When auditing pages for AI Overviews, ChatGPT Search, Perplexity, or AI answer extraction:
+
+- **Extractive answer-first blocks**: place a concise, self-contained direct answer immediately
+  under question-shaped headings, backed by owner-supplied dates, counts, or comparison tables.
+  Never invent statistics or citation metrics.
+- **Crawler access & structured data**: verify rendered HTML exposes valid JSON-LD (`Organization`,
+  `Article`, `FAQPage`, `Product`) matching visible copy, and inspect `robots.txt` for unintended
+  blocks on search/citation crawlers (`OAI-SearchBot`, `PerplexityBot`, `Googlebot`). Put training
+  crawler access (`GPTBot`) as an explicit owner policy question, never a default change.
+- **Freshness & verification boundary**: flag dated claims older than 90 days on fast-moving
+  topics and inconsistent brand/entity names across pages. State explicitly that HTML and recrawl
+  checks verify deployment only, never guaranteed AI citation. Korean GEO/AEO/SAEO checklists are
+  in `references/saeo-checklist.ko.md`.
+
+## 8. Report
+
+Fix plan table, the "no action" list, the placements or outline, the rollout order, any AI search
+readiness findings, and a last line listing what you could not verify (live indexing state, live
+AI citations, pages you were not shown).

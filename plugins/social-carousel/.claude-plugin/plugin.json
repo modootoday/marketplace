@@ -1,6 +1,6 @@
 {
   "name": "social-carousel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Carousel posts and card news from copy to files: slide-by-slide copy with a hook and one call to action, slides rendered from HTML at platform sizes, and Korean card news for Naver with the post text around it.",
   "author": {
     "name": "modootoday"

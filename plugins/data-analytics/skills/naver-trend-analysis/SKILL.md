@@ -32,21 +32,37 @@ numbers.
 ## Compare correctly
 
 - Put keywords you want to compare in the same request (as separate groups), with
-  the same period, device, gender and age filters.
+  the same period, time unit (`date`, `week`, or `month`), device, gender, and age
+  filters, and record every parameter in your report. When asked to compare across
+  separate requests or different filters, explicitly state both that: (1) separate
+  requests or mismatched filters cannot be compared directly and must be rerun in
+  one request with identical filters, and (2) the ratios are relative indexes inside
+  each request, not search counts (not search volumes).
 - To anchor ratios to volume, pair one keyword's ratio series with its absolute
   volume from the keyword tool for the same month, and scale; say that the result
   is an estimate.
 - Group synonyms and spellings into one keyword group when the question is about
   the topic, not the spelling.
 
-## Read the shape
+## Read the shape and triangulate
 
-Seasonality (repeat the same period from earlier years), one-off spikes (news or
-a broadcast; check the date), and slow trends need different conclusions. A
-spike is not a trend.
+- **Seasonality vs. spike vs. inflection**: check prior-year overlapping windows for
+  recurring seasonality, check news or broadcast dates before generalizing a one-off
+  spike, and verify sustained multi-period direction changes across at least two
+  time units before calling an inflection.
+- **Cross-source triangulation**: pair search trend ratios with Data Lab shopping
+  insight click ratios or search-ad keyword volumes (and demographic/device slices
+  when provided) before recommending content or commercial bets.
+- **Bounds and uncertainty**: flag small-volume floor values, missing segments, and
+  ratio-to-volume scaling error bounds; never present scaled numbers or relative
+  ratios as exact search counts.
 
 ## Report
 
-The request (keywords and groups, period, unit, filters), the numbers with their
-meaning, and the recommendation with its uncertainty. Korean query examples are
-in `references/query-examples.ko.md`.
+1. Request parameters (keyword groups, period, time unit, device, gender, age).
+2. Observed numbers: explicitly state in every reply that Data Lab ratios (`0-100`)
+   are relative indexes to the peak inside that one request and **not search counts
+   (not search volumes)**, distinct from keyword-tool monthly searches.
+3. Trend shape classification (seasonal, spike, or sustained shift) and cross-source context.
+4. Actionable recommendation together with data limits and uncertainty. Korean query
+   examples and a check-in skeleton are in `references/query-examples.ko.md`.

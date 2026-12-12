@@ -123,6 +123,14 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | `weekly-active-teams-target`   | metric-definition          | 0.00    | 1.00 | 2 of 2      |
 | `cross-request-volume-scaling` | naver-trend-analysis       | 0.75    | 1.00 | 2 of 2      |
 
+Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case                           | Skill                | Without | With | Skill fired |
+| ------------------------------ | -------------------- | ------- | ---- | ----------- |
+| `cross-request-volume-scaling` | naver-trend-analysis | 0.50    | 1.00 | 2 of 2      |
+
+`trend-ratio-misread` also scored `With 1.00` (`2 of 2` fired; 1 of 2 `without` runs hit transient HTTP 429 and the other failed behaviour) on codex-cli 0.173.0.
+
 ### CSV/PDF fixture measurements
 
 These synthetic reports test bounded reasoning, not real spreadsheet/PDF tool
