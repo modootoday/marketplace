@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [persona evaluation, brand voice, tone consistency, style rubric, chatbot persona]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Evaluating a persona's tone
@@ -21,15 +21,17 @@ into markers a reader can point to.
 From the persona description and real samples, write 5 to 8 markers, each with
 what it looks like and what violates it: register and sentence endings, sentence
 length, vocabulary to use and to avoid, humour, how it handles disagreement,
-emoji or punctuation habits, what it never says. In Korean, register (polite or
-casual endings) is usually the first marker. Examples are in
-`references/markers.ko.md`.
+emoji or punctuation habits, what it never says. Note which markers are
+invariant across channels and which shift by channel (for example support reply
+vs. social post vs. onboarding). In Korean, register (polite or casual endings)
+is usually the first marker. Examples are in `references/markers.ko.md`.
 
 ## 2. Reference set
 
 Collect 10 to 20 prompts that stress the voice: a complaint, a question outside
-its knowledge, a request to break character, a sad moment, a joke. Write or pick
-one good reply per prompt as an anchor.
+its knowledge, a request to break character, an ambiguous multi-part request, a
+multi-turn escalation, a sad moment, a joke. Write or pick one good reply per
+prompt as an anchor.
 
 ## 3. Rubric scoring
 

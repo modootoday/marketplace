@@ -7,6 +7,8 @@ metadata:
   domain: video-production
   install: optional
   keywords: [storyboard, video brief, shot list, short-form video, explainer video]
+  locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Video brief and storyboard
@@ -38,6 +40,19 @@ A table, one row per scene:
 
 When a renderer will build it, also give a JSON scene list with the same fields
 and the global settings (width, height, fps, duration in frames).
+
+## Shot continuity and native audio cues (for AI video generation)
+
+When scenes use generated video clips alongside real or rendered assets:
+
+- **5-10s shot blocks**: keep each generated shot between 5 and 10 seconds so motion stays
+  coherent across the cut.
+- **Anchor frame & state-change-only prompts**: specify a shared visual anchor reference and
+  constant aesthetic lexicon tag block once, then write each following shot using only what
+  changes (camera move, action delta) rather than re-describing fixed faces or wardrobes.
+- **Three-layer audio specification**: keep continuous ambient bed, transient spot SFX,
+  and quoted native dialogue with delivery cues distinct in the Audio column. See
+  `references/ai-video-shot-profiles.md` and `references/storyboard-checklist.ko.md`.
 
 ## Check
 
