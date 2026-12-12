@@ -65,6 +65,34 @@
           "items": {
             "enum": ["job_estimate", "job_submit", "job_status", "job_result", "job_cancel"]
           }
+        },
+        "summary-i18n": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z]{2}$": { "type": "string", "minLength": 10, "maxLength": 240 }
+          },
+          "additionalProperties": false,
+          "description": "Optional localized one-line summaries keyed by ISO 639-1 two-letter language code (e.g. ko, ja) for catalog pages and search."
+        },
+        "sample-prompts": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z]{2}$": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": { "type": "string", "minLength": 8, "maxLength": 180 }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Optional example user prompts keyed by ISO 639-1 two-letter language code (1 to 4 prompts per locale)."
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 8,
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "description": "Optional kebab-case discovery tags (at most 8, unique) for catalog filtering."
         }
       },
       "additionalProperties": false
