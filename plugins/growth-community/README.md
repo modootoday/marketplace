@@ -9,7 +9,7 @@ Growth and community work: store listings written for the people searching that 
 | Runtime     | Supported | Measured on                                                |
 | ----------- | --------- | ---------------------------------------------------------- |
 | Claude Code | yes       | 2.1.289, with the eval suite in `evals/` (see Verify)      |
-| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`) |
 | Grok CLI    | untested  | -                                                          |
 | Gemini CLI  | untested  | -                                                          |
 
@@ -103,6 +103,12 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case                        | Skill                    | Without | With | Skill fired |
 | --------------------------- | ------------------------ | ------- | ---- | ----------- |
 | `brand-site-host-inventory` | search-engine-submission | 0.25    | 1.00 | 2 of 2      |
+
+Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case             | Skill                 | Without | With | Skill fired |
+| ---------------- | --------------------- | ------- | ---- | ----------- |
+| `audit-fix-plan` | seo-audit-to-fix-plan | 0.00    | 1.00 | 2 of 2      |
 
 ## License
 

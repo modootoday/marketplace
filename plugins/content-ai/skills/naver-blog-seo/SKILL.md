@@ -13,18 +13,26 @@ metadata:
 
 # Naver blog posts that get found
 
-Naver ranks blog posts by two things it has described publicly: how much the
-source has earned trust on a topic (C-Rank) and how useful and first-hand the
-document is (D.I.A.). Neither rewards tricks. Most advice that circulates is
-about tricks, so the job here is mostly to keep them out.
+Naver ranks blog posts using source topical authority (**C-Rank**), document usefulness
+and first-hand authenticity (**D.I.A.+**), **SmartBlock** intent matching, and **AI
+Briefing** citation readiness. None reward stuffing or filler. Keep tricks out and anchor
+every section to one real search intent.
 
-Korean examples for every step are in `references/post-checklist.ko.md`.
+Korean examples and 2026 checklists for every step are in `references/post-checklist.ko.md`.
 
 ## Before writing: one search intent
 
-Pick the one phrase a reader would type, and the question behind it. A post that
-answers two unrelated questions ranks for neither. If the user brings several
-topics, propose splitting them into separate posts.
+Pick the one phrase a reader would type, the question behind it, and the SmartBlock angle
+that best fits (how-to route, price/spec comparison, or lived review). When a user asks
+to combine several unrelated topics into one post:
+
+1. **Do not deliver a single combined post outline as the plan** — explicitly explain
+   that one post answering unrelated questions will rank for none of them in Naver
+   search.
+2. **Recommend splitting** the unrelated topics into separate posts (one search intent
+   per post).
+3. **Provide a concrete Korean title** (and brief per-post outline) for **each**
+   resulting separate post.
 
 ## Title
 
@@ -34,21 +42,24 @@ topics, propose splitting them into separate posts.
 - No repeated keywords, no brackets full of keywords, no clickbait the body does
   not pay off.
 
-## Body
+## Body and AI Briefing readiness
 
-- **Lead with the answer** in the first two or three sentences; the rest
-  supports it.
+- **Lead with the answer** in the first two or three sentences so readers and SmartBlock /
+  AI Briefing extractors get a complete core answer upfront; the rest supports it.
 - **First-hand detail** is the strongest signal: what the writer saw, paid,
   measured or tried, with dates. Rewritten text from other pages is the
   weakest, and copied text is demoted.
-- **Subheadings every few paragraphs**, each one a question or a step, so a
-  reader can scan.
+- **Scannable question subheadings & comparison tables**: place clear question or step H2/H3
+  headings every few paragraphs, and add concise comparison or spec tables when weighing
+  options.
+- **Ground AI-assisted drafts**: remove generic AI boilerplate; mark every price, spec, or
+  outcome that lacks first-hand proof as unverified for the writer to confirm or drop.
 - **The search phrase where it reads naturally**, a few times at most. Variants
   and related words do more than repetition.
 - **Images the writer took**, each with a sentence of its own text; stock images
-  and screenshots of other sites add nothing.
-- **Disclose sponsorship** in the opening when there is any. Korean advertising
-  rules require it, and readers trust the post more for it.
+  and screenshots of other sites add nothing. Disclose AI-generated visuals when used.
+- **Disclose sponsorship and affiliate links** truthfully at the start of the post as
+  required by Korean FTC endorsement rules; transparency builds reader trust.
 
 ## Tags
 

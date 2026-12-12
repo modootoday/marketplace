@@ -119,6 +119,15 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `scope-skip-and-vague-rule` | client-rulebook-copy-check | 0.00 | 1.00 | 2 of 2 |
 
+Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `naver-title-stuffed` | naver-blog-seo | 1.00 | 1.00 | 2 of 2 |
+| `naver-two-topics` | naver-blog-seo | 0.00 | 0.00 | 2 of 2 |
+
+`naver-blog-seo` triggers reliably on Codex (`2 of 2`) and holds the regression check (`naver-title-stuffed` `1.00`/`1.00`), while `naver-two-topics` remains held (`0.00`/`0.00` — both arms delivered one combined outline rather than splitting the three topics into separate titled posts). No new Codex badge is claimed for `naver-blog-seo`.
+
 ## License
 
 MIT
