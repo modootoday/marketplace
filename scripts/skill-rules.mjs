@@ -11,6 +11,20 @@ const RULES = SCHEMA["x-tier-rules"];
 
 export const HANGUL_RE = /[가-힣]/u;
 export const EMOJI_RE = /(?![©®™↔])\p{Extended_Pictographic}/u;
+export const CATALOG_I18N_FILE_RE = /^catalog\.([a-z]{2})\.md$/u;
+
+function decodeScalar(raw) {
+  const value = raw.trim();
+  if (value.startsWith('"') && value.endsWith('"')) {
+    try {
+      const parsed = JSON.parse(value);
+      if (typeof parsed === "string") return parsed.trim();
+    } catch {
+      // fall back to simple quote stripping when not JSON-escaped
+    }
+  }
+  return unwrapQuoted(value).trim();
+}
 
 function splitInlineList(inner) {
   const items = [];
@@ -384,6 +398,87 @@ export function gatedNameFindings(text, catalog, ownNames) {
     if (otherTier === "open" || ownNames.has(other)) continue;
     if (new RegExp(`(^|[^a-z0-9-])${other}([^a-z0-9-]|$)`, "u").test(text)) {
       found.push(`names ${other}, a ${otherTier} skill, from the open tier`);
+    }
+  }
+  return found;
+}
+
+function parseCatalogFrontmatter(text) {
+  if (!text.startsWith("---")) return null;
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) return null;
+  const out = {};
+  let listKey = null;
+  for (const line of text.slice(3, end).split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed === "" || trimmed.startsWith("#")) continue;
+    const item = /^\s+-\s+(.+)$/u.exec(line);
+    if (item && listKey) {
+      const val = decodeScalar(item[1]);
+      if (val) out[listKey].push(val);
+      continue;
+    }
+    listKey = null;
+    const kv = /^([A-Za-z][\w-]*):\s*(.*)$/u.exec(line);
+    if (!kv) continue;
+    const key = kv[1];
+    const rest = kv[2].trim();
+    if (key === "sample-prompts") {
+      if (rest.startsWith("[") && rest.endsWith("]")) {
+        out[key] = splitInlineList(rest.slice(1, -1)).map(decodeScalar).filter(Boolean);
+      } else {
+        out[key] = [];
+        if (!rest) listKey = key;
+      }
+      continue;
+    }
+    if (rest) out[key] = decodeScalar(rest);
+  }
+  return out;
+}
+
+/**
+ * Validates one `references/catalog.<locale>.md` metadata file.
+ * @param {{ tier: string, dirName: string, locale: string, raw: string }} entry
+ */
+export function catalogI18nFindings({ tier, dirName, locale, raw }) {
+  const found = [];
+  if (!RULES.catalogI18nTiers?.includes(tier)) return found;
+  if (!/^[a-z]{2}$/u.test(locale)) found.push(`catalog.${locale}.md: locale must be 2 letters`);
+  if (EMOJI_RE.test(raw)) found.push(`catalog.${locale}.md: contains disallowed emoji in ${tier} tier`);
+  if (locale !== "ko" && HANGUL_RE.test(raw)) {
+    found.push(`catalog.${locale}.md: contains Korean text outside .ko.md in ${tier} tier`);
+  }
+  const fm = parseCatalogFrontmatter(raw);
+  if (!fm) {
+    found.push(`catalog.${locale}.md (${dirName}): missing YAML frontmatter`);
+    return found;
+  }
+  const summary = typeof fm.summary === "string" ? fm.summary : "";
+  if (summary.length < 10 || summary.length > 240) {
+    found.push(`catalog.${locale}.md: summary must be 10-240 characters`);
+  }
+  if (locale === "ko" && summary && !HANGUL_RE.test(summary)) {
+    found.push(`catalog.ko.md: summary must contain Korean text`);
+  }
+  const useWhen = typeof fm["use-when"] === "string" ? fm["use-when"] : "";
+  if (useWhen.length < 8 || useWhen.length > 220) {
+    found.push(`catalog.${locale}.md: use-when must be 8-220 characters`);
+  }
+  if (fm["not-for"] !== undefined) {
+    const notFor = typeof fm["not-for"] === "string" ? fm["not-for"] : "";
+    if (notFor.length < 8 || notFor.length > 220) {
+      found.push(`catalog.${locale}.md: not-for must be 8-220 characters`);
+    }
+  }
+  const prompts = fm["sample-prompts"];
+  if (!Array.isArray(prompts) || prompts.length < 1 || prompts.length > 4) {
+    found.push(`catalog.${locale}.md: sample-prompts must list 1-4 entries`);
+  } else {
+    for (const p of prompts) {
+      if (typeof p !== "string" || p.length < 8 || p.length > 180) {
+        found.push(`catalog.${locale}.md: sample-prompts entries must be 8-180 characters`);
+      }
     }
   }
   return found;

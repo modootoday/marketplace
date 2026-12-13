@@ -10,9 +10,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 
 import {
+  CATALOG_I18N_FILE_RE,
   EMOJI_RE,
   HANGUL_RE,
   SCHEMA,
+  catalogI18nFindings,
   descriptionDriftFindings,
   duplicatePluginFindings,
   gatedNameFindings,
@@ -69,17 +71,20 @@ function readSkills(root) {
       const text = readFileSync(path, "utf8");
       const end = text.indexOf("\n---", 3);
       const refs = join(skillsDir, dirName, "references");
+      const refEntries = existsSync(refs) ? readdirSync(refs) : [];
+      const catalogFiles = refEntries.filter((f) => CATALOG_I18N_FILE_RE.test(f));
       out.skills.push({
         path,
+        refsDir: refs,
         dirName,
         front: parseFrontmatter(text),
         body: end === -1 ? text : text.slice(end + 4),
         hasScripts: existsSync(join(skillsDir, dirName, "scripts")),
-        localeFiles: existsSync(refs)
-          ? readdirSync(refs)
-              .map((f) => /\.([a-z]{2})\.md$/u.exec(f)?.[1])
-              .filter(Boolean)
-          : [],
+        catalogFiles,
+        localeFiles: refEntries
+          .filter((f) => !CATALOG_I18N_FILE_RE.test(f))
+          .map((f) => /\.([a-z]{2})\.md$/u.exec(f)?.[1])
+          .filter(Boolean),
       });
     }
   }
@@ -162,6 +167,23 @@ for (const s of own.skills) {
   for (const message of skillFindings({ tier, ...s })) fail(s.path, message);
   for (const message of referenceFindings({ tier, name: s.dirName, front: s.front, body: s.body }, catalog)) {
     fail(s.path, message);
+  }
+  if (SCHEMA["x-tier-rules"].catalogI18nTiers?.includes(tier)) {
+    const present = new Set(s.catalogFiles);
+    for (const requiredLocale of SCHEMA["x-tier-rules"].requiredCatalogLocales ?? []) {
+      const expectedFile = `catalog.${requiredLocale}.md`;
+      if (!present.has(expectedFile)) {
+        fail(join(s.refsDir, expectedFile), `missing required catalog translation references/${expectedFile}`);
+      }
+    }
+    for (const file of s.catalogFiles) {
+      const m = CATALOG_I18N_FILE_RE.exec(file);
+      if (!m) continue;
+      const full = join(s.refsDir, file);
+      for (const message of catalogI18nFindings({ tier, dirName: s.dirName, locale: m[1], raw: readFileSync(full, "utf8") })) {
+        fail(full, message);
+      }
+    }
   }
 }
 for (const message of installDefaultFindings(own.skills.map((s) => s.front?.metadata), tier)) {
