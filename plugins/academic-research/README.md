@@ -90,6 +90,14 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `kinase-ligand-entry-check` | structure-record-ligand-presence-check | 0.00 | 1.00 | 2 of 2 |
 
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `unverified-citations` | research-source-verification | 0.00 | 0.00 | 2 of 2 |
+
+`unverified-citations` stays held on Codex (`0.00`/`0.00`, `2 of 2` fired; without a search tool the tightened non-endorsement rule keeps references marked `unverifiable` cleanly rather than citing the Adam 2015 publication year from memory as the legacy rubric expects). No Codex badge is claimed for `research-source-verification`.
+
 ### Other runtimes
 
 Codex reasoning rows for the added skill only. The (open) marker excludes them from verified-runtimes inference; existing measured sibling-skill records retain their scope. No new runtime badge is supported. Other runtimes remain untested for the added skill.

@@ -10,7 +10,7 @@ leave out, pairing every rule with the symptom it prevents.
 | Runtime     | Supported | Measured on |
 | ----------- | --------- | ----------- |
 | Claude Code | yes       | 2.1.251     |
-| Codex CLI   | yes       | 0.151.0     |
+| Codex CLI   | yes       | 0.173.0 (gpt-6.2-sol, `review-invoice-agent-prompt`) |
 | Grok CLI    | yes       | 1.0.13      |
 | Gemini CLI  | yes       | 0.57.0      |
 
@@ -78,6 +78,12 @@ passed every grader, without the plugin and with it:
 | `sql-question-not-prompt` | negative: the skill must not fire | 1.0 | 1.0 | 2 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
+
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `review-invoice-agent-prompt` | prompt-discipline | 0.00 | 1.00 | 2 of 2 |
 
 ## Security
 

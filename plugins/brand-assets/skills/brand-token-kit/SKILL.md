@@ -7,6 +7,7 @@ metadata:
   domain: brand-design
   install: optional
   keywords: [design tokens, tokens.json, brand guidelines, colour palette, typography]
+  locales: [ko]
 ---
 
 # Brand tokens
@@ -25,7 +26,9 @@ round a guess into a fact.
 ## The file
 
 Write `tokens.json` with these groups, using names that say the role, not the
-look (`color.text.primary`, not `color.darkBlue`):
+look (`color.text.primary`, not `color.darkBlue`), and emit W3C Design Tokens fields
+(`$value` / `$type`) when cross-platform tooling expects them (Korean token review notes
+are in `references/brand-tokens-checklist.ko.md`):
 
 - **color**: brand, text, background, surface, border, and state colours
   (success, warning, danger), each as hex, with the light and dark variant when
