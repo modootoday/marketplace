@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [headline optimization, Korean blog titles, Naver mobile truncation, title ladder, AI Briefing titles, clickbait guard]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Headline optimization ladder
@@ -50,6 +51,10 @@ Build candidates across four distinct tiers (selecting the strongest representat
 
 ## Output
 
-1. **Draft diagnosis**: core topic, target intent, verified numbers/facts extracted from input (and noted gaps if any).
-2. **Tiered headline ladder (Rungs 1-4)**: labeled candidates showing **exact character count**, front-loaded search term placement, and the psychological/search intent served.
-3. **Platform top picks & trade-off coaching**: best pick per channel (e.g., Naver Search Mobile, Brunch/Editorial, Newsletter/Social) explaining why it wins and what to pair in the opening paragraph so search promises hold true.
+Every response MUST satisfy this **Mandatory 5-Point Verification Checklist** before finishing:
+
+1. **Draft diagnosis & grounded-numbers lock**: extract ALL supplied factual figures, frequencies, prices, and time windows verbatim (never invent savings, percentages, or missing case outcomes; note missing proof explicitly).
+2. **Explicit 4-Rung Ladder Structure**: label all 4 progression tiers clearly — **Rung 1 (Search & AI Answer Clarity)**, **Rung 2 (Practical Utility / Recommendation)**, **Rung 3 (Community Curiosity)**, and **Rung 4 (High-Impact Social / Feed Hook)**.
+3. **Naver Search Mobile front-loading (`23-27` chars incl. spaces)**: verify that Rung 1 / Naver Search Mobile candidate(s) front-load the primary search phrase near the start AND measure cleanly within **23-27 Korean characters (including spaces)**, with **ZERO decorative brackets (`[...]`) or symbol prefixes**.
+4. **Exact character count & truncation check on every candidate**: count every Korean character including spaces carefully and print `(N chars incl. spaces)` alongside every title option, explicitly flagging any candidate above `27` chars as a mobile truncation risk.
+5. **Channel top picks with trade-off coaching**: deliver separate best picks for **Naver Search Mobile** vs. **Brunch / Editorial / Social Feed**, explaining the exact trade-off (search-query match vs. click curiosity and opening-paragraph fidelity).

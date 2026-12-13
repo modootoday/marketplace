@@ -9,7 +9,7 @@ Growth and community work: store listings written for the people searching that 
 | Runtime     | Supported | Measured on                                                |
 | ----------- | --------- | ---------------------------------------------------------- |
 | Claude Code | yes       | 2.1.289, with the eval suite in `evals/` (see Verify)      |
-| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`) |
+| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`); regression check only for `creator-topic-discovery` |
 | Grok CLI    | untested  | -                                                          |
 | Gemini CLI  | untested  | -                                                          |
 
@@ -50,6 +50,7 @@ codex plugin add growth-community@modootoday
 | skill | `nontechnical-editor-content-model` | an editing path a non-developer can use: content as data, server-side login, the real edit tested for each frequent change and each permission level, and an owner how-to                  |
 | skill | `multi-platform-social-repurpose`   | source content repurposed across X, Threads, Instagram, LinkedIn, Facebook, TikTok, and YouTube Shorts using 2026 weighted lengths, fold checks, and tag caps without invented claims   |
 | skill | `social-hashtag-keyword-pack`       | platform-calibrated hashtag and post-keyword packs aligned to 2026 limits (Instagram <= 5, Threads 1 topic tag, TikTok <= 5, Shorts 3, Naver Blog <= 30) with engagement-bait removed       |
+| skill | `creator-topic-discovery`           | creator topic discovery across trend, evergreen, niche, and recycle buckets with consultation gates, Deep Research search queries, 100-point scoring, and 3-5 episode series maps         |
 
 ## Failure mode
 
@@ -113,6 +114,9 @@ Codex scores, measured 20261212–20261213 with the Codex eval harness (codex-cl
 | `audit-fix-plan`                  | seo-audit-to-fix-plan           | 0.00    | 1.00 | 2 of 2      |
 | `repurpose-blog-to-four-channels` | multi-platform-social-repurpose | 0.50    | 1.00 | 2 of 2      |
 | `hashtag-pack-2026-limits`        | social-hashtag-keyword-pack     | 0.00    | 1.00 | 2 of 2      |
+| `korean-creator-topic-ideation`   | creator-topic-discovery         | 1.00    | 1.00 | 2 of 2      |
+
+`creator-topic-discovery` fired reliably (`2 of 2`) and passed `korean-creator-topic-ideation` (`1.00`/`1.00`); because the baseline already scored `1.00`, it is recorded as a regression check without claiming a `codex-cli` badge.
 
 ## License
 

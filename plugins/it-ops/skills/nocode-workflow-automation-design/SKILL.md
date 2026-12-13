@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [workflow automation, Make.com, n8n, Zapier, MCP automation, webhook idempotency, dead-letter queue, retry policy]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # No-code and AI workflow automation design
@@ -52,7 +53,10 @@ Translate the pattern cleanly to the user's chosen tool (or compare **Make.com v
 
 ## Output
 
-1. **Architecture flow diagram** (text/ASCII showing Ingestion -> Idempotency Reserve -> Mutation/Agent Step -> Confirm vs. Retry/Backoff -> DLQ).
-2. **Event key & state machine schema** (`key`, `state: reserved|sent|dlq`, `idempotency_key`, `trace_id`).
-3. **Platform-specific implementation modules** tailored to Make.com / n8n / Zapier / MCP.
-4. **Failure-mode test matrix**: exact test cases for duplicate webhook delivery, `504` timeout retry, `429 Retry-After`, malformed schema -> DLQ, and HITL argument-hash mismatch.
+Every workflow design involving payments, refunds, webhooks, or agent tool execution MUST explicitly include all **5 Mandatory Architecture Blocks** without skipping HTTP header names or test rows:
+
+1. **Atomic Inbound Idempotency Gate**: derive a deterministic domain event key strictly from immutable payload fields (e.g., `refund:{ticket_id}:{event_type}` stored in PostgreSQL `UNIQUE` / Redis / Make Data Store with explicit `reserved -> sent` state transitions BEFORE any downstream side effect), and explicitly explain why per-execution timestamps or random run IDs are prohibited.
+2. **Outbound `Idempotency-Key` Header + Exponential Backoff**: pair exponential backoff and `Retry-After` handling for transient errors (`429`, `502`/`503`/`504`) explicitly with forwarding a deterministic **`Idempotency-Key` HTTP request header** on every Stripe/API mutating request (reused identically across `504` timeout retries so a timed-out call never double-refunds).
+3. **Transient vs. Permanent Dead-Letter Queue (DLQ)**: separate transient retries (`429`/`5xx`) from permanent/exhausted failures routed to a persistent **DLQ** storing all five fields — `raw_payload`, `event_key`, `error_detail`, `retry_count`, and `trace_id` — plus an operator alert for safe manual replay.
+4. **Payload-Bound Human-in-the-Loop (HITL) Approval**: require threshold-based operator confirmation (e.g., Slack `>= 50,000 KRW`) bound strictly via canonical hash/signature to the **exact tool/action name AND exact domain arguments (amount, `order_id`, `ticket_id`, recipient)** so mutated agent retries cannot reuse an old approval.
+5. **Platform Block Mapping + 4-Case Failure-Mode Test Matrix**: map concrete Make.com (`Data Store`, `Break`/`Ignore`/`Rollback` error directives) or n8n (`Postgres`/`Redis`, `On Error`, `Error Trigger`) modules AND output an explicit test table covering ALL 4 cases: `duplicate webhook`, `504 timeout retry with Idempotency-Key`, `429 Retry-After backoff`, and `malformed/exhausted payload -> DLQ`.

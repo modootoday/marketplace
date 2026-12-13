@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [AI songwriting, lyric arrangement, Suno metatags, song structure tags, commercial music license, authorship]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # AI songwriting and lyric arrangement
@@ -49,7 +50,9 @@ Whenever the user asks about Spotify/YouTube monetization, commercial licensing,
 
 ## Output
 
-1. **Style specification block** (genre, BPM/groove, key, instrumentation, vocal direction, language).
-2. **Copy-ready arranged lyric sheet** with standalone `[Section]` metatags, `[Vocal Modifier]` cues, and `(ad-libs)`.
-3. **Arrangement & syllable notes** (phrasing fixes, hook contrast).
-4. **Commercial license & authorship notice** clearly stating tier rules, official-download requirements, non-retroactivity of paid upgrades, and contractual-permission vs. copyright limits.
+Every response MUST satisfy this **Mandatory 4-Block Contract** (never omit any commercial-rights clause when monetization, Pro upgrades, or copyright is asked or implied):
+
+1. **Dedicated Style Specification Block**: genre/sub-style, ~BPM, key/mood, instrumentation, and vocal profile kept cleanly separate from the lyric sheet.
+2. **Copy-Ready Arranged Lyric Sheet**: standalone bracketed structural metatags (`[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`, `[Outro]`, etc.) each on its own line plus parenthetical backing/ad-lib cues `( )` and balanced syllable phrasing.
+3. **Mandatory Non-Retroactive Free-to-Pro Upgrade Notice**: ALWAYS state explicitly that tracks generated while on the **Free plan CANNOT be retroactively cleared for commercial Spotify/YouTube distribution** by upgrading to Pro/Premier later — generating a fresh track while actively subscribed to Pro/Premier PLUS obtaining the official download is required.
+4. **Contractual License vs. Copyright Ownership Boundary**: ALWAYS distinguish platform contractual commercial permission (Pro/Premier official downloads) from **legal copyright protection**, explicitly stating that raw unedited AI-generated audio **lacks human authorship and is NOT guaranteed copyright protection**, while human-authored original lyrics and human instrumentation/production remain the protectable creative layer.

@@ -11,7 +11,7 @@ Admin script reviews before a run are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | narrow supplied-fixture effects | codex-cli 0.161.0, 2026-10-08; identifier-change planning and follow-up unverified-state reporting (see Other runtimes) |
+| Codex CLI | yes (2 of 2 skills) | codex-cli 0.161.0 (`anonymized-script-patch-back`) and 0.173.0 with gpt-6.2-sol (`nocode-workflow-automation-design`); see Other runtimes |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -100,7 +100,15 @@ Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0),
 | --- | --- | --- | --- | --- |
 | `refund-webhook-idempotency-dlq` | nocode-workflow-automation-design | 0.00 | 0.50 | 2 of 2 |
 
-`refund-webhook-idempotency-dlq` fired cleanly (`2 of 2`), passed run 1 (`1.00`), and omitted explicit HTTP header wording / full transient-5xx matrix on run 2 (`0.00` initial and re-run). `nocode-workflow-automation-design` remains held without a Codex badge.
+`refund-webhook-idempotency-dlq` earlier scored `0.00`/`0.50` before Wave 5 architecture-block tightening.
+
+Codex scores, measured 20261213 (Wave 5) with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `refund-webhook-idempotency-dlq` | nocode-workflow-automation-design | 0.00 | 1.00 | 2 of 2 |
+
+`nocode-workflow-automation-design` passed cleanly (`0.00`/`1.00`, `2 of 2` fired; recovering the Wave 2B held case) and earns a `codex-cli` badge.
 
 ## License
 
