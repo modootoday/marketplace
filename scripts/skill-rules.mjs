@@ -9,6 +9,9 @@ export const SCHEMA = JSON.parse(
 const META = SCHEMA.properties.metadata;
 const RULES = SCHEMA["x-tier-rules"];
 
+export const HANGUL_RE = /[가-힣]/u;
+export const EMOJI_RE = /(?![©®™↔])\p{Extended_Pictographic}/u;
+
 function splitInlineList(inner) {
   const items = [];
   let current = "";
@@ -159,6 +162,13 @@ export function skillFindings({ tier, dirName, front, body, hasScripts, localeFi
   if (RULES.keywordsAsciiOnly.includes(tier) && list(m.keywords).some((k) => /[^\x20-\x7E]/u.test(k))) {
     add(`metadata.keywords must be English in the ${tier} tier`);
   }
+  const englishSurface = RULES.englishSurfaceOnly?.includes(tier);
+  if (englishSurface && HANGUL_RE.test(body)) {
+    add(`SKILL.md body must be English in the ${tier} tier (place Korean examples in references/*.ko.md)`);
+  }
+  if (englishSurface && EMOJI_RE.test(body)) {
+    add(`SKILL.md body must not contain emoji in the ${tier} tier`);
+  }
   if (m.requires !== undefined) {
     if (typeof m.requires !== "object" || Array.isArray(m.requires)) add("metadata.requires must be a map");
     else {
@@ -216,6 +226,8 @@ export function skillFindings({ tier, dirName, front, body, hasScripts, localeFi
         if (!/^[a-z]{2}$/u.test(locale)) add(`metadata.summary-i18n.${locale} key must be a 2-letter locale code`);
         if (typeof text !== "string" || text.trim().length < 10 || text.trim().length > 240) {
           add(`metadata.summary-i18n.${locale} must be a 10-240 character string`);
+        } else if (englishSurface && (HANGUL_RE.test(text) || EMOJI_RE.test(text))) {
+          add(`metadata.summary-i18n.${locale} must not contain Korean or emoji in the ${tier} tier`);
         }
       }
     }
@@ -233,6 +245,8 @@ export function skillFindings({ tier, dirName, front, body, hasScripts, localeFi
         for (const prompt of entries) {
           if (typeof prompt !== "string" || prompt.trim().length < 8 || prompt.trim().length > 180) {
             add(`metadata.sample-prompts.${locale} entries must be 8-180 characters`);
+          } else if (englishSurface && (HANGUL_RE.test(prompt) || EMOJI_RE.test(prompt))) {
+            add(`metadata.sample-prompts.${locale} entries must not contain Korean or emoji in the ${tier} tier`);
           }
         }
       }

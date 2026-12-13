@@ -10,6 +10,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 
 import {
+  EMOJI_RE,
+  HANGUL_RE,
   SCHEMA,
   descriptionDriftFindings,
   duplicatePluginFindings,
@@ -27,6 +29,7 @@ import { pluginSupport } from "./verified-runtimes.mjs";
 const TIERS = new Set(SCHEMA.properties.metadata.properties.tier.enum);
 const ALLOW_MARK = "leak-allow";
 const TEXT_EXT = /\.(md|mdx|txt|json|jsonc|ya?ml|toml|mjs|cjs|js|ts|sh|py)$/u;
+const DOC_EXT = /\.(md|mdx|txt|json|jsonc|ya?ml|toml)$/u;
 
 const args = process.argv.slice(2);
 const denyFiles = [];
@@ -228,6 +231,34 @@ if (tier === "open" && catalogDirs.length > 0) {
     }
   };
   walkNames(dir);
+}
+
+// Non-internal public/served tiers keep English docs outside references/*.ko.md & evals/** and zero emojis.
+if (SCHEMA["x-tier-rules"].englishSurfaceOnly?.includes(tier)) {
+  const denyPaths = new Set(denyFiles.map((f) => resolve(f)));
+  const walkSurface = (d) => {
+    for (const name of readdirSync(d)) {
+      if (name === ".git" || name === "node_modules") continue;
+      const full = join(d, name);
+      if (denyPaths.has(full)) continue;
+      if (name === "results" && d.endsWith("evals")) continue;
+      if (statSync(full).isDirectory()) {
+        walkSurface(full);
+        continue;
+      }
+      if (!TEXT_EXT.test(name)) continue;
+      const rel = relative(dir, full).replace(/\\/gu, "/");
+      const content = readFileSync(full, "utf8");
+      if (EMOJI_RE.test(content)) fail(full, `contains disallowed emoji in ${tier} tier`);
+      if (!DOC_EXT.test(name)) continue;
+      const isKoRef = /^plugins\/[^/]+\/skills\/[^/]+\/references\/[^/]+\.ko\.md$/u.test(rel);
+      const isEval = /^plugins\/[^/]+\/evals\//u.test(rel);
+      if (!isKoRef && !isEval && HANGUL_RE.test(content)) {
+        fail(full, `contains Korean text outside references/*.ko.md and evals/** in ${tier} tier`);
+      }
+    }
+  };
+  walkSurface(dir);
 }
 
 const skills = own.skills.length;

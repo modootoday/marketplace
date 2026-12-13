@@ -105,7 +105,8 @@
       "paid": ["L1", "L2", "L3", "L4", "L5"],
       "internal": ["L1", "L2", "L3", "L4", "L5"]
     },
-    "keywordsAsciiOnly": ["open"],
+    "keywordsAsciiOnly": ["open", "free", "paid"],
+    "englishSurfaceOnly": ["open", "free", "paid"],
     "descriptionAsciiOnly": ["open", "free", "paid"],
     "descriptionTriggerRequired": ["open", "free", "paid"],
     "outputLicenseRequired": { "open": "asset-domains", "free": "asset-domains", "paid": "always", "internal": "never" },
