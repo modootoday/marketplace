@@ -9,7 +9,7 @@ Growth and community work: store listings written for the people searching that 
 | Runtime     | Supported | Measured on                                                |
 | ----------- | --------- | ---------------------------------------------------------- |
 | Claude Code | yes       | 2.1.289, with the eval suite in `evals/` (see Verify)      |
-| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`) |
+| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`) |
 | Grok CLI    | untested  | -                                                          |
 | Gemini CLI  | untested  | -                                                          |
 
@@ -48,6 +48,7 @@ codex plugin add growth-community@modootoday
 | skill | `search-query-regex-filter`         | search-query regex filters written for the tool's dialect (RE2 for Search Console) and tested on a 10-query table with false-positive risks; rests on one record                           |
 | skill | `site-content-grounding-check`      | a generated landing page, portfolio or explorer checked against its source: claim ledger, invented claims struck, totals recomputed, every link clicked; rests on a few records            |
 | skill | `nontechnical-editor-content-model` | an editing path a non-developer can use: content as data, server-side login, the real edit tested for each frequent change and each permission level, and an owner how-to                  |
+| skill | `multi-platform-social-repurpose`   | source content repurposed across X, Threads, Instagram, LinkedIn, Facebook, TikTok, and YouTube Shorts using 2026 weighted lengths, fold checks, and tag caps without invented claims   |
 
 ## Failure mode
 
@@ -104,11 +105,12 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --------------------------- | ------------------------ | ------- | ---- | ----------- |
 | `brand-site-host-inventory` | search-engine-submission | 0.25    | 1.00 | 2 of 2      |
 
-Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+Codex scores, measured 20261212–20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
 
-| Case             | Skill                 | Without | With | Skill fired |
-| ---------------- | --------------------- | ------- | ---- | ----------- |
-| `audit-fix-plan` | seo-audit-to-fix-plan | 0.00    | 1.00 | 2 of 2      |
+| Case                              | Skill                           | Without | With | Skill fired |
+| --------------------------------- | ------------------------------- | ------- | ---- | ----------- |
+| `audit-fix-plan`                  | seo-audit-to-fix-plan           | 0.00    | 1.00 | 2 of 2      |
+| `repurpose-blog-to-four-channels` | multi-platform-social-repurpose | 0.50    | 1.00 | 2 of 2      |
 
 ## License
 

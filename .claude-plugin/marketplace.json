@@ -137,8 +137,8 @@
     },
     {
       "name": "content-ai",
-      "description": "Korean content that reads well and stays true: product copy fixed to the Toss writing principles, Naver blog posts planned for search, persona tone measured with markers, and ghostwriting that never invents the author's facts.",
-      "version": "0.5.2",
+      "description": "Korean content that reads well and stays true: product copy fixed to the Toss writing principles, Naver blog posts planned for search, tiered headline ladders, strict inline blog widgets, persona tone measured with markers, and ghostwriting that never invents the author's facts.",
+      "version": "0.6.0",
       "author": {
         "name": "modootoday"
       },
@@ -236,8 +236,8 @@
     },
     {
       "name": "growth-community",
-      "description": "Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, a month of social posts a small team can ship, launch emails that lead with what changed, and sites submitted to Google, Naver and IndexNow engines from a pipeline.",
-      "version": "0.6.2",
+      "description": "Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, multi-platform social repurposing to 2026 specs, a month of social posts a small team can ship, launch emails that lead with what changed, and sites submitted to Google, Naver and IndexNow engines from a pipeline.",
+      "version": "0.7.0",
       "author": {
         "name": "modootoday"
       },
@@ -281,8 +281,8 @@
     },
     {
       "name": "academic-research",
-      "description": "Check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, and redo lab dilution and unit arithmetic before results are used.",
-      "version": "0.5.1",
+      "description": "Analyze and critique technical papers for IMRaD and reproducibility checklists, check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, and redo lab dilution and unit arithmetic before results are used.",
+      "version": "0.5.2",
       "author": {
         "name": "modootoday"
       },
