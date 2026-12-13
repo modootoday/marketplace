@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [topic discovery, content ideation, creator niche, evergreen topics, trend research, series mapping]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Creator topic discovery
