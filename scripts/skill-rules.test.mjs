@@ -139,9 +139,10 @@ test("level is complexity, not tier: open and free both accept L1-L5", () => {
   }
 });
 
-test("open keywords are plain ASCII; free keywords may use any language", () => {
+test("open, free and paid keywords are plain ASCII; internal keywords may use any language", () => {
   assert.ok(findings("open", [...BASE, "keywords: [café menu]"]).includes("metadata.keywords must be English in the open tier"));
-  assert.deepEqual(findings("free", ["level: L4", "domain: x", "install: optional", "keywords: [café menu]"]), []);
+  assert.ok(findings("free", [...BASE, "keywords: [café menu]"]).includes("metadata.keywords must be English in the free tier"));
+  assert.deepEqual(findings("internal", ["level: L4", "domain: x", "install: optional", "keywords: [café menu]"]), []);
 });
 
 test("asset skills declare an output licence, and skills with scripts declare approval", () => {
@@ -357,6 +358,53 @@ test("promotionFindings enforces target tier rules and open isolation", () => {
       },
       catalog,
     }),
+    [],
+  );
+});
+
+test("free and paid tiers enforce English-surface and emoji bans matching open tier", () => {
+  for (const tier of ["free", "paid"]) {
+    const extra = tier === "paid" ? ["output-license: CC-BY-4.0", "approval: hooks", "server-tools: [job_submit]"] : [];
+    const frontWithKr = parseFrontmatter(
+      [
+        "---",
+        "name: demo",
+        `description: ${DESCRIPTION}`,
+        "metadata:",
+        `  tier: ${tier}`,
+        "  level: L2",
+        "  domain: product-planning",
+        "  install: optional",
+        ...extra.map((l) => `  ${l}`),
+        "  keywords: [planning, \uD55C\uAD6D\uC5B4]",
+        "  summary-i18n:",
+        "    ko: \uD55C\uAD6D\uC5B4 \uC694\uC57D \uC124\uBA85\uC785\uB2C8\uB2E4 \uD14C\uC2A4\uD2B8 \uBB38\uAD6C.",
+        "  sample-prompts:",
+        '    ko: ["\uD55C\uAD6D\uC5B4 \uD504\uB86C\uD504\uD2B8 \uC608\uC2DC \uD14C\uC2A4\uD2B8\uC785\uB2C8\uB2E4."]',
+        "---",
+        "",
+      ].join("\n"),
+    );
+    const out = skillFindings({
+      tier,
+      dirName: "demo",
+      front: frontWithKr,
+      body: `Use job_submit after \uD55C\uAD6D\uC5B4 body check ${String.fromCodePoint(0x1f600)}.`,
+      hasScripts: true,
+      localeFiles: [],
+    });
+    assert.ok(out.includes(`metadata.keywords must be English in the ${tier} tier`));
+    assert.ok(out.some((m) => m.includes("SKILL.md body must be English")));
+    assert.ok(out.some((m) => m.includes("SKILL.md body must not contain emoji")));
+    assert.ok(out.some((m) => m.includes("metadata.summary-i18n.ko must not contain Korean")));
+    assert.ok(out.some((m) => m.includes("metadata.sample-prompts.ko entries must not contain Korean")));
+  }
+
+  const internalFront = parseFrontmatter(
+    `---\nname: demo\ndescription: ${DESCRIPTION}\nmetadata:\n  tier: internal\n  level: L2\n  domain: product-planning\n  install: optional\n  keywords: [\uACC4\uD68D]\n---\n`,
+  );
+  assert.deepEqual(
+    skillFindings({ tier: "internal", dirName: "demo", front: internalFront, body: "\uD55C\uAD6D\uC5B4 \uBCF8\uBB38", hasScripts: false, localeFiles: [] }),
     [],
   );
 });
