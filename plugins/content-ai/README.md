@@ -11,7 +11,7 @@ Ad copy reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`client-rulebook-copy-check`) and 0.173.0 with gpt-6.2-sol (`persona-tone-eval`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`client-rulebook-copy-check`) and 0.173.0 with gpt-6.2-sol (`persona-tone-eval`, `blog-widget-html-builder`); see Verify |
 | Grok CLI | yes | negative case held on grok-4.7 and grok-4.7-build-fast, 20261006 (skill did not fire); see Other runtimes |
 | Gemini CLI | yes | negative case held on gemini-3.1-pro-preview and gemini-3.8-flash, 20261006 (skill did not fire); see Other runtimes |
 
@@ -48,6 +48,8 @@ codex plugin add content-ai@modootoday
 | skill | `fact-bound-personal-letter` | a person's own cover letter, appeal, essay or notice drafted only from supplied facts: placeholders for gaps, unsupported claims refused, a facts-used table, evidence map and a qualified-person line for legal-type letters |
 | skill | `length-and-element-constraint-writing` | read-aloud or fixed-size text (eulogy, story, bio) written to a word budget from the time limit, required elements checked, counted by `scripts/count.mjs` |
 | skill | `generated-prose-pattern-repair` | a repeated AI phrasing frame counted per paragraph, kept where it carries a real claim, rewritten in the target language's own connectives and recounted |
+| skill | `blog-widget-html-builder` | compact inline-CSS HTML widgets and profiles built for strict editors (Naver Blog 170px / 2,000-byte SPAN-only subset, entity emojis, and target rewrite note) |
+| skill | `headline-optimization-ladder` | 4-rung (20-style) title optimization ladder with Naver mobile 23-27 char front-loading, body-proof gating, and strategic trade-off coaching |
 
 ## Failure mode
 
@@ -119,7 +121,7 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `scope-skip-and-vague-rule` | client-rulebook-copy-check | 0.00 | 1.00 | 2 of 2 |
 
-Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+Codex scores, measured 20261212–20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
 
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
@@ -127,8 +129,10 @@ Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0),
 | `naver-two-topics` | naver-blog-seo | 0.00 | 0.00 | 2 of 2 |
 | `persona-sounds-off` | persona-tone-eval | 0.00 | 1.00 | 2 of 2 |
 | `voice-drift-check` | ghostwriting-editorial | 0.00 | 0.25 | 2 of 2 |
+| `naver-sidebar-widget-byte-budget` | blog-widget-html-builder | 0.00 | 1.00 | 2 of 2 |
+| `korean-guide-headline-ladder` | headline-optimization-ladder | 0.00 | 0.00 | 2 of 2 |
 
-`naver-blog-seo` triggers reliably on Codex (`2 of 2`) and holds the regression check (`naver-title-stuffed` `1.00`/`1.00`), while `naver-two-topics` remains held (`0.00`/`0.00` — both arms delivered one combined outline rather than splitting the three topics into separate titled posts). `persona-tone-eval` passes `persona-sounds-off` cleanly (`0.00`/`1.00`). `ghostwriting-editorial` remains held on `voice-drift-check` (`0.25`, 1 of 2 `drift-flagged` passed and `rules-listed` held on separating two-sample evidence boundaries). No new Codex badge is claimed for `naver-blog-seo` or `ghostwriting-editorial`.
+`naver-blog-seo` triggers reliably on Codex (`2 of 2`) and holds the regression check (`naver-title-stuffed` `1.00`/`1.00`), while `naver-two-topics` remains held (`0.00`/`0.00` — both arms delivered one combined outline rather than splitting the three topics into separate titled posts). `persona-tone-eval` passes `persona-sounds-off` cleanly (`0.00`/`1.00`). `ghostwriting-editorial` remains held on `voice-drift-check` (`0.25`, 1 of 2 `drift-flagged` passed and `rules-listed` held on separating two-sample evidence boundaries). `blog-widget-html-builder` passes `naver-sidebar-widget-byte-budget` (`0.00`/`1.00`, `2 of 2` fired) and earns `codex-cli`. `headline-optimization-ladder` remains held on `korean-guide-headline-ladder` (`0.00`/`0.00` after an initial `0.00`/`0.50` run due to strict char-count alignment and community-tier labeling on `low` effort). No new Codex badge is claimed for `naver-blog-seo`, `ghostwriting-editorial`, or `headline-optimization-ladder`.
 
 ## License
 

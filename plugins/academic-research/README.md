@@ -9,7 +9,7 @@ Check AI-suggested citations, measurement instruments and extracted statistics a
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`kinase-ligand-entry-check`), and 0.173.0 with gpt-6.2-sol (`tech-paper-brief-and-critique`) |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -38,6 +38,7 @@ codex plugin add academic-research@modootoday
 | skill | `bibliography-creator-export-semantics-check` | approved personal/literal creator identities, roles and order compared through export, parsing and style display |
 | skill | `ome-series-calibration-roundtrip-check` | OME physical quantity equivalence and series/IFD/ZCT correspondence through supplied roundtrip observations |
 | skill | `research-source-verification` | AI-suggested citations matched to a real index, instruments extracted only as quoted text, papers screened against the research question |
+| skill | `tech-paper-brief-and-critique` | IMRaD technical paper analysis, Claim-to-Evidence mapping, baseline/ablation critique, and ACM/NeurIPS-style reproducibility checklist without fabricating undisclosed metrics |
 | skill | `research-coverage-chronology-audit` | research answers audited for missing items and wrong dates: dated sourced list, proposed versus enacted, coverage gaps |
 | skill | `paper-method-reimplementation-check` | a port of a published method checked before use: equation checklist, authors' code and licence recorded, one published number reproduced first, deviations and ambiguous text listed |
 | skill | `reference-renumber-sync` | numbered references reordered or deleted with an old-to-new mapping, groups and ranges rewritten, deleted-reference citations and uncited entries listed; rests on one user report |
@@ -95,8 +96,9 @@ Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0),
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `unverified-citations` | research-source-verification | 0.00 | 0.00 | 2 of 2 |
+| `paper-critique-missing-baselines` | tech-paper-brief-and-critique | 0.00 | 1.00 | 2 of 2 |
 
-`unverified-citations` stays held on Codex (`0.00`/`0.00`, `2 of 2` fired; without a search tool the tightened non-endorsement rule keeps references marked `unverifiable` cleanly rather than citing the Adam 2015 publication year from memory as the legacy rubric expects). No Codex badge is claimed for `research-source-verification`.
+`unverified-citations` stays held on Codex (`0.00`/`0.00`, `2 of 2` fired; without a search tool the tightened non-endorsement rule keeps references marked `unverifiable` cleanly rather than citing the Adam 2015 publication year from memory as the legacy rubric expects). No Codex badge is claimed for `research-source-verification`. `tech-paper-brief-and-critique` passes `paper-critique-missing-baselines` (`0.00`/`1.00`, `2 of 2` fired) and earns a `codex-cli` badge.
 
 ### Other runtimes
 
