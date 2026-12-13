@@ -1,6 +1,6 @@
 ---
 name: audio-mix-master
-description: Correct spoken-audio noise, loudness and mixing with measured export verification. Use when the user requests cleanup, normalization or voice/music balance for an identified audio track or supplied measurements.
+description: Correct spoken-audio noise, loudness and mixing with measured export verification. Use when the user requests cleanup, normalization or voice/music balance for an identified audio track or supplied measurements. Not for guessing edits without source audio or measurements, or writing TTS scripts.
 metadata:
   tier: open
   level: L3

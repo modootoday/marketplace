@@ -1,6 +1,6 @@
 ---
 name: peer-install
-description: Install and pair the peer bridge on both sides, including the two steps a person has to perform. Use when the operator asks to connect two agent sessions, or when peer messages are not arriving.
+description: Install and pair the peer bridge on both sides, including the two steps a person has to perform. Use when the operator asks to connect two agent sessions, or when peer messages are not arriving. Not for triaging received peer messages after setup or configuring general network firewalls.
 metadata:
   tier: open
   level: L2

@@ -1,6 +1,6 @@
 ---
 name: claude-in-chrome-remote-relay
-description: Choose how browser work gets done across Claude Code sessions, send it in a fixed message format and read the answer. Use when a task needs a real browser through Claude in Chrome and this session may not have one, when browser work must be handed to another session that does, or when an answer message starting [claude-in-chrome-remote v1] RES arrives.
+description: Choose how browser work gets done across Claude Code sessions, send it in a fixed message format and read the answer. Use when a task needs a real browser through Claude in Chrome and this session may not have one, when browser work must be handed to another session that does, or when an answer message starting [claude-in-chrome-remote v1] RES arrives. Not for ordinary coding tasks that need no browser or standalone connectivity diagnostics.
 metadata:
   tier: open
   level: L3

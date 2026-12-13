@@ -1,6 +1,6 @@
 ---
 name: document-normalization
-description: Bring an existing pile of design documents into a schema without losing content or inventing values. Use when backfilling frontmatter, normalising status vocabularies, splitting an over-long document, or reviewing a stale one.
+description: Bring an existing pile of design documents into a schema without losing content or inventing values. Use when backfilling frontmatter, normalising status vocabularies, splitting an over-long document, or reviewing a stale one. Not for authoring brand-new design documents from scratch or implementing application code.
 metadata:
   tier: open
   level: L3

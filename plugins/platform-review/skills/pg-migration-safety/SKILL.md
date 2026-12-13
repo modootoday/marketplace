@@ -1,6 +1,6 @@
 ---
 name: pg-migration-safety
-description: Review a PostgreSQL schema migration for production safety - which statements take locks that block reads or writes, how long they hold them, CONCURRENTLY and NOT VALID patterns, backfills in batches, lock and statement timeouts, and the deploy order between code and schema. Use before running a migration on a live Postgres database, or when a migration caused downtime. Not for ClickHouse or query tuning.
+description: Review a PostgreSQL schema migration for production safety - which statements take locks that block reads or writes, how long they hold them, CONCURRENTLY and NOT VALID patterns, backfills in batches, lock and statement timeouts, and the deploy order between code and schema. Use when preparing to run a migration on a live Postgres database, or when a migration caused downtime. Not for ClickHouse or query tuning.
 metadata:
   tier: open
   level: L3

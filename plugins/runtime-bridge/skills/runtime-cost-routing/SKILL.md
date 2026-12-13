@@ -1,6 +1,6 @@
 ---
 name: runtime-cost-routing
-description: Compare subscription allowance and token billing for the same workload before routing it to an agent runtime. Use when choosing between an included CLI allowance and a paid API route, estimating a peer job's cost, or evaluating a runtime subscription. Use real input, cache, output and tool counts, preserve the quota floor, and enforce a spend cap before paid execution.
+description: Compare subscription allowance and token billing for the same workload before routing it to an agent runtime. Use when choosing between an included CLI allowance and a paid API route, estimating a peer job's cost, or evaluating a runtime subscription. Use real input, cache, output and tool counts, preserve the quota floor, and enforce a spend cap before paid execution. Not for quickly checking remaining quota reset times without estimating token counts or costs.
 metadata:
   tier: open
   level: L3

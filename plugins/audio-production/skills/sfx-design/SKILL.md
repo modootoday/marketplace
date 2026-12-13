@@ -1,6 +1,6 @@
 ---
 name: sfx-design
-description: Design a coherent set of timed interface or video sound effects with source rights and event playback checks. Use when the user requests action feedback, notification sounds or event-timed effects and stingers.
+description: Design a coherent set of timed interface or video sound effects with source rights and event playback checks. Use when the user requests action feedback, notification sounds or event-timed effects and stingers. Not for composing full background music tracks or speech-focused podcast mixing.
 metadata:
   tier: open
   level: L3

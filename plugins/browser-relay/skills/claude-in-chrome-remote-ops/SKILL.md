@@ -1,6 +1,6 @@
 ---
 name: claude-in-chrome-remote-ops
-description: Report whether this session can do browser work through Claude in Chrome and which route it would take, or run a small read-only smoke test of that route. Use when asked to check the claude-in-chrome-remote setup, whether a browser session is visible, or to verify the route end to end.
+description: Report whether this session can do browser work through Claude in Chrome and which route it would take, or run a small read-only smoke test of that route. Use when asked to check the claude-in-chrome-remote setup, whether a browser session is visible, or to verify the route end to end. Not for executing page-interaction tasks or relaying browser work to another session.
 metadata:
   tier: open
   level: L2

@@ -1,6 +1,6 @@
 ---
 name: claude-in-chrome-remote-executor
-description: Answer a browser request or handoff that another session sent in the claude-in-chrome-remote format, by running it with the browser connected to this session or replying that it cannot. Use when a message from another session starts with [claude-in-chrome-remote followed by any version such as v1 or v9.
+description: Answer a browser request or handoff that another session sent in the claude-in-chrome-remote format, by running it with the browser connected to this session or replying that it cannot. Use when a message from another session starts with [claude-in-chrome-remote followed by any version such as v1 or v9. Not for controlling a browser directly without a remote relay message or composing a new relay request.
 metadata:
   tier: open
   level: L3

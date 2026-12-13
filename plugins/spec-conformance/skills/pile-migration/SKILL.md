@@ -1,6 +1,6 @@
 ---
 name: pile-migration
-description: Work through a dossier of existing documents and decide each one's status, relationships and placement by reading it. Use when normalising an accumulated document set into a schema.
+description: Work through a dossier of existing documents and decide each one's status, relationships and placement by reading it. Use when normalising an accumulated document set into a schema. Not for writing a new single document or bulk-moving files by filename without reading their contents.
 metadata:
   tier: open
   level: L3

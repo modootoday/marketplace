@@ -1,6 +1,6 @@
 ---
 name: claude-plugin-eval
-description: Evaluate plugin skill activation and answer quality with Claude Code native plugin eval, paired baseline runs, case graders, common JSON results, and local HTML reports. Use when a user requests Claude plugin regression or release evaluation.
+description: Evaluate plugin skill activation and answer quality with Claude Code native plugin eval, paired baseline runs, case graders, common JSON results, and local HTML reports. Use when a user requests Claude plugin regression or release evaluation. Not for evaluating agent runtimes other than Claude Code or building a new plugin from scratch.
 metadata:
   tier: open
   level: L3

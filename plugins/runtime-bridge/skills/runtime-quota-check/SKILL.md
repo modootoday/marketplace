@@ -1,6 +1,6 @@
 ---
 name: runtime-quota-check
-description: Check remaining allowance and reset times before choosing an installed agent runtime for a job. Use when a runtime is near its quota, several CLIs are available, or asked where a job can run without exhausting a subscription. Normalize every applicable window, reject stale or unknown readings, reserve a floor after the job, and save the routing evidence.
+description: Check remaining allowance and reset times before choosing an installed agent runtime for a job. Use when a runtime is near its quota, several CLIs are available, or asked where a job can run without exhausting a subscription. Normalize every applicable window, reject stale or unknown readings, reserve a floor after the job, and save the routing evidence. Not for comparing pay-as-you-go API token billing against subscription unit costs.
 metadata:
   tier: open
   level: L3

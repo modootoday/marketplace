@@ -1,6 +1,6 @@
 ---
 name: tts-subtitle-sync
-description: Create audio-timed Korean captions or screen cues with spoken/display mapping and SRT, WebVTT and frame-numbered exports. Use when the user requests alignment of supplied known narration text with an identifiable voice track.
+description: Create audio-timed Korean captions or screen cues with spoken/display mapping and SRT, WebVTT and frame-numbered exports. Use when the user requests alignment of supplied known narration text with an identifiable voice track. Not for transcribing speech into a brand-new script or diagnosing global audio-video offset and drift.
 metadata:
   tier: open
   level: L3

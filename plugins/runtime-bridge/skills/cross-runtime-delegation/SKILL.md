@@ -1,6 +1,6 @@
 ---
 name: cross-runtime-delegation
-description: Hand a bounded implementation or audit job to a different agent CLI using a brief file and a result file, explicit permissions, a single launch and enforced limits. Use when asked to offload work to Claude Code, Codex CLI, Gemini CLI, Grok CLI or Antigravity CLI, or prepare its runnable handoff. For an independent second opinion on an existing result or release claim, use cross-runtime-second-opinion. Verify returned artifacts before relying on completion claims.
+description: Hand a bounded implementation or audit job to a different agent CLI using a brief file and a result file, explicit permissions, a single launch and enforced limits. Use when asked to offload work to Claude Code, Codex CLI, Gemini CLI, Grok CLI or Antigravity CLI, or prepare its runnable handoff. For an independent second opinion on an existing result or release claim, use cross-runtime-second-opinion. Verify returned artifacts before relying on completion claims. Not for requesting an independent adversarial second opinion on an existing result or accepting claims without inspecting artifacts.
 metadata:
   tier: open
   level: L3

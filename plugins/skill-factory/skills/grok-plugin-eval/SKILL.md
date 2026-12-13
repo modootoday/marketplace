@@ -1,6 +1,6 @@
 ---
 name: grok-plugin-eval
-description: Evaluate a plugin's skill activation and answer quality with Grok CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use for plugin regressions and release checks.
+description: Evaluate a plugin's skill activation and answer quality with Grok CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use when running Grok CLI plugin regressions and release checks. Not for evaluating runtimes outside Grok CLI or general model benchmarking.
 metadata:
   tier: open
   level: L3

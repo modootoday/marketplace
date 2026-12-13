@@ -1,6 +1,6 @@
 ---
 name: rule-enforcement
-description: Judge whether a written agent rule will actually hold, and decide whether to enforce it, keep it as guidance, or delete it. Use when adding a rule to an agent instruction file, or when the same mistake keeps recurring despite being documented.
+description: Judge whether a written agent rule will actually hold, and decide whether to enforce it, keep it as guidance, or delete it. Use when adding a rule to an agent instruction file, or when the same mistake keeps recurring despite being documented. Not for general code review or implementing features unrelated to rule enforcement.
 metadata:
   tier: open
   level: L1

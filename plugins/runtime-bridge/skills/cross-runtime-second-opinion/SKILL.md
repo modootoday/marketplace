@@ -1,6 +1,6 @@
 ---
 name: cross-runtime-second-opinion
-description: Obtain or prepare an independent, adversarial second opinion from another agent runtime before trusting a result or approving a release. Use for peer review, requests for another CLI to challenge an existing result, or deciding whether model agreement is sufficient evidence, including reviews whose execution is deferred. Provide a runnable file handoff and a separate local acceptance probe. General work offloading belongs to cross-runtime-delegation.
+description: Obtain or prepare an independent, adversarial second opinion from another agent runtime before trusting a result or approving a release. Use when requesting peer review, challenging an existing result from another CLI, or deciding whether model agreement is sufficient evidence (including deferred reviews). Not for general implementation offloading across runtimes.
 metadata:
   tier: open
   level: L3
