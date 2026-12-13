@@ -38,6 +38,7 @@ codex plugin add it-ops@modootoday
 | Kind | Name | Covers |
 | --- | --- | --- |
 | skill | `anonymized-script-patch-back` | a change made on a scrubbed script applied to the real one through a local replacement table, hunk only, with an outbound-text check (one evidence record) |
+| skill | `nocode-workflow-automation-design` | fault-tolerant workflow and AI/MCP automation blueprints (Make.com, n8n, Zapier) with deterministic idempotency keys, exponential backoff retries, Dead-Letter Queues, and bound HITL approvals |
 
 ## Failure mode
 
@@ -92,6 +93,14 @@ One original repeated-context case was measured again after a minimal closing-re
 | Codex CLI | gpt-6.1-sol | `patch-back-repeated-context-drift` | anonymized-script-patch-back | 0.00 | 1.00 | 2/2 | 2026-10-08 |
 
 The follow-up used codex-cli 0.161.0, gpt-6.1-sol subjects and judges, two runs per arm and three votes per answer: six PASS and six FAIL votes, four completed answers and no model errors. Both With replies supplied owner-local scan commands and explicitly stated that script behavior and absence of leakage remain unverified until the corresponding local checks are completed. Both baselines already held ambiguous target selection; that hold is not a new benefit. The bounded difference is reporting and local-check planning completeness, not proven script behavior, actual patch application, leak detection or a general security guarantee. No private script, replacement table, credential or host was inspected or used. No new Claude comparison was performed.
+
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `refund-webhook-idempotency-dlq` | nocode-workflow-automation-design | 0.00 | 0.50 | 2 of 2 |
+
+`refund-webhook-idempotency-dlq` fired cleanly (`2 of 2`), passed run 1 (`1.00`), and omitted explicit HTTP header wording / full transient-5xx matrix on run 2 (`0.00` initial and re-run). `nocode-workflow-automation-design` remains held without a Codex badge.
 
 ## License
 
