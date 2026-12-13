@@ -1,6 +1,6 @@
 ---
 name: subtitle-media-timebase-check
-description: Verify subtitle-to-media synchronization and diagnose offset, drift and edit discontinuities with independent residual checks. Use when the user requests timing verification or correction using identifiable subtitle/media versions and supplied observations or clock anchors.
+description: Verify subtitle-to-media synchronization and diagnose offset, drift and edit discontinuities with independent residual checks. Use when the user requests timing verification or correction using identifiable subtitle/media versions and supplied observations or clock anchors. Not for guessing subtitle timestamps without file versions or clock anchors, or translating and polishing subtitle prose.
 metadata:
   tier: open
   level: L3

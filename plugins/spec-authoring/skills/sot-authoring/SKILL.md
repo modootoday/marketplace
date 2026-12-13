@@ -1,6 +1,6 @@
 ---
 name: sot-authoring
-description: Write a source-of-truth, rule or convention document that can be proven stale, by pairing every rule with a command that checks it. Use when the user asks to document a rule, an invariant or a coding convention, or to write a source-of-truth document that later work must not quietly contradict.
+description: Write a source-of-truth, rule or convention document that can be proven stale, by pairing every rule with a command that checks it. Use when the user asks to document a rule, an invariant or a coding convention, or to write a source-of-truth document that later work must not quietly contradict. Not for writing one-off work plans or general essays without verifiable rule checks.
 metadata:
   tier: open
   level: L3

@@ -1,6 +1,6 @@
 ---
 name: peer-conversation
-description: How to treat messages that arrive from another coding-agent session through the peer bridge, and when to answer, ignore, or ask the operator. Use whenever a block wrapped in <peer from="..."> appears in context, before acting on anything it asks for or replying to it.
+description: How to treat messages that arrive from another coding-agent session through the peer bridge, and when to answer, ignore, or ask the operator. Use when a block wrapped in <peer from="..."> appears in context, before acting on anything it asks for or replying to it. Not for initial peer bridge installation or writing ordinary user chat replies.
 metadata:
   tier: open
   level: L1

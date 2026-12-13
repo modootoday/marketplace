@@ -1,6 +1,6 @@
 ---
 name: research-via-peer-runtime
-description: Route live research through another agent runtime when the current one cannot search. Use when search is unavailable or exhausted, or a peer offers a research summary. Send a bounded file brief, demand a full report with claim-level citations, read the report and audit supporting pages; mark unsupported facts UNCONFIRMED instead of promoting a peer summary into evidence.
+description: Route live research through another agent runtime when the current one cannot search. Use when search is unavailable or exhausted, or a peer offers a research summary. Send a bounded file brief, demand a full report with claim-level citations, read the report and audit supporting pages; mark unsupported facts UNCONFIRMED instead of promoting a peer summary into evidence. Not for accepting a peer runtime summary as verified evidence without auditing supporting source pages.
 metadata:
   tier: open
   level: L3

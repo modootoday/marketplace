@@ -1,6 +1,6 @@
 ---
 name: scene-narration-change-ledger
-description: Reconcile narration take validity and regeneration blockers in a scene ledger. Use when the user requests the impact of script, display or approved voice/settings changes on existing scene takes, alignment and dependent captions.
+description: Reconcile narration take validity and regeneration blockers in a scene ledger. Use when the user requests the impact of script, display or approved voice/settings changes on existing scene takes, alignment and dependent captions. Not for recording or generating brand-new narration from scratch without a scene ledger or change history.
 metadata:
   tier: open
   level: L3

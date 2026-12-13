@@ -1,6 +1,6 @@
 ---
 name: skill-catalog-navigator
-description: Find, check and load the right skill from a skill catalog server instead of guessing. Use when a task might have a dedicated skill, when the pmcp tools (skill_find, skill_catalog, skill_describe, skill_call, skill_read) are available, or when a search for a skill came back empty.
+description: Find, check and load the right skill from a skill catalog server instead of guessing. Use when a task might have a dedicated skill, when the pmcp tools (skill_find, skill_catalog, skill_describe, skill_call, skill_read) are available, or when a search for a skill came back empty. Not for authoring a new skill package or building skill hosting infrastructure without a catalog server.
 metadata:
   tier: open
   level: L1

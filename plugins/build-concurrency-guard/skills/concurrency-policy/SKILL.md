@@ -1,6 +1,6 @@
 ---
 name: concurrency-policy
-description: Diagnose build or test resource contention and choose measured limits for parent fan-out, concurrent tasks and internal worker pools. Use for slow startup, loaded or shared hosts, memory budgets, or questions about how many workers to allow. Not for ordinary command syntax, selecting one test file, filtering test names or running a single test when no resource or concurrency problem is raised.
+description: Diagnose build or test resource contention and choose measured limits for parent fan-out, concurrent tasks and internal worker pools. Use when diagnosing slow startup, loaded or shared hosts, memory budgets, or questions about how many workers to allow. Not for ordinary command syntax, selecting one test file, filtering test names or running a single test when no resource or concurrency problem is raised.
 metadata:
   tier: open
   level: L1

@@ -1,6 +1,6 @@
 ---
 name: codex-plugin-eval
-description: Evaluate a plugin's skill activation and answer quality with Codex CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use for plugin regressions and release checks.
+description: Evaluate a plugin's skill activation and answer quality with Codex CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use when running Codex CLI plugin regressions and release checks. Not for evaluating other agent CLIs or writing ordinary software unit tests.
 metadata:
   tier: open
   level: L3

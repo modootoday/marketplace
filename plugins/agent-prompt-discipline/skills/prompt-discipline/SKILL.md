@@ -1,6 +1,6 @@
 ---
 name: prompt-discipline
-description: Decide what belongs in the system prompt of an agent that calls tools, and what to leave out, with the symptom each omission produces. Use when writing or reviewing a tool-using agent's instructions, or when an agent misuses its own tools.
+description: Decide what belongs in the system prompt of an agent that calls tools, and what to leave out, with the symptom each omission produces. Use when writing or reviewing a tool-using agent's instructions, or when an agent misuses its own tools. Not for polishing single-turn writing prompts or designing multi-file modular prompt architectures.
 metadata:
   tier: open
   level: L1

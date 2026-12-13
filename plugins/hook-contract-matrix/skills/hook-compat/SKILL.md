@@ -1,6 +1,6 @@
 ---
 name: hook-compat
-description: Judge whether a lifecycle hook actually works in a given coding agent, and what to do when two agents disagree. Use when writing hooks meant to run in more than one agent, or when a hook appears to do nothing.
+description: Judge whether a lifecycle hook actually works in a given coding agent, and what to do when two agents disagree. Use when writing hooks meant to run in more than one agent, or when a hook appears to do nothing. Not for general application feature work or debugging scripts unrelated to coding-agent hooks.
 metadata:
   tier: open
   level: L1

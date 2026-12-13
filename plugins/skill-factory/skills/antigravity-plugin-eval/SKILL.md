@@ -1,6 +1,6 @@
 ---
 name: antigravity-plugin-eval
-description: Evaluate a plugin's skill activation and answer quality with Antigravity CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use for plugin regressions and release checks.
+description: Evaluate a plugin's skill activation and answer quality with Antigravity CLI, paired with and without the plugin, scored cases, JSON results, and an HTML report. Use when running Antigravity CLI plugin regressions and release checks. Not for evaluating other agent CLIs or authoring new skill documents.
 metadata:
   tier: open
   level: L3

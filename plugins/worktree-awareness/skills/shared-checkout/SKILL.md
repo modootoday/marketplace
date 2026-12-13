@@ -1,6 +1,6 @@
 ---
 name: shared-checkout
-description: Work safely in a repository other agent sessions are also working in, including how to commit without capturing someone else's changes. Use when other working trees exist, when the tree is already dirty, or when a gate fails on files you did not touch.
+description: Work safely in a repository other agent sessions are also working in, including how to commit without capturing someone else's changes. Use when other working trees exist, when the tree is already dirty, or when a gate fails on files you did not touch. Not for ordinary single-user branch workflows or initializing a brand-new repository.
 metadata:
   tier: open
   level: L1

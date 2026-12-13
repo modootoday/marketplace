@@ -1,6 +1,6 @@
 ---
 name: plan-authoring
-description: Write a plan document that states what is proposed, what was measured, and what is still unverified, and that can be superseded without being deleted. Use when starting multi-step work or recording an investigation.
+description: Write a plan document that states what is proposed, what was measured, and what is still unverified, and that can be superseded without being deleted. Use when starting multi-step work or recording an investigation. Not for recording already-decided permanent rules or post-hoc architecture decisions.
 metadata:
   tier: open
   level: L2
