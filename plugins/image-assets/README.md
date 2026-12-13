@@ -9,7 +9,7 @@ Images that hold up at their real size: share images rendered from HTML with Kor
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`image-postprocess`, `svg-icon-illustration`) and 0.173.0 with gpt-6.2-sol (`product-shot-direction`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`image-postprocess`, `svg-icon-illustration`) and 0.173.0 with gpt-6.2-sol (`product-shot-direction`, `image-edit-prompt-architect`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -45,6 +45,7 @@ codex plugin add image-assets@modootoday
 | skill | `subject-cutout-alpha-matte-check` | a background-removed subject checked by measured alpha, baked checkerboards, graded mattes for glass and hair, and composites over light, dark and target backgrounds; it checks cutouts and does not make them |
 | skill | `sprite-sheet-rig-and-frame-audit` | a generated 2D sprite sheet, direction atlas or equipment overlay checked against its frame manifest and rig: missing or duplicated directions, held-prop handedness, mirror-pair warnings and a per-frame fail table; it audits and does not draw frames |
 | skill | `comfyui-workflow-live-schema-check` | a ComfyUI graph written and checked against the installed nodes, model files and link types, missing parts reported instead of assumed, a condition-to-output table for batches and a failure log mapped to one cause with a before and after link diff; it checks and plans and does not run the graph or generate images |
+| skill | `image-edit-prompt-architect` | five-part multimodal image-edit contracts with subject/brand locks, multi-turn isolation, grounded contact lighting, and C2PA / AI disclosure verification |
 
 ## Failure mode
 
@@ -105,6 +106,9 @@ Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0),
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `tea-tin-lifestyle` | product-shot-direction | 0.00 | 1.00 | 2 of 2 |
+| `product-edit-brand-lock-multiturn` | image-edit-prompt-architect | 0.00 | 1.00 | 2 of 2 |
+
+`image-edit-prompt-architect` passes `product-edit-brand-lock-multiturn` (`0.00`/`1.00`, `2 of 2` fired) and earns a `codex-cli` badge.
 
 ## Scene asset maintenance release 0.5.1
 
