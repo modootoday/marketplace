@@ -7,6 +7,7 @@ metadata:
   domain: photography
   install: optional
   keywords: [batch grading, white balance, DNG, RAW export, film look, preview versus export]
+  locales: [ko]
   verified-runtimes: [claude-code]
 ---
 
@@ -20,20 +21,26 @@ file lists the user supplies.
 ## Steps
 
 1. Group the files by scene and lighting (indoor tungsten, daylight, mixed). Continuity is
-   judged inside a scene: white, skin tone and exposure should agree there. Do not force one
-   white balance across scenes whose light differs on purpose; list those differences as kept.
+   judged inside a scene: white, skin tone and exposure should agree there. Never prescribe
+   one global white balance, temperature, or tint across scenes whose light differs on purpose
+   (for example warm indoor tungsten vs. outdoor daylight); list those intended lighting
+   differences as kept.
 2. Prefer a base profile that carries only exposure and white balance, with the look applied
    after it, so a scene correction does not fight the style. Ask which adjustments are the look.
-3. Preview versus export: compare the preview and the exported file on colour space and profile,
-   clipped highlight and shadow share, resolution and bit depth. Any mismatch is reported with
-   both values; "looks the same" is not a check.
+3. Preview versus export: compare the preview and the exported file on colour space and ICC
+   profile for the delivery target (e.g., `sRGB` for web vs. `Display P3` or `Adobe RGB`
+   for print), clipped highlight and shadow share, resolution and bit depth. Any mismatch
+   is reported with both values; "looks the same" is not a check.
 4. File mapping: list input count, decoded count, output count. Name every file that failed to
    open or has no output, and say the batch is incomplete until each is accounted for. Never
    report the full input count as processed when the log shows fewer.
 5. A tool that runs on the user's machine is not shown to run on another. Say which
    environment was verified and which was not.
-6. The photographer approves the look on a sample of each scene before the full batch. List the
-   frames with the largest deviation for manual review.
+6. Treat **photographer approval of a sample from each scene as a hard prerequisite before
+   running the full batch**. Explicitly list (or ask the pipeline/photographer to output a
+   ranked list of) the frames with the largest colour or exposure deviation from the look
+   for manual review — keep this largest-deviation list distinct from failed/unopened files.
+   Korean checklist items are in `references/batch-grade-checklist.ko.md`.
 
 ## Output
 

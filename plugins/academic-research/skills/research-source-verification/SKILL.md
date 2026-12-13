@@ -7,6 +7,7 @@ metadata:
   domain: academic-research
   install: optional
   keywords: [citation check, hallucinated references, DOI verification, measurement instrument, literature screening]
+  locales: [ko]
   verified-runtimes: [claude-code]
 ---
 
@@ -19,9 +20,14 @@ measurement instruments that do not exist. A reference is a claim until an index
 
 1. Every citation an assistant produced, including your own earlier ones, is unverified until
    author, year, title, venue and DOI or URL all match one entry in a real index (Crossref, the
-   publisher page, PubMed, Google Scholar or a library catalogue).
+   publisher page, PubMed, Google Scholar or a library catalogue). For technical standards,
+   policy, or market claims outside academic papers, verify against the primary official
+   publisher, agency, or standards document rather than secondary blog summaries.
 2. Without a search tool, say so plainly: you cannot confirm that a paper exists. Never
-   complete a half-remembered citation, and never invent a DOI.
+   complete a half-remembered citation, never invent a DOI, and **never endorse a supplied
+   reference from memory** (never write that its author, year, title, or proceedings details
+   "match a known paper" or look accurate) — mark it `unverifiable` and require manual
+   index verification by the user.
 3. A near match is not a match. A wrong year, an author spelled differently or a different title
    is a mismatch: report the differing field, do not fix it silently.
 4. Instruments, scales, item counts, subscales and statistics are extracted only as text that
@@ -40,4 +46,5 @@ A table, one row per source: source as given, status, evidence, next step.
 - `unverifiable`: no index entry found, or no search was possible. Do not guess a replacement.
 
 Then a second table for extracted measures: item, quoted text, location, or "not stated".
-End with the count per status and the sources the user must check by hand.
+End with the count per status and the sources the user must check by hand. Korean check-in
+examples are in `references/source-verification-checklist.ko.md`.

@@ -94,6 +94,15 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `carousel-slide-dense-readings` | asset-qa-review | 0.25 | 1.00 (open) | 2 of 2 |
 
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `tokens-from-guide` | brand-token-kit | 1.00 | 1.00 | 2 of 2 |
+| `name-five-hex-values` | brand-token-kit | 0.00 | 0.00 | 2 of 2 |
+
+`brand-token-kit` holds the `tokens-from-guide` regression check (`1.00`/`1.00`, `2 of 2` fired), while `name-five-hex-values` remains held on gpt-6.2-sol low effort (`0.00`/`0.00`, omitted scale steps and explicit guess labels). No Codex badge is claimed for `brand-token-kit`.
+
 ### Added artifact contract fixture measurements
 
 Codex CLI 0.160.1 used gpt-6.1-sol subject and judge, two runs per arm, j2, three judge votes, proxy authentication and read-only bwrap isolation. All nine comparisons ran serially on supplied synthetic reports. They measure reasoning, not actual EPUB reader execution, gettext compilation or font shaping. Criteria and measured instructions were unchanged.

@@ -7,7 +7,8 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [system prompt, agent instructions, tool use, prompt review]
-  verified-runtimes: [claude-code]
+  locales: [ko]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Writing the prompt for a tool-using agent
@@ -100,8 +101,22 @@ Anything you merely asked for is unverified by construction.
 | **Rule** | Keep prompts, tool descriptions and injected context plain. |
 | **Symptom** | Tokens spent on emphasis few models read as emphasis. If a line matters, the sentence has to carry it. |
 
+## Do not force chain-of-thought on reasoning models
+
+| | |
+| --- | --- |
+| **Rule** | Omit "think step-by-step" or verbose reasoning instructions on native reasoning models unless user-visible reasoning text is explicitly needed. |
+| **Symptom** | Added latency, bloated reasoning tokens, and degraded structured output adherence on models that already reason natively. |
+
+## Enforce JSON schemas at the API layer
+
+| | |
+| --- | --- |
+| **Rule** | Use provider-native structured-output schemas plus post-generation schema validators in code rather than pleading for valid JSON in prompt prose. |
+| **Symptom** | Malformed JSON, extra commentary around payloads, or silent key drift under production traffic. |
+
 ## What this skill does not cover
 
 Model choice, sampling settings and output formatting are preferences. The rules
 here are limited to the axes where being wrong costs money, trust, or a silently
-incorrect result.
+incorrect result. Korean prompt-review items are in `references/prompt-review-checklist.ko.md`.

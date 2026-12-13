@@ -9,7 +9,7 @@ Images that hold up at their real size: share images rendered from HTML with Kor
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`image-postprocess`, `svg-icon-illustration`) and 0.173.0 with gpt-6.2-sol (`product-shot-direction`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -99,6 +99,12 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `ceramics-webp-batch` | image-postprocess | 0.00 | 1.00 | 2 of 2 |
 | `tidy-pasted-toolbar-svgs` | svg-icon-illustration | 0.00 | 1.00 | 2 of 2 |
+
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `tea-tin-lifestyle` | product-shot-direction | 0.00 | 1.00 | 2 of 2 |
 
 ## Scene asset maintenance release 0.5.1
 

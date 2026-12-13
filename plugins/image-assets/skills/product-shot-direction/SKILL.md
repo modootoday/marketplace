@@ -8,11 +8,12 @@ metadata:
   install: optional
   approval: scripts
   keywords: [product photo, AI product shot, image editing, label fidelity, shot approval, lifestyle photo]
+  locales: [ko]
   requires:
     bin: [python3]
     capabilities: [image.edit, image.generate]
   output-license: the user's own product photos; generated output follows the terms of the model used, which the ledger records
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Product shots that keep the real product
@@ -42,12 +43,14 @@ better on a plain background.
 
 ## 2. Generate from the photo
 
-Use the editing capability with the photo as the input image. Ask to change only background and
-lighting and to keep the product exactly. Keep the seed when the tool exposes one. Generate a
-few variants, not dozens; a product shot is chosen, not mined.
-
-When an edit keeps failing on fine print, generate the scene without the product and composite
-the real cut-out photo into it, matching light direction and adding a contact shadow.
+- **Warn about label & logo drift**: explicitly tell the user in your plan or answer that
+  image generation and editing models frequently alter logos, fine label text, and numeric
+  units/weights (such as `80 g` or `30 ml`), so inspecting every candidate zoomed in against
+  the original product photo is mandatory.
+- Use the editing capability with the real product photo as the input image (or composite
+  the real cut-out photo onto a generated scene when edits break fine print). Ask to change
+  only background and lighting and to keep the product exact. Keep the seed when the tool
+  exposes one. Generate a few variants, not dozens; a product shot is chosen, not mined.
 
 ## 3. Record every candidate
 
@@ -82,5 +85,8 @@ Any failure is a rejection with its reason:
 ## 5. Approve and export
 
 A person approves (`approve s-0003 --by <name>`). `export-approved <dir>` copies only approved
-shots with a manifest of prompt, model, seed, lineage, check result and licence. If the image is
-used in an ad, follow the platform's AI labelling rules.
+shots with a manifest of prompt, model, seed, lineage, check result and licence. Preserve
+machine-readable provenance metadata (such as C2PA manifests when supported by the pipeline)
+alongside any visible AI disclosure required by marketplace, ad-platform, or statutory rules
+(including South Korea's AI Basic Act Article 31 for synthetic commercial media). Korean
+checklist examples are in `references/product-shot-checklist.ko.md`.

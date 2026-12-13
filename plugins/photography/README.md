@@ -78,6 +78,14 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | --- | --- | --- | --- | --- |
 | `harbour-stock-csv` | stock-photo-metadata-format-check | 0.00 | 1.00 | 2 of 2 |
 
+Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `dng-batch-look` | photo-batch-grade-and-export-match | 0.00 | 0.25 | 2 of 2 |
+
+`dng-batch-look` stays held on Codex (`0.00`/`0.25`, `2 of 2` fired; baseline `files-and-export` passed in run 1 while `scene-and-approval` held because the supplied log has no colour-deviation data to list specific frames directly). No new Codex badge is claimed for `photo-batch-grade-and-export-match`.
+
 ## License
 
 MIT
