@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  CATALOG_I18N_FILE_RE,
+  catalogI18nFindings,
   descriptionDriftFindings,
   duplicatePluginFindings,
   gatedNameFindings,
@@ -407,4 +409,53 @@ test("free and paid tiers enforce English-surface and emoji bans matching open t
     skillFindings({ tier: "internal", dirName: "demo", front: internalFront, body: "\uD55C\uAD6D\uC5B4 \uBCF8\uBB38", hasScripts: false, localeFiles: [] }),
     [],
   );
+});
+
+test("catalogI18nFindings validates references/catalog.<locale>.md rules across tiers", () => {
+  const koText = "\uD55C\uAD6D\uC5B4 \uC694\uC57D \uD14C\uC2A4\uD2B8 \uBB38\uC7A5\uC785\uB2C8\uB2E4.";
+  const koCond = "\uD55C\uAD6D\uC5B4 \uC801\uC6A9 \uC870\uAC74 \uC124\uBA85\uC785\uB2C8\uB2E4.";
+  const koNotFor = "\uC77C\uBC18 \uC601\uBB38 \uC791\uC5C5\uC5D0\uB294 \uB9DE\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.";
+  const koPrompt1 = "\uD14C\uC2A4\uD2B8 \uD504\uB86C\uD504\uD2B8 \uC608\uC2DC 1\uBC88\uC785\uB2C8\uB2E4.";
+  const koPrompt2 = "\uD14C\uC2A4\uD2B8 \uD504\uB86C\uD504\uD2B8 \uC608\uC2DC 2\uBC88\uC785\uB2C8\uB2E4.";
+  const validKo = [
+    "---",
+    `summary: "${koText}"`,
+    `use-when: "${koCond}"`,
+    `not-for: "${koNotFor}"`,
+    "sample-prompts:",
+    `  - "${koPrompt1}"`,
+    `  - "${koPrompt2}"`,
+    "---",
+    "",
+    "# Demo (KO catalog metadata)",
+  ].join("\n");
+  assert.deepEqual(catalogI18nFindings({ tier: "open", dirName: "demo", locale: "ko", raw: validKo }), []);
+  assert.deepEqual(catalogI18nFindings({ tier: "free", dirName: "demo", locale: "ko", raw: validKo }), []);
+  assert.deepEqual(catalogI18nFindings({ tier: "paid", dirName: "demo", locale: "ko", raw: validKo }), []);
+
+  const validJa = [
+    "---",
+    'summary: "\u3053\u306E\u30B9\u30AD\u30EB\u306F\u30AB\u30BF\u30ED\u30B0\u7528\u306E\u65E5\u672C\u8A9E\u8981\u7D04\u3067\u3059\u3002"',
+    'use-when: "\u65E5\u672C\u8A9E\u306E\u30AC\u30A4\u30C9\u304C\u5FC5\u8981\u306A\u3068\u304D\u306B\u4F7F\u3044\u307E\u3059\u3002"',
+    'not-for: "\u5225\u306E\u5358\u4F53\u4F5C\u696D\u306B\u306F\u5411\u304D\u307E\u305B\u3093\u3002"',
+    "sample-prompts:",
+    '  - "\u65E5\u672C\u8A9E\u30B5\u30F3\u30D7\u30EB\u30D7\u30ED\u30F3\u30D7\u30C8\u3092\u4F5C\u6210\u3057\u3066\u304F\u3060\u3055\u3044\u3002"',
+    "---",
+    "",
+    "# Demo (JA catalog metadata)",
+  ].join("\n");
+  assert.deepEqual(catalogI18nFindings({ tier: "open", dirName: "demo", locale: "ja", raw: validJa }), []);
+
+  const badJa = validJa.replace("\u65E5\u672C\u8A9E\u306E", "\uD55C\uAD6D\uC5B4 ");
+  const jaErrors = catalogI18nFindings({ tier: "open", dirName: "demo", locale: "ja", raw: badJa });
+  assert.ok(jaErrors.some((m) => m.includes("Korean text outside .ko.md")));
+
+  const missingPrompt = '---\nsummary: "\uC9E7\uC74C"\nuse-when: "\uC801\uC808\uD55C \uC870\uAC74 \uC124\uBA85\uC785\uB2C8\uB2E4."\n---\n';
+  const shortErrors = catalogI18nFindings({ tier: "open", dirName: "demo", locale: "ko", raw: missingPrompt });
+  assert.ok(shortErrors.some((m) => m.includes("summary must be 10-240 characters")));
+  assert.ok(shortErrors.some((m) => m.includes("sample-prompts must list 1-4 entries")));
+
+  assert.equal(CATALOG_I18N_FILE_RE.test("catalog.ko.md"), true);
+  assert.equal(CATALOG_I18N_FILE_RE.test("catalog.ja.md"), true);
+  assert.equal(CATALOG_I18N_FILE_RE.test("checklist.ko.md"), false);
 });

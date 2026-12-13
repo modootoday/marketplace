@@ -107,6 +107,8 @@
     },
     "keywordsAsciiOnly": ["open", "free", "paid"],
     "englishSurfaceOnly": ["open", "free", "paid"],
+    "catalogI18nTiers": ["open", "free", "paid"],
+    "requiredCatalogLocales": ["ko", "ja"],
     "descriptionAsciiOnly": ["open", "free", "paid"],
     "descriptionTriggerRequired": ["open", "free", "paid"],
     "outputLicenseRequired": { "open": "asset-domains", "free": "asset-domains", "paid": "always", "internal": "never" },
