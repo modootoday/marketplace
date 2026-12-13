@@ -1,6 +1,6 @@
 {
   "name": "it-ops",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Fault-tolerant Make.com, n8n, Zapier, and MCP workflow automation blueprints with deterministic idempotency and DLQs, plus a fix made on an anonymized copy of an administration script patched back to the real script through a local replacement table.",
   "author": {
     "name": "modootoday"

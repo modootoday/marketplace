@@ -137,8 +137,8 @@
     },
     {
       "name": "content-ai",
-      "description": "Korean content that reads well and stays true: product copy fixed to the Toss writing principles, Naver blog posts planned for search, tiered headline ladders, strict inline blog widgets, persona tone measured with markers, and ghostwriting that never invents the author's facts.",
-      "version": "0.6.0",
+      "description": "Korean content that reads well and stays true: product copy fixed to the Toss writing principles, Naver blog posts planned for search, tiered headline ladders, strict inline blog widgets, incremental multi-source living document synthesis with conflict quarantine, persona tone measured with markers, and ghostwriting that never invents the author's facts.",
+      "version": "0.7.0",
       "author": {
         "name": "modootoday"
       },
@@ -209,8 +209,8 @@
     },
     {
       "name": "audio-production",
-      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, Korean TTS with spoken numbers, mixing to a measured loudness, and consistent sound effect sets.",
-      "version": "0.5.0",
+      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, mixing to a measured loudness, and consistent sound effect sets.",
+      "version": "0.6.0",
       "author": {
         "name": "modootoday"
       },
@@ -236,8 +236,8 @@
     },
     {
       "name": "growth-community",
-      "description": "Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, multi-platform social repurposing and hashtag packs to 2026 specs, a month of social posts a small team can ship, launch emails that lead with what changed, and sites submitted to Google, Naver and IndexNow engines from a pipeline.",
-      "version": "0.7.1",
+      "description": "Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, multi-platform social repurposing and hashtag packs to 2026 specs, creator topic discovery with Deep Research queries and 4-bucket scoring, a month of social posts a small team can ship, launch emails that lead with what changed, and sites submitted to Google, Naver and IndexNow engines from a pipeline.",
+      "version": "0.8.0",
       "author": {
         "name": "modootoday"
       },
@@ -300,7 +300,7 @@
     {
       "name": "education",
       "description": "Reading passages that hit a measured grade level, language drills, and teacher-side checks for coverage, answer keys, lesson timing, study calendars and rule-valid puzzles, with the numbers and logs shown.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "author": {
         "name": "modootoday"
       },
@@ -507,7 +507,7 @@
     {
       "name": "it-ops",
       "description": "Fault-tolerant Make.com, n8n, Zapier, and MCP workflow automation blueprints with deterministic idempotency and DLQs, plus a fix made on an anonymized copy of an administration script patched back to the real script through a local replacement table.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./plugins/it-ops",
       "author": {
         "name": "modootoday"

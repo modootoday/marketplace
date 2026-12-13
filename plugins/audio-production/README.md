@@ -11,7 +11,7 @@ Voice rights reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | gpt-6.1-sol (`scene-narration-change-ledger`) and 0.173.0 with gpt-6.2-sol (`voice-script-writing`) |
+| Codex CLI | partial | gpt-6.1-sol (`scene-narration-change-ledger`) and 0.173.0 with gpt-6.2-sol (`voice-script-writing`, `multi-speaker-podcast-script`, `ai-songwriting-lyric-arrangement`) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -45,6 +45,7 @@ codex plugin add audio-production@modootoday
 | skill | `sonic-identity-sparring` | two or three distinct sonic directions for a brand, with the case against each and one cheap listening test |
 | skill | `longform-narration-text-prep-and-proof` | long text prepared for synthetic narration (main text versus footnotes, pronunciation list with chosen readings) and the result proofed against a transcript by span, with chapter order and file sequence checks; it prepares and checks text and does not synthesize audio |
 | skill | `ai-songwriting-lyric-arrangement` | lyrics structured with standalone section and vocal metatags plus style specifications, Free-vs-paid official download commercial rights, and copyright vs authorship boundaries |
+| skill | `multi-speaker-podcast-script` | 2+ speaker conversational podcast dialogue scripts in spoken forms with natural turn-taking, pronunciation lists, 2026 neural audio formatting, and AI Basic Act Art. 31 synthetic audio disclosure |
 
 ### Scene narration ledger release 0.4.1
 
@@ -142,7 +143,16 @@ Codex scores, measured 20261212–20261213 with the Codex eval harness (codex-cl
 | `ui-sound-set` | sfx-design | 0.00 | 0.50 | 2 of 2 |
 | `suno-lyrics-and-free-tier-rights` | ai-songwriting-lyric-arrangement | 0.00 | 0.50 | 2 of 2 |
 
-`ad-script-for-tts` passed cleanly (`0.00`/`1.00`, `2 of 2`); `ui-sound-set` passed run 2 (`1.00`) and missed explicit licence terms in run 1 (`0.00`), so `sfx-design` stays held without a Codex badge. `suno-lyrics-and-free-tier-rights` fired reliably (`2 of 2`), passed run 1 (`1.00`), and left explicit human-authorship absence implicit on run 2 (`0.00` initial and re-run), so `ai-songwriting-lyric-arrangement` stays held without a Codex badge.
+`ad-script-for-tts` passed cleanly (`0.00`/`1.00`, `2 of 2`); `ui-sound-set` passed run 2 (`1.00`) and missed explicit licence terms in run 1 (`0.00`), so `sfx-design` stays held without a Codex badge. `suno-lyrics-and-free-tier-rights` earlier scored `0.00`/`0.50` before Wave 5 output-block tightening.
+
+Codex scores, measured 20261213 (Wave 5) with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
+
+| Case | Skill | Without | With | Skill fired |
+| --- | --- | --- | --- | --- |
+| `two-host-korean-ai-podcast` | multi-speaker-podcast-script | 0.50 | 1.00 | 2 of 2 |
+| `suno-lyrics-and-free-tier-rights` | ai-songwriting-lyric-arrangement | 0.00 | 1.00 | 2 of 2 |
+
+`multi-speaker-podcast-script` (`0.50`/`1.00`, `2 of 2` fired) and the tightened `ai-songwriting-lyric-arrangement` (`0.00`/`1.00`, `2 of 2` fired; recovering the Wave 2B held case) both earn `codex-cli` badges.
 
 ## License
 

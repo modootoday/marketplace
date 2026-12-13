@@ -7,6 +7,7 @@ metadata:
   domain: education
   install: optional
   keywords: [instructional design, facilitator guide, storyboard, subject matter expert, content gaps, session timing]
+  locales: [ko]
   verified-runtimes: [claude-code]
 ---
 
@@ -15,6 +16,8 @@ metadata:
 Instructional designers report two costs: a model fills the holes in thin source material
 with plausible content that the expert then has to find and remove, and a draft that
 ignores the template or the clock takes longer to fix than to write.
+
+Korean workshop engagement and pause-point facilitation notes are in `references/workshop-engagement.ko.md`.
 
 ## Steps
 
