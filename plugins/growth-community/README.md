@@ -9,7 +9,7 @@ Growth and community work: store listings written for the people searching that 
 | Runtime     | Supported | Measured on                                                |
 | ----------- | --------- | ---------------------------------------------------------- |
 | Claude Code | yes       | 2.1.289, with the eval suite in `evals/` (see Verify)      |
-| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`); regression check only for `creator-topic-discovery` |
+| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`, `creator-topic-discovery`) |
 | Grok CLI    | untested  | -                                                          |
 | Gemini CLI  | untested  | -                                                          |
 
@@ -115,8 +115,9 @@ Codex scores, measured 20261212–20261213 with the Codex eval harness (codex-cl
 | `repurpose-blog-to-four-channels` | multi-platform-social-repurpose | 0.50    | 1.00 | 2 of 2      |
 | `hashtag-pack-2026-limits`        | social-hashtag-keyword-pack     | 0.00    | 1.00 | 2 of 2      |
 | `korean-creator-topic-ideation`   | creator-topic-discovery         | 1.00    | 1.00 | 2 of 2      |
+| `ambiguous-request-consultation-gate` | creator-topic-discovery     | 0.00    | 1.00 | 2 of 2      |
 
-`creator-topic-discovery` fired reliably (`2 of 2`) and passed `korean-creator-topic-ideation` (`1.00`/`1.00`); because the baseline already scored `1.00`, it is recorded as a regression check without claiming a `codex-cli` badge.
+`creator-topic-discovery` passed `korean-creator-topic-ideation` (`1.00`/`1.00`, regression check) and established paired effect on `ambiguous-request-consultation-gate` (`0.00`/`1.00`, `2 of 2` fired) for `codex-cli`.
 
 ## License
 
