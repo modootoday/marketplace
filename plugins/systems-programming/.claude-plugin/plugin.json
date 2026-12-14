@@ -1,0 +1,9 @@
+{
+  "name": "systems-programming",
+  "version": "0.1.0",
+  "description": "Audit C++17/20/23 lifetime, UB, ABI, and sanitizer gates, Rust unsafe and C++ FFI soundness, and Lua/Luau C-API stack, sparse-table, and hot-reload safety.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

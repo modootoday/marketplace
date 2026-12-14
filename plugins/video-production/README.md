@@ -9,7 +9,7 @@ Video work that can be executed and verified: briefs and storyboards someone els
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -46,6 +46,8 @@ codex plugin add video-production@modootoday
 | skill | `lipsync-viseme-timeline-check` | a mouth-animation plan for a cartoon or non-human character, a song or long audio: viseme timeline with a length check, closed-mouth mapping, per-segment frame counts and sampled-frame verification; it checks and plans and does not render |
 | skill | `scripted-code-animation-verification` | a code-driven animation checked against its required event order, deterministic timeline, scene continuity, reused motion, mechanical phase and preview-versus-export timing; it verifies and does not generate the animation |
 | skill | `subject-continuity-reference-sheet-check` | fictional or user-owned characters in generated shots checked against the approved reference sheet: fixed traits split from per-episode state, each re-appearance labelled match, intended change, drift or cannot judge with frame evidence, approval left to the director; it checks and does not generate footage or identify real people |
+| skill | `audiovisual-render-self-qa-loop` | closed-loop render QA inspecting video and audio segments without trusting CLI exit 0, logging timecoded visual/audio defects with observation vs root-cause separation and scoped window re-renders |
+| skill | `manim-math-animation-verification` | Manim Community vs 3b1b ManimGL dialect collisions, LaTeX `MathTex` validity, screen bounding-box clipping, label overlaps, `run_time`/`Wait` audio cue summation, and CLI quality flag parity |
 
 The newly added `subtitle-media-timebase-check` reviews subtitle/media clock mapping from independent fit and held-out anchors, preserving intentional overlap. It ships three self-contained synthetic cases (normal, exception and missing input). These cases were compared as supplied-fixture reasoning; the results and limitations are recorded under Verify. Existing sibling-skill runtime results do not verify this skill.
 
@@ -207,6 +209,13 @@ Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0),
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `reel-storyboard` | video-brief-storyboard | 0.00 | 1.00 | 2 of 2 |
+
+Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `render-self-qa-timecode-ledger` | audiovisual-render-self-qa-loop | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+| `manim-ce-gl-mixup-and-bbox-overlap` | manim-math-animation-verification | 0.00 | 0.50 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 (held: run 2 prose summary misstated 4.0 s deficit after 2 retries) |
 
 ## License
 

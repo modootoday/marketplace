@@ -1,0 +1,9 @@
+{
+  "name": "game-engines",
+  "version": "0.1.0",
+  "description": "Audit Godot 4 version drift and headless test gates, Unity 6 DOTS/Burst and URP Render Graph passes, Bevy ECS schedules and wgpu buffer safety, and Roblox Luau client-server authority and Parallel Luau scripts.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

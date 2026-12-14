@@ -264,7 +264,7 @@
     {
       "name": "video-production",
       "description": "Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits with ffmpeg that keep a list of every cut, and Korean subtitles timed to the voice by forced alignment.",
-      "version": "0.4.5",
+      "version": "0.6.0",
       "author": {
         "name": "modootoday"
       },
@@ -273,7 +273,7 @@
     {
       "name": "agent-session-craft",
       "description": "Habits for long agent sessions: status briefings with proof, follow-up work run in chosen waves with standing rules kept, subagent fan-out from one brief, and one living document per workstream.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
@@ -381,7 +381,7 @@
     {
       "name": "asset-3d-vfx",
       "description": "Blender scenes planned and checked against numbers: dimensions, connections and collisions per state, reference comparison, and web delivery budgets.",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
@@ -656,6 +656,33 @@
       "author": {
         "name": "modootoday"
       }
+    },
+    {
+      "name": "systems-programming",
+      "description": "Audit C++17/20/23 lifetime, UB, ABI, and sanitizer gates, Rust unsafe and C++ FFI soundness, and Lua/Luau C-API stack, sparse-table, and hot-reload safety.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/systems-programming"
+    },
+    {
+      "name": "graphics-rendering",
+      "description": "Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and headless video pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity.",
+      "version": "0.2.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/graphics-rendering"
+    },
+    {
+      "name": "game-engines",
+      "description": "Audit Godot 4 version drift and headless test gates, Unity 6 DOTS/Burst and URP Render Graph passes, Bevy ECS schedules and wgpu buffer safety, and Roblox Luau client-server authority and Parallel Luau scripts.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/game-engines"
     }
   ],
   "renames": {
