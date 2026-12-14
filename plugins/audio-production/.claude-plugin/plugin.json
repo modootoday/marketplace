@@ -1,7 +1,7 @@
 {
   "name": "audio-production",
-  "version": "0.6.0",
-  "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, mixing to a measured loudness, and consistent sound effect sets.",
+  "version": "0.7.0",
+  "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.",
   "author": {
     "name": "modootoday"
   },

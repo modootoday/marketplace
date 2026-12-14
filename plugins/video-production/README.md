@@ -9,7 +9,7 @@ Video work that can be executed and verified: briefs and storyboards someone els
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol, 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`), and 0.177.4 with gpt-6.3-astra (`manim-math-animation-verification`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -216,6 +216,12 @@ Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` s
 | --- | --- | --- | --- | --- |
 | `render-self-qa-timecode-ledger` | audiovisual-render-self-qa-loop | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 | `manim-ce-gl-mixup-and-bbox-overlap` | manim-math-animation-verification | 0.00 | 0.50 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 (held: run 2 prose summary misstated 4.0 s deficit after 2 retries) |
+
+Re-evaluated 20261214 (Wave 7 recovery) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `manim-ce-gl-mixup-and-bbox-overlap` | manim-math-animation-verification | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
 
 ## License
 

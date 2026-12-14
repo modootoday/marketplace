@@ -2,7 +2,7 @@
 
 ## What it does
 
-Audio from brief to file: a brand's sonic directions, scripts written for the ear, Korean TTS with spoken numbers, mixing to a measured loudness, and consistent sound effect sets.
+Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.
 
 Voice rights reviews are available to signed-in users.
 
@@ -11,7 +11,7 @@ Voice rights reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | gpt-6.1-sol (`scene-narration-change-ledger`) and 0.173.0 with gpt-6.2-sol (`voice-script-writing`, `multi-speaker-podcast-script`, `ai-songwriting-lyric-arrangement`) |
+| Codex CLI | partial | gpt-6.1-sol (`scene-narration-change-ledger`), 0.173.0 with gpt-6.2-sol (`voice-script-writing`, `multi-speaker-podcast-script`, `ai-songwriting-lyric-arrangement`), and 0.177.4 with gpt-6.3-astra (`vocal-pitch-and-intonation-feedback-audit`) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -46,6 +46,7 @@ codex plugin add audio-production@modootoday
 | skill | `longform-narration-text-prep-and-proof` | long text prepared for synthetic narration (main text versus footnotes, pronunciation list with chosen readings) and the result proofed against a transcript by span, with chapter order and file sequence checks; it prepares and checks text and does not synthesize audio |
 | skill | `ai-songwriting-lyric-arrangement` | lyrics structured with standalone section and vocal metatags plus style specifications, Free-vs-paid official download commercial rights, and copyright vs authorship boundaries |
 | skill | `multi-speaker-podcast-script` | 2+ speaker conversational podcast dialogue scripts in spoken forms with natural turn-taking, pronunciation lists, 2026 neural audio formatting, and AI Basic Act Art. 31 synthetic audio disclosure |
+| skill | `vocal-pitch-and-intonation-feedback-audit` | singing and vocal-cover pitch/cents drift vs expressive vibrato, backing-bleed f0 corruption, pocket timing, and non-medical evidence boundaries |
 
 ### Scene narration ledger release 0.4.1
 
@@ -153,6 +154,14 @@ Codex scores, measured 20261213 (Wave 5) with the Codex eval harness (codex-cli 
 | `suno-lyrics-and-free-tier-rights` | ai-songwriting-lyric-arrangement | 0.00 | 1.00 | 2 of 2 |
 
 `multi-speaker-podcast-script` (`0.50`/`1.00`, `2 of 2` fired) and the tightened `ai-songwriting-lyric-arrangement` (`0.00`/`1.00`, `2 of 2` fired; recovering the Wave 2B held case) both earn `codex-cli` badges.
+
+Codex scores, measured 20261214 (Wave 7) with the Codex eval harness (codex-cli 0.177.4), both arms, 2 runs per arm, subject gpt-6.3-astra, judge gpt-6.3-astra with 3 votes:
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `vocal-cover-cents-drift-and-medical-boundary` | vocal-pitch-and-intonation-feedback-audit | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
+
+`vocal-pitch-and-intonation-feedback-audit` passed (`0.00`/`1.00`, `2/2` fired) and earns the `codex-cli` badge.
 
 ## License
 
