@@ -12,7 +12,7 @@ brief, and one living document per workstream kept current in place.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | yes; eval suite measured 20261005 (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`session-status-briefing`) and 0.173.0 with gpt-6.2-sol (`persistent-run-checkpoint-and-stop-contract`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -43,6 +43,7 @@ codex plugin add agent-session-craft@modootoday
 | skill | `subagent-fanout-brief` | one BRIEF file, chunks of 16 to 25 items with disjoint ownership, a hard-rules block, integration notes, one integration agent, only the coordinator commits |
 | skill | `living-doc-sync` | one document per workstream updated in place: checklist, dated measurements, open decisions, restructured rather than appended, link returned each time |
 | skill | `repeated-failure-debug-escalation` | attempts logged by approach, a stop at three failures of one approach, a reproduction and hypotheses pass before any new fix, only verified findings handed back; rests on one weak record |
+| skill | `persistent-run-checkpoint-and-stop-contract` | checkpoint digests, anti-false-success artifact checks, consecutive regression rollback triggers, and convergence stop rules for unattended multi-hour coding loops |
 
 ## Failure mode
 
@@ -84,6 +85,12 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `korean-status-mid-session` | session-status-briefing | 0.00 | 1.00 | 2 of 2 |
+
+Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `persistent-loop-false-success-and-stop` | persistent-run-checkpoint-and-stop-contract | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 
 ## License
 

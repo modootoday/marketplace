@@ -9,7 +9,7 @@ Blender scenes planned and checked against numbers: dimensions and connections o
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`), 20261214 (Wave 6 cases; see Verify) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -38,6 +38,9 @@ codex plugin add asset-3d-vfx@modootoday
 | skill | `generated-3d-asset-qc` | a generated mesh, retexture or VFX element checked against a budget: triangles, non-manifold edges, normals, UV overlap, flicker frame ranges, with a pass or fail row per check and the acceptance left to the artist |
 | skill | `blender-procedural-and-rig-asset-verification` | a procedural or rigged asset tested at parameter minimum, default and maximum, junction connectivity and walk-cycle foot contact, each fix tied to a retest |
 | skill | `blender-scene-build-and-reference-check` | a spec written before the build, then module dimensions, connections, state collisions, a reference comparison and a web budget checked with measured values and a not-measured list |
+| skill | `openusd-gltf-scene-handoff-check` | cross-DCC and engine OpenUSD and glTF 2.0 scene handoff audit covering metersPerUnit scale, upAxis orientation, PBR texture color spaces, path portability, and usdchecker or gltf-transform verification |
+| skill | `blender-headless-batch-render-pipeline` | headless Blender Python (`blender -b --python`) render-farm scripts for version pinning, `--factory-startup` isolation, `--python-exit-code 1` failure propagation, AgX/ACES color management, and contiguous frame-gap checks |
+| skill | `houdini-vex-pdg-procedural-pipeline-check` | Houdini VEX wrangles, HDA parameter contracts, and PDG/TOPs graphs for attribute-class mismatches, implicit float coercion, missing `waitforall` dependency barriers, and `$HIP`/`$JOB` portable cache paths |
 
 ## Failure mode
 
@@ -74,6 +77,14 @@ The two newest skills rest on thin evidence: `generated-3d-asset-qc` on three si
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as
 evidence that the skill helps.
+
+Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `openusd-gltf-unit-and-colorspace-handoff` | openusd-gltf-scene-handoff-check | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+| `blender-headless-agx-and-frame-gaps` | blender-headless-batch-render-pipeline | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+| `houdini-vex-class-and-pdg-waitforall` | houdini-vex-pdg-procedural-pipeline-check | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 
 ## License
 
