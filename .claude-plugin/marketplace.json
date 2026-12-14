@@ -118,15 +118,6 @@
       "source": "./plugins/spec-conformance"
     },
     {
-      "name": "pmcp",
-      "description": "Serve the skills your installed packages already ship, and the skills in this marketplace: read SKILL.md out of node_modules and plugin marketplaces, and answer with the one skill a question needs instead of the whole catalog.",
-      "version": "0.3.0",
-      "author": {
-        "name": "modootoday"
-      },
-      "source": "./plugins/pmcp"
-    },
-    {
       "name": "product-planning",
       "description": "Early product-planning steps done carefully: spar on an idea, frame the problem behind a request, synthesize feedback without overstating it, rank a backlog while saying where the ranking is fragile, write a Korean PRD with testable acceptance criteria, and put a decision on one page with the recommendation first.",
       "version": "0.5.0",
@@ -218,8 +209,8 @@
     },
     {
       "name": "skill-factory",
-      "description": "Write agent skills that change behaviour: evals before the body, descriptions that trigger on the right requests, rules tied to the failures they prevent, and a measured delta before release.",
-      "version": "0.3.2",
+      "description": "Write agent skills that change behaviour: evals before the body, descriptions that trigger on the right requests, rules tied to the failures they prevent, a measured delta before release, and navigating a skill catalog server in search-check-load order.",
+      "version": "0.4.0",
       "author": {
         "name": "modootoday"
       },
