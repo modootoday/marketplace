@@ -2,7 +2,7 @@
 
 ## What it does
 
-Write agent skills that change behaviour: evals before the body, descriptions that trigger on the right requests, rules tied to the failures they prevent, and a measured delta before release.
+Write agent skills that change behaviour: evals before the body, descriptions that trigger on the right requests, rules tied to the failures they prevent, a measured delta before release, and navigating a skill catalog server in search-check-load order.
 
 Version 0.3.0 also includes five CLI evaluation entrypoints for paired plugin runs,
 skill activation evidence, scored cases, result JSON, and HTML reports. Their scripts
@@ -58,6 +58,7 @@ codex plugin add skill-factory@modootoday
 | skill | `gemini-plugin-eval`      | paired plugin evaluation using Gemini CLI                                                                 |
 | skill | `antigravity-plugin-eval` | paired plugin evaluation using Antigravity CLI                                                            |
 | skill | `claude-plugin-eval`      | native Claude plugin evaluation with shared flags and result envelope                                     |
+| skill | `skill-catalog-navigator` | search, check and load the right skill from a skill catalog server instead of guessing                    |
 
 Each evaluation entrypoint is `skills/<runtime>-plugin-eval/scripts/<runtime>-plugin-eval.mjs`.
 Run it with `--help` before supplying a plugin directory. The scripts import
@@ -112,6 +113,13 @@ passed every grader, without the plugin and with it:
 | `new-skill-request`     | domain-skill-authoring            | 0.00    | 1.00 | 2            |
 | `readme-typo-not-skill` | negative: the skill must not fire | 1.00    | 1.00 | 2            |
 | `skill-never-fires`     | domain-skill-authoring            | 0.00    | 1.00 | 2            |
+
+Catalog-navigator migration (`20261004`, Claude Code `2.1.289` with Sonnet judge against mocked pmcp tools, carried over from `plugins/pmcp`):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `empty-search-no-invention` | skill-catalog-navigator | 0.67 | 1.00 | 2 |
+| `find-then-load` | skill-catalog-navigator | 0.00 | 1.00 | 2 |
 
 Codex CLI 0.160.1, 20261006, after integrating the evaluation harnesses: gpt-6.1-sol
 subject and judge, 3 judge votes, 2 runs per arm, concurrency 2, and threshold 0.

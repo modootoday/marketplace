@@ -58,7 +58,6 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `spec-conformance`         | Make an existing pile of design documents navigable                           | no    |
 | `spec-authoring`            | Write plans, sources of truth and decision records as three distinct things   | no    |
 | `agent-prompt-discipline`   | What belongs in a tool-using agent's prompt, and the symptom of each omission | no    |
-| `pmcp`                      | Serve the skills your installed packages ship, one at a time, over MCP        | no    |
 | `product-planning`          | Spar on ideas, frame problems, synthesize feedback, rank a backlog, write a Korean PRD | no    |
 | `content-ai`                | Korean product copy to the Toss writing principles, Naver blog posts for search | no    |
 | `monetization`              | Prices framed as testable hypotheses before anyone builds a pricing page       | no    |
@@ -69,7 +68,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `social-carousel`           | Carousel copy with one ask, and slides rendered and exported after approval   | no    |
 | `presentation`              | Deck storylines built from the answer down, one claim per slide               | no    |
 | `audio-production`          | Scripts written for the ear, vocal pitch audits, podcast dialogue, TTS, speech mixed and normalised to a measured target | no    |
-| `skill-factory`             | Write agent skills evals first, with descriptions that trigger correctly      | no    |
+| `skill-factory`             | Write agent skills evals first, navigate skill catalogs cleanly, and measure paired deltas | no    |
 | `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out and living documents for long sessions | no    |
 | `academic-research` | Verify AI-suggested papers, citations and measures before they enter your notes, and check a recommended structure entry for the named ligand against the pasted record | no |
 | `ux-research` | Index interview transcripts by theme and timestamp; quotes audited against the source | no |
