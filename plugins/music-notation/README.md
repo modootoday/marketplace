@@ -2,14 +2,14 @@
 
 ## What it does
 
-Review MusicXML imports and proposed edits against explicit playback paths, sounding-pitch references, percussion bindings and approved beat boundaries while preserving musical content.
+Review MusicXML imports and edits against explicit playback paths, sounding-pitch references, percussion bindings, and approved beat boundaries, and audit video/audio melody transcription, polyphonic chord and key tracking, and audio-to-MIDI score cleanup while preserving musical content.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | untested | None |
-| Codex CLI | partial | 0.160.1, gpt-6.1-sol supplied-fixture reasoning; repeat and percussion evidence collection only |
+| Codex CLI | partial | 0.160.1, gpt-6.1-sol (repeat and percussion) and 0.177.4, gpt-6.3-astra (video/audio melody, chord/key, MIDI cleanup) |
 | Gemini CLI | untested | None |
 | Grok CLI | untested | None |
 | Antigravity CLI | untested | None |
@@ -42,6 +42,9 @@ These are installation instructions, not measured installation results.
 | skill | `musicxml-written-sounding-pitch-roundtrip` | explicit written-to-sounding and linked tab reference across matched events |
 | skill | `musicxml-percussion-instrument-binding` | declared note/score/MIDI IDs and approved sound map independently of display |
 | skill | `ai-transcribed-score-meter-rebar-review` | approved beat boundaries, per-voice/chord cursor and sound/notated tie preservation |
+| skill | `video-audio-pitch-and-melody-transcription` | monophonic and video f0 melody transcription against reference A4 offset, octave/fifth harmonic locks, vibrato segmentation, and A/V sync bounds |
+| skill | `audio-key-chord-and-harmonic-transcription` | polyphonic chord labels, key modulation, slash-bass inversions, enharmonic spelling, and harmonic change hysteresis |
+| skill | `audio-to-midi-and-score-cleanup-gate` | post-transcription audio-to-MIDI cleanup for micro-note transients, triplet/tuplet quantization, sustain-pedal tails, and voice crossing |
 
 ## Failure mode
 
@@ -104,6 +107,16 @@ Codex CLI reasoning comparisons only, gpt-6.1-sol subject and judge, two runs pe
 | Codex CLI | gpt-6.1-sol | `musicxml-percussion-map-unobserved` | musicxml-percussion-instrument-binding | 0.00 | 1.00 | 2/2 | 2026-10-07 |
 
 These measurements used subscription Codex, with no metered runtimes. Reported USD cost and token prices were null, so USD conversion is unavailable. Cached input is included in input tokens; reasoning output is included in output tokens. No actual application compatibility is asserted.
+
+Codex scores, measured 20261214 (Wave 7) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `video-melody-octave-harmonic-and-a4-drift` | video-audio-pitch-and-melody-transcription | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
+| `audio-chord-inversion-enharmonic-and-key-change` | audio-key-chord-and-harmonic-transcription | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
+| `midi-cleanup-tuplet-quantize-and-pedal-tail` | audio-to-midi-and-score-cleanup-gate | 0.50 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
+
+`video-audio-pitch-and-melody-transcription`, `audio-key-chord-and-harmonic-transcription` (passed cleanly on retry 1 after diagnosing register-independent chroma folding of lowest bass pitches), and `audio-to-midi-and-score-cleanup-gate` all earn `codex-cli` badges.
 
 ## License
 

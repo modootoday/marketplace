@@ -68,7 +68,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `image-assets`              | OG share images rendered from HTML with Korean text and fonts handled         | no    |
 | `social-carousel`           | Carousel copy with one ask, and slides rendered and exported after approval   | no    |
 | `presentation`              | Deck storylines built from the answer down, one claim per slide               | no    |
-| `audio-production`          | Scripts written for the ear; speech mixed and normalised to a measured target | no    |
+| `audio-production`          | Scripts written for the ear, vocal pitch audits, podcast dialogue, TTS, speech mixed and normalised to a measured target | no    |
 | `skill-factory`             | Write agent skills evals first, with descriptions that trigger correctly      | no    |
 | `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out and living documents for long sessions | no    |
 | `academic-research` | Verify AI-suggested papers, citations and measures before they enter your notes, and check a recommended structure entry for the named ligand against the pasted record | no |
@@ -82,7 +82,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `build-performance` | Build benchmark controls, portability reviews and toolchain equivalence pilots | no |
 | `accessibility` | Images, charts and screens read for blind and low-vision users: text first, uncertainty marked; alt text drafts reviewed against caption, link target and exported page | no |
 | `data-engineering` | Migrated or rewritten SQL proven equal to the original: statement map, two-way key diffs, seeded-difference test; many similar lab workbooks merged with per-file row reconciliation | no |
-| `music-notation` | MusicXML playback visits, sounding pitch, percussion bindings and approved beat boundaries reviewed with musical content preserved | no |
+| `music-notation` | MusicXML score audits and video/audio melody, chord, and MIDI transcription verification | no |
 | `interactive-web-demos` | Browser simulations checked against a reference result, timestep convergence and measured frame time; assistant-built demos made portable with a clean-browser test | no |
 | `asset-3d-vfx` | Blender scenes checked against planned dimensions, state collisions, a reference render and web budgets | no |
 | `food-service` | Pasted recipes copied to a card unchanged; swaps and appliance changes logged as marked estimates | no |

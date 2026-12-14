@@ -9,7 +9,7 @@ Audit Godot 4 version drift and headless test gates, Unity 6 DOTS/Burst and URP 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | untested | - |
-| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`), 20261214 (3 of 4 skills; see Verify) |
+| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`) & 0.177.4 (`gpt-6.3-astra`), 20261214 (4 of 4 skills; see Verify) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -71,6 +71,12 @@ of runs that passed every grader, without the plugin and with it:
 | `unity6-dots-burst-and-urp-rendergraph` | unity-6-dots-burst-and-urp-pass-audit | 0.00 | 0.50 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 (held: run 2 omitted native memory leak consequence after 2 retries) |
 | `bevy-query-conflict-and-wgpu-alignment` | bevy-ecs-schedule-and-wgpu-safety-check | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 | `roblox-remote-exploit-and-parallel-desync` | roblox-luau-client-server-and-parallel-audit | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+
+Re-evaluated 20261214 (Wave 7 recovery) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `unity6-dots-burst-and-urp-rendergraph` | unity-6-dots-burst-and-urp-pass-audit | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
 
 ## License
 

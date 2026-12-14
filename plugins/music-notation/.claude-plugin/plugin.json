@@ -1,7 +1,7 @@
 {
   "name": "music-notation",
-  "version": "0.1.0",
-  "description": "Review MusicXML imports and proposed edits against explicit playback paths, sounding-pitch references, percussion bindings and approved beat boundaries while preserving musical content.",
+  "version": "0.2.0",
+  "description": "Review MusicXML imports and edits against explicit playback paths, sounding-pitch references, percussion bindings, and approved beat boundaries, and audit video/audio melody transcription, polyphonic chord and key tracking, and audio-to-MIDI score cleanup while preserving musical content.",
   "author": {
     "name": "modootoday"
   },

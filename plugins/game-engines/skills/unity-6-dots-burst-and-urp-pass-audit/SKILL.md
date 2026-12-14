@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [unity-6, dots, entities, burst, isystem, ijobchunk, nativearray, urp, render-graph, scriptablerenderpass]
   output-license: the user's own Unity scripts and render passes; the skill adds no third-party content
+  verified-runtimes: [codex-cli]
 ---
 
 # Unity 6 DOTS, Burst, and URP Render Graph audit
@@ -21,7 +22,7 @@ Unity 6 DOTS systems and URP custom render passes fail silently or crash at runt
    - Ban all managed references and allocations inside `[BurstCompile]` and **explicitly flag any `System.Linq` (`.ToList()`, `.Where()`), `class` / `MonoBehaviour` access, `string` formatting, `List<T>`, boxing, or `try`/`catch` block as a `[BurstCompile]` compilation failure** (do not treat LINQ inside a `[BurstCompile]` method merely as runtime GC churn—Burst compilation itself rejects managed allocations). Require unmanaged structs, `NativeArray<T>` / `NativeList<T>`, `FixedString*`, and `SystemAPI.Query<RefRW<T>, RefRO<U>>()` or `ComponentTypeHandle<T>`.
 2. **Verify native container lifetimes and `Allocator.TempJob` disposal.**
    - Check every `NativeArray` / `NativeList` / `NativeHashMap` allocation.
-   - `Allocator.TempJob` allocations MUST be explicitly disposed via `.Dispose()` or `.Dispose(state.Dependency)` before leaving scope or completing within 4 frames; otherwise Unity triggers native memory leak warnings and allocator corruption.
+   - **Explicitly flag any `Allocator.TempJob` `NativeArray` / `NativeList` / `NativeHashMap` allocation lacking `.Dispose()` or `.Dispose(state.Dependency)` as a native memory leak** (alongside the 4-frame lifetime limit and allocator corruption); `Allocator.TempJob` MUST always be disposed explicitly before leaving scope or completing within 4 frames via `.Dispose(JobHandle)`.
    - `Allocator.Temp` is single-frame/main-thread-local and cannot outlive the call or be passed into scheduled jobs.
 3. **Check ECS job dependencies and race hazards.**
    - Verify `state.Dependency` chaining: every `Schedule` / `ScheduleParallel` call must consume `state.Dependency` and assign the returned `JobHandle` back to `state.Dependency`.

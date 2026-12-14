@@ -209,8 +209,8 @@
     },
     {
       "name": "audio-production",
-      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, mixing to a measured loudness, and consistent sound effect sets.",
-      "version": "0.6.0",
+      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.",
+      "version": "0.7.0",
       "author": {
         "name": "modootoday"
       },
@@ -623,8 +623,8 @@
     },
     {
       "name": "music-notation",
-      "description": "Review MusicXML imports and proposed edits against explicit playback paths, sounding-pitch references, percussion bindings and approved beat boundaries while preserving musical content.",
-      "version": "0.1.0",
+      "description": "Review MusicXML imports and edits against explicit playback paths, sounding-pitch references, percussion bindings, and approved beat boundaries, and audit video/audio melody transcription, polyphonic chord and key tracking, and audio-to-MIDI score cleanup while preserving musical content.",
+      "version": "0.2.0",
       "author": {
         "name": "modootoday"
       },

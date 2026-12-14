@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [manim, manim community, manimgl, mathtex, latex, bounding box, scene timing, animation verification, cli quality]
   output-license: the user's own Manim scripts and audit artifacts; the skill adds no third-party content
+  verified-runtimes: [codex-cli]
 ---
 
 # Manim Math Animation Verification
@@ -47,7 +48,7 @@ Verify animation timing algebraically line by line:
 - **Explicit duration ledger**:
   - Default `self.play(...)` `run_time` is `1.0` second unless overridden (`run_time=...`); `self.wait()` defaults to `1.0` second unless `self.wait(duration)` is passed.
   - Sum every `self.play(..., run_time=...)` and `self.wait(...)` interval sequentially from `t = 0.0`s to `t_end`s, noting `rate_func` (`smooth`, `linear`, `there_and_back`, `rush_into`, `rush_from`) and `lag_ratio` on `LaggedStart` / `AnimationGroup` (remember `AnimationGroup` total duration equals the maximum child `run_time` unless staggered via `lag_ratio`).
-  - Compare both **individual cue durations** (`actual_duration_s` vs `target_duration_s`) AND cumulative timestamps `(cue_start, cue_end)` plus total scene duration against the narration/audio cue sheet, and explicitly state every deficit or overshoot (`delta_s = actual - target`).
+  - Compare both **individual cue durations** (`actual_duration_s` vs `target_duration_s`) AND cumulative timestamps `(cue_start, cue_end)` plus total scene duration against the narration/audio cue sheet. Explicitly state every deficit or overshoot (`delta_s = actual - target`), and double-check that every figure in the opening summary prose matches the computed cue-table arithmetic verbatim (for example, if summed script duration is `14.0s` vs target `18.0s`, state `-4.0s` deficit consistently in prose and tables without contradiction).
 - **Determinism**:
   - Flag unseeded `random` / `np.random` calls inside `construct()` or updaters that alter mobject placement or timing across `-ql` vs `-qh` renders.
 
