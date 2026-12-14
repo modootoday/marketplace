@@ -2,14 +2,14 @@
 
 ## What it does
 
-Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, and draw an information-architecture sitemap from a feature list.
+Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, and audit usability test videos for speech-versus-behavior hesitation and tone gaps.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | yes, for `usability-video-hesitation-and-tone-audit` | 0.177.4, gpt-6.3-astra, 2026-12-14 (see Verify) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -38,6 +38,7 @@ codex plugin add ux-research@modootoday
 | skill | `interview-sus-score` | System Usability Scale scores from raw sheets using the scoring rule you paste, with sheets validated, per-respondent arithmetic, mean, median and n scored; rests on 1 record |
 | skill | `ia-sitemap-diagram` | a Mermaid sitemap derived from user tasks within a depth limit, a task-to-node table and open questions; a first draft untested with users; rests on 1 record |
 | skill | `interview-evidence-index` | a session and theme index with timestamps, verbatim quotes only, and a quote audit that reports mismatches |
+| skill | `usability-video-hesitation-and-tone-audit` | recorded usability video and audio transcripts aligned by timestamp to expose say-vs-do hesitation, backtracking, and tone shifts without clinical or cohort overreach |
 
 ## Failure mode
 
@@ -72,6 +73,12 @@ that passed every grader, without the plugin and with it:
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as
 evidence that the skill helps.
+
+Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `usability-video-say-vs-do-hesitation` | usability-video-hesitation-and-tone-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
 
 ## License
 

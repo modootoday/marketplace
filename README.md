@@ -69,15 +69,15 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `presentation`              | Deck storylines built from the answer down, one claim per slide               | no    |
 | `audio-production`          | Scripts written for the ear, vocal pitch audits, podcast dialogue, TTS, speech mixed and normalised to a measured target | no    |
 | `skill-factory`             | Write agent skills evals first, navigate skill catalogs cleanly, and measure paired deltas | no    |
-| `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out and living documents for long sessions | no    |
-| `academic-research` | Verify AI-suggested papers, citations and measures before they enter your notes, and check a recommended structure entry for the named ligand against the pasted record | no |
-| `ux-research` | Index interview transcripts by theme and timestamp; quotes audited against the source | no |
+| `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out, checkpoints and loop-pivot gates for long sessions | no    |
+| `academic-research` | Verify AI-suggested papers, citations and measures, check ligand records, and audit scientific kernels for numerical parity and warmup isolation | no |
+| `ux-research` | Index interview transcripts by theme and timestamp, audit quotes, and review usability video hesitation and tone gaps | no |
 | `education` | Reading passages at a measured grade level; language drills that stay in one dialect | no |
 | `localization` | Translation post-edit checks and subtitle limit checks reported by segment or cue id | no |
 | `legal-ops` | Draft billing time entries that follow the client's pasted guidelines, each change tied to a rule | no |
 | `real-estate` | Listings screened against must-haves, room layouts checked, tenant dispute records arranged with no legal conclusions | no |
 | `sales-ops` | Promised follow-ups recovered from sent email; CRM fields and follow-ups filled only from call transcripts | no |
-| `software-qa` | Test cases traced to the change: gaps and duplicates listed, automation proposed for approval | no |
+| `software-qa` | Test cases traced to changes, screen-recording bug repros, surgical diff scope-creep gates, and migration parity checks | no |
 | `build-performance` | Build benchmark controls, portability reviews and toolchain equivalence pilots | no |
 | `accessibility` | Images, charts and screens read for blind and low-vision users: text first, uncertainty marked; alt text drafts reviewed against caption, link target and exported page | no |
 | `data-engineering` | Migrated or rewritten SQL proven equal to the original: statement map, two-way key diffs, seeded-difference test; many similar lab workbooks merged with per-file row reconciliation | no |
@@ -95,7 +95,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `procurement` | Spend projection with ledger reconciliation, dedicated lane cost models, provisional freight classification, verified vendor shortlists, purchase-request intake and stage checks, ERP navigation with verification notes (freight classification and ERP navigation rest on one and three weak records) | no |
 | `gis` | Raster NoData and scaling, geometry repair and merges, label and view expressions, slope areas from contours, tool substitution; CRS and units stated | no |
 | `engineering` | Work instructions from field notes, verbatim clause location with edition, sourced datasheet spec tables, fault evidence logs that name no root cause, device config files built from a pasted register table (rest on one to four weak records) | no |
-| `security-ops` | Two skills: approved PDF residual-content verification and bounded archive extraction policy; no automatic extraction or universal safety guarantee | no |
+| `security-ops` | Bounded archive extraction policy, applied PDF residual-content verification, and defensive CVE patch completeness audits | no |
 | `hr-ops` | Sourcing strings built from stated job requirements without protected-trait terms (one single-person report) | no |
 | `photography` | Check a photo cull or batch grade from the scores and logs you supply: criteria per subject, rank and flag only, preview versus export; stock-site metadata and CSV checked against the destination's limits | no |
 | `it-ops` | Safe patch-back of a fix made on an anonymized script copy, with no real value sent to a model; one-record evidence | no |

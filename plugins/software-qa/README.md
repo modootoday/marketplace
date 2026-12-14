@@ -2,14 +2,14 @@
 
 ## What it does
 
-Keep test cases aligned with change: a trace from requirement to changed behavior to case, with gaps and duplicates listed and automation proposed for QA approval.
+Keep test cases aligned with change: a trace from requirement to changed behavior to case with gaps and duplicates listed, screen-recording bug repros audited against UI/console logs, surgical diffs gated against scope creep, and framework migrations checked for serialization parity and rollback.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | selected cases measured | 0.160.1, gpt-6.1-sol; see Verify |
+| Codex CLI | selected cases measured | 0.160.1 (gpt-6.1-sol) and 0.177.4 (gpt-6.3-astra, Wave 8); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -45,6 +45,9 @@ codex plugin add software-qa@modootoday
 | skill | `perf-experiment-loop` | a profile, change and benchmark loop: bottleneck named from the profile, one change per experiment, repeats and spread against a baseline, tests required, a gain inside the noise rejected (rests on one record) |
 | skill | `merge-conflict-dual-intent-check` | a merge or rebase conflict resolved so both sides' intent holds, with each intent stated, cases where both cannot hold listed, and a numeric test per intent (rests on one record) |
 | skill | `starter-template-freshness-smoke` | a reused starter template checked: dependencies per feature, versions compared with the support policy fetched at run time, a clean-directory install, build and run, first failure reported and dated |
+| skill | `screen-recording-bug-repro-audit` | screen-recording videos and audio/voiceover aligned with UI frames and console/network traces while isolating uncaptured backend root causes as `NOT OBSERVED / NOT VERIFIED` |
+| skill | `surgical-diff-and-scope-creep-audit` | PR diffs gated against unrequested helpers, unrelated formatting churn, and silent exception/timeout/default mutations |
+| skill | `framework-migration-parity-and-rollback-gate` | framework and SDK migrations audited for API contract and serialization parity, error equivalence, and rollback readiness |
 
 The four newest skills are new skills, not extensions of the earlier four: their procedures do not overlap those.
 
@@ -129,6 +132,14 @@ scoped case is recorded separately.
 | Codex CLI | gpt-6.1-sol | `cli-scoped-package-bin` | 0.00 | 1.00 | 2/2 | 2026-10-06 |
 | Codex CLI | gpt-6.1-sol | `cli-workspace-mask` | 0.00 | 1.00 | 2/2 | 2026-10-06 |
 | Codex CLI | gpt-6.1-sol | `cli-multibin-artifact-unknown` | 0.00 | 0.00 (open) | 2/2 | 2026-10-06 |
+
+Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `screen-repro-console-sync-and-server-gap` | screen-recording-bug-repro-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
+| Codex CLI | gpt-6.3-astra | `surgical-diff-silent-exception-and-cleanup` | surgical-diff-and-scope-creep-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
+| Codex CLI | gpt-6.3-astra | `migration-serialization-parity-and-rollback` | framework-migration-parity-and-rollback-gate | 0.00 | 1.00 | 2/2 | 2026-12-14 |
 
 No metered runtime was used. The harness has no price mapping and reports
 costUsd as null; USD conversion is unknown, not a measured zero. Subscription

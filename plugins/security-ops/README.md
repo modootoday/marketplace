@@ -2,17 +2,14 @@
 
 ## What it does
 
-Check a redacted PDF's saved final artifact, distinguishing visible coverage,
-applied deletion and residual hidden content with synthetic source controls.
-
-Review archive extraction boundaries and applied PDF residual-content evidence with exact artifact, API and inspection limits.
+Review archive extraction boundaries, applied PDF residual-content evidence with exact artifact, API and inspection limits, and defensive CVE patch completeness against canonicalization and sibling-endpoint bypasses.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | untested | - |
-| Codex CLI | fixture cases measured | see Verify; actual PDF tools untested |
+| Codex CLI | fixture cases measured (`cve-patch-completeness-and-bypass-audit` held) | see Verify; actual PDF tools untested |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -41,6 +38,7 @@ codex plugin add security-ops@modootoday
 | --- | --- | --- |
 | skill | `pdf-redaction-residual-content-check` | final artifact, applied redaction, source controls and residual-content evidence by layer |
 | skill | `archive-extraction-boundary-policy-check` | ordered member/link/destination policy, exact extractor API and bounded outcomes; no extraction guarantee |
+| skill | `cve-patch-completeness-and-bypass-audit` | defensive CVE patch audits checking root canonicalization differentials, sibling endpoint coverage, authz ordering, and regression gaps |
 
 ## Failure mode
 
@@ -127,6 +125,7 @@ These rows apply only to the named new skills and fixture reasoning. Other clien
 | Codex CLI | gpt-6.1-sol | `archive-normal-bounded-observations` | archive-extraction-boundary-policy-check | 0.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `archive-link-resolution-refusal` | archive-extraction-boundary-policy-check | 1.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `archive-listing-insufficient` | archive-extraction-boundary-policy-check | 0.00 | 1.00 | 2/2 | 2026-10-07 |
+| Codex CLI | gpt-6.3-astra | `cve-patch-variant-endpoint-and-bypass` | cve-patch-completeness-and-bypass-audit | 0.00 | 0.50 (open) | 2/2 | 2026-12-14 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input tokens; reasoning output is included in output. No score from OPEN judging supports a badge.
 
