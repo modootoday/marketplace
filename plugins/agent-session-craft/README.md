@@ -2,17 +2,14 @@
 
 ## What it does
 
-Habits for long agent sessions that one person steers: a status the reader can act
-on, remaining work run in waves the user picks with standing instructions kept
-across context compaction, large uniform jobs fanned out to subagents from one
-brief, and one living document per workstream kept current in place.
+Habits for long agent sessions: status briefings with proof, follow-up work run in chosen waves with standing rules kept, subagent fan-out from one brief, one living document per workstream, persistent run checkpoints, and loop pivot/zoom-out gates.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | yes; eval suite measured 20261005 (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`session-status-briefing`) and 0.173.0 with gpt-6.2-sol (`persistent-run-checkpoint-and-stop-contract`); see Verify |
+| Codex CLI | yes (`agent-loop-pivot-and-zoomout-gate` held, fired 0/2) | Codex CLI with gpt-6.1-sol (`session-status-briefing`), 0.173.0 with gpt-6.2-sol (`persistent-run-checkpoint-and-stop-contract`), and 0.177.4 with gpt-6.3-astra (`agent-loop-pivot-and-zoomout-gate` held); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -44,6 +41,7 @@ codex plugin add agent-session-craft@modootoday
 | skill | `living-doc-sync` | one document per workstream updated in place: checklist, dated measurements, open decisions, restructured rather than appended, link returned each time |
 | skill | `repeated-failure-debug-escalation` | attempts logged by approach, a stop at three failures of one approach, a reproduction and hypotheses pass before any new fix, only verified findings handed back; rests on one weak record |
 | skill | `persistent-run-checkpoint-and-stop-contract` | checkpoint digests, anti-false-success artifact checks, consecutive regression rollback triggers, and convergence stop rules for unattended multi-hour coding loops |
+| skill | `agent-loop-pivot-and-zoomout-gate` | spinning-in-circles retry detection across repeated micro-edits, hypothesis ledgers, structural zoom-out re-framing, and hard stop gates |
 
 ## Failure mode
 
@@ -91,6 +89,12 @@ Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` s
 | Case | Skill | Without | With | Runs per arm |
 | --- | --- | --- | --- | --- |
 | `persistent-loop-false-success-and-stop` | persistent-run-checkpoint-and-stop-contract | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+
+Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `persistent-loop-pivot-after-micro-retries` | agent-loop-pivot-and-zoomout-gate | 0.00 | 1.00 | 0/2 (did not fire) | 2026-12-14 |
 
 ## License
 

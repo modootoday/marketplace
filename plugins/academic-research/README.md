@@ -2,14 +2,14 @@
 
 ## What it does
 
-Check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, and redo lab dilution and unit arithmetic before results are used.
+Analyze and critique technical papers for IMRaD and reproducibility checklists, check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, redo lab dilution and unit arithmetic before results are used, and audit optimized scientific kernels for numerical parity and benchmark warmup isolation.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`kinase-ligand-entry-check`), and 0.173.0 with gpt-6.2-sol (`tech-paper-brief-and-critique`) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (`kinase-ligand-entry-check`), 0.173.0 with gpt-6.2-sol (`tech-paper-brief-and-critique`), and 0.177.4 with gpt-6.3-astra (`scientific-kernel-numerical-parity-audit`) |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -44,6 +44,7 @@ codex plugin add academic-research@modootoday
 | skill | `reference-renumber-sync` | numbered references reordered or deleted with an old-to-new mapping, groups and ranges rewritten, deleted-reference citations and uncited entries listed; rests on one user report |
 | skill | `lab-calculation-and-claim-check` | dilution and unit math redone, result tables checked against raw numbers, citations tested for method and sample fit |
 | skill | `structure-record-ligand-presence-check` | a recommended structure entry checked for the named ligand against the record text you paste: ligand code, chain and occupancy reported or "not found in the pasted text", no entry named from memory, source-database confirmations listed; rests on one first-person report (weak evidence) |
+| skill | `scientific-kernel-numerical-parity-audit` | optimized Python/C++/CUDA/Triton kernels audited for fp64/fp32/bf16 rtol/atol parity, NaN/Inf/stride edge cases, RNG equivalence, and async CUDA warmup isolation |
 
 The newly added `bibliography-creator-export-semantics-check` reviews approved personal/literal creator identities, roles and order compared through export, parsing and style display. It ships three self-contained synthetic cases (normal, exception and missing input). These cases were compared as supplied-fixture reasoning; the results and limitations are recorded under Verify. Existing sibling-skill runtime results do not verify this skill.
 
@@ -120,6 +121,12 @@ Grok CLI, both arms, 2 runs per arm, 3 judge votes, the model as subject and jud
 | Grok CLI | grok-4.7-build-fast | `kinase-ligand-entry-check` | 0.50 | 1.00 | 2/2 | 20261006 |
 | Antigravity CLI | gemini-3.8-flash-low | `kinase-ligand-entry-check` | 0.00 | 1.00 | 2/2 | 20261006 |
 | Gemini CLI | gemini-3.8-flash | `kinase-ligand-entry-check` | 0.25 | 1.00 | 2/2 | 20261006 |
+
+Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `kernel-rtol-atol-nan-and-warmup-isolation` | scientific-kernel-numerical-parity-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
 
 ### Scientific artifact fixture measurements
 

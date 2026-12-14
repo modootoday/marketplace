@@ -1,7 +1,7 @@
 {
   "name": "security-ops",
-  "version": "0.2.0",
-  "description": "Review archive extraction boundaries and applied PDF residual-content evidence with exact artifact, API and inspection limits.",
+  "version": "0.3.0",
+  "description": "Review archive extraction boundaries, applied PDF residual-content evidence with exact artifact, API and inspection limits, and defensive CVE patch completeness against canonicalization and sibling-endpoint bypasses.",
   "author": {
     "name": "modootoday"
   },

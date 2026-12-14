@@ -1,7 +1,7 @@
 {
   "name": "software-qa",
-  "version": "0.4.0",
-  "description": "Keep test cases aligned with change: a trace from requirement to changed behavior to case, with gaps and duplicates listed and automation proposed for QA approval.",
+  "version": "0.5.0",
+  "description": "Keep test cases aligned with change: a trace from requirement to changed behavior to case with gaps and duplicates listed, screen-recording bug repros audited against UI/console logs, surgical diffs gated against scope creep, and framework migrations checked for serialization parity and rollback.",
   "author": {
     "name": "modootoday"
   },

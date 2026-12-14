@@ -263,8 +263,8 @@
     },
     {
       "name": "agent-session-craft",
-      "description": "Habits for long agent sessions: status briefings with proof, follow-up work run in chosen waves with standing rules kept, subagent fan-out from one brief, and one living document per workstream.",
-      "version": "0.3.0",
+      "description": "Habits for long agent sessions: status briefings with proof, follow-up work run in chosen waves with standing rules kept, subagent fan-out from one brief, one living document per workstream, persistent run checkpoints, and loop pivot/zoom-out gates.",
+      "version": "0.4.0",
       "author": {
         "name": "modootoday"
       },
@@ -272,8 +272,8 @@
     },
     {
       "name": "academic-research",
-      "description": "Analyze and critique technical papers for IMRaD and reproducibility checklists, check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, and redo lab dilution and unit arithmetic before results are used.",
-      "version": "0.5.2",
+      "description": "Analyze and critique technical papers for IMRaD and reproducibility checklists, check AI-suggested citations, measurement instruments and extracted statistics against real sources before they enter your research notes, redo lab dilution and unit arithmetic before results are used, and audit optimized scientific kernels for numerical parity and benchmark warmup isolation.",
+      "version": "0.6.0",
       "author": {
         "name": "modootoday"
       },
@@ -281,8 +281,8 @@
     },
     {
       "name": "ux-research",
-      "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, and draw an information-architecture sitemap from a feature list.",
-      "version": "0.1.0",
+      "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, and audit usability test videos for speech-versus-behavior hesitation and tone gaps.",
+      "version": "0.2.0",
       "author": {
         "name": "modootoday"
       },
@@ -335,8 +335,8 @@
     },
     {
       "name": "software-qa",
-      "description": "Keep test cases aligned with change: a trace from requirement to changed behavior to case, with gaps and duplicates listed and automation proposed for QA approval.",
-      "version": "0.4.0",
+      "description": "Keep test cases aligned with change: a trace from requirement to changed behavior to case with gaps and duplicates listed, screen-recording bug repros audited against UI/console logs, surgical diffs gated against scope creep, and framework migrations checked for serialization parity and rollback.",
+      "version": "0.5.0",
       "author": {
         "name": "modootoday"
       },
@@ -623,8 +623,8 @@
     },
     {
       "name": "security-ops",
-      "description": "Review archive extraction boundaries and applied PDF residual-content evidence with exact artifact, API and inspection limits.",
-      "version": "0.2.0",
+      "description": "Review archive extraction boundaries, applied PDF residual-content evidence with exact artifact, API and inspection limits, and defensive CVE patch completeness against canonicalization and sibling-endpoint bypasses.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
