@@ -1,6 +1,6 @@
 ---
 name: school-parent-notice-polish-ko
-description: Audit Korean school parent notices and consultation letters for missing administrative fields using explicit teacher-fill placeholders without inventing dates, links, or fees, then rewrite stiff bureaucratic prose into warm, clear Korean parent-facing notice copy while quarantining parent delivery and consent tracking. Use when a teacher or school staff member needs to polish a Korean parent notice (gajeong-tongsinmun) or parent-teacher consultation announcement. Not for writing parent messages about difficult student incidents or behaviour concerns (student-concern-communication), grading rubrics, or reading-level passages.
+description: Audit Korean school parent notices and consultation letters for missing administrative fields using explicit teacher-fill placeholders without inventing dates, links, or fees, then rewrite stiff bureaucratic prose into warm, clear Korean parent-facing notice copy while quarantining parent delivery and consent tracking. Use when a teacher or school staff member needs to polish a Korean parent notice (gajeong-tongsinmun) or parent-teacher consultation announcement. Not for writing parent messages about difficult student incidents or behaviour concerns, grading rubrics, or reading-level passages.
 metadata:
   tier: open
   level: L2
