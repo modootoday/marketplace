@@ -2,14 +2,14 @@
 
 ## What it does
 
-Customer operations: Korean support tickets triaged with incidents spotted across them, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.
+Customer operations: Korean support tickets triaged with incidents spotted across them, calm Korean local-store owner replies and blind-report checklists for delivery-app and map reviews, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | `gpt-6.1-sol` (2026-10-06) and `codex-cli 0.177.4` / `gpt-6.3-astra` (2026-12-15); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -36,6 +36,7 @@ codex plugin add operations-cs@modootoday
 | Kind | Name | Covers |
 | --- | --- | --- |
 | skill | `cs-ticket-triage-ko` | Korean support tickets grouped into incidents, routed by who can act, and answered in polite haeyo-che |
+| skill | `local-store-review-reply-ko` | Korean local-store delivery-app and map reviews split into facts vs complaints vs unverified claims, two calm Korean public owner replies without unapproved refund promises, and a blind-report evidence checklist |
 | skill | `status-incident-comms` | status page updates that state impact and the next update time, without blaming anyone or guessing the cause |
 | skill | `ops-answer-grounding` | replies and confirmations grounded in the record and policy: deadlines checked, temporary notices applied, exceptions handed to staff |
 | skill | `operator-runbook` | read-only on-call runbooks: ordered checks with what healthy looks like, escalation, and state changes kept separate |
@@ -90,6 +91,7 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | `acmegate-cert-rotation` | version-pinned-procedure-from-vendor-docs | 0.00 | 1.00 | 2 of 2 |
 | `conflicting-clocks-timeline` | incident-postmortem | 0.00 | 1.00 | 2 of 2 |
 | `resolution-note-ko` | status-incident-comms | 0.50 | 1.00 | 2 of 2 |
+| `delivery-app-unfair-review-owner-reply` | local-store-review-reply-ko | 0.00 | 1.00 | 2 of 2 (codex-cli 0.177.4, gpt-6.3-astra, 3 votes, 2026-12-15) |
 
 ## License
 

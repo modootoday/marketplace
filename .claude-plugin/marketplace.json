@@ -245,8 +245,8 @@
     },
     {
       "name": "operations-cs",
-      "description": "Customer operations: Korean support tickets triaged with incidents spotted across them, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.",
-      "version": "0.5.0",
+      "description": "Customer operations: Korean support tickets triaged with incidents spotted across them, calm Korean local-store owner replies and blind-report checklists for delivery-app and map reviews, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.",
+      "version": "0.6.0",
       "author": {
         "name": "modootoday"
       },
@@ -290,8 +290,8 @@
     },
     {
       "name": "education",
-      "description": "Reading passages that hit a measured grade level, language drills, and teacher-side checks for coverage, answer keys, lesson timing, study calendars and rule-valid puzzles, with the numbers and logs shown.",
-      "version": "0.3.3",
+      "description": "Reading passages that hit a measured grade level, language drills, Korean school parent notices audited for missing fields and rewritten in warm plain Korean, and teacher-side checks for coverage, answer keys, lesson timing, study calendars and rule-valid puzzles, with the numbers and logs shown.",
+      "version": "0.4.0",
       "author": {
         "name": "modootoday"
       },
@@ -326,8 +326,8 @@
     },
     {
       "name": "sales-ops",
-      "description": "Sales follow-through from the record: forgotten promises recovered from sent email with dates resolved and the quoted line, and CRM framework fields and a follow-up email filled only from call transcript evidence.",
-      "version": "0.2.1",
+      "description": "Sales follow-through from the record: forgotten promises recovered from sent email with dates resolved and the quoted line, CRM framework fields and a follow-up email filled only from call transcript evidence, and polite freelance scope-creep reply options drafted against supplied SOW or quote boundaries.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
@@ -380,8 +380,8 @@
     },
     {
       "name": "food-service",
-      "description": "Home and kitchen recipe work that keeps the source intact: a pasted recipe copied to a card without invented changes, then every ingredient swap or appliance change logged as a marked, estimated adaptation.",
-      "version": "0.2.2",
+      "description": "Home, kitchen, and cafe menu operations: recipe cards copied intact with marked adaptations, recipe scaling from EP/AP yield and purchase prices, stock-led menu plans, and monthly multi-item menu cost-ratio and channel margin refreshes across ingredient, packaging, and delivery fee changes.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
@@ -533,8 +533,8 @@
     },
     {
       "name": "healthcare-admin",
-      "description": "Fact-preserving drafting of clinical notes: a clinician's own brief notes placed into a required template, empty fields marked NOT DOCUMENTED, model wording listed for the clinician to confirm.",
-      "version": "0.1.1",
+      "description": "Fact-preserving drafting of clinical notes and discharge guides: a clinician's own brief notes placed into a required template with empty fields marked NOT DOCUMENTED, and veterinary clinic chart shorthand translated into plain-language Korean KakaoTalk pet-owner discharge guides with unrecorded fields marked for veterinarian confirmation.",
+      "version": "0.2.0",
       "source": "./plugins/healthcare-admin",
       "author": {
         "name": "modootoday"

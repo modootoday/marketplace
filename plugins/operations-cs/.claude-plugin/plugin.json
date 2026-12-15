@@ -1,7 +1,7 @@
 {
   "name": "operations-cs",
-  "version": "0.5.0",
-  "description": "Customer operations: Korean support tickets triaged with incidents spotted across them, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.",
+  "version": "0.6.0",
+  "description": "Customer operations: Korean support tickets triaged with incidents spotted across them, calm Korean local-store owner replies and blind-report checklists for delivery-app and map reviews, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and blameless postmortems with a sourced timeline and owned actions.",
   "author": {
     "name": "modootoday"
   },

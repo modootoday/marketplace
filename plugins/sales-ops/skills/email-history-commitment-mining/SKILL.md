@@ -1,6 +1,6 @@
 ---
 name: email-history-commitment-mining
-description: Mine a user's sent-email history for external contacts, last topics and promised follow-ups, resolving relative dates against each email's own date, checking the later thread for a completing message, and marking each commitment done, open or unclear with the quoted line. Use when someone wants forgotten contacts, relationship topics or never-completed follow-ups recovered from past email, or an end-of-day open-loops list. Not for sending messages, scoring leads, or analysing internal or automated mail.
+description: Mine a user's sent-email history for external contacts, last topics and promised follow-ups, resolving relative dates against each email's own date, checking the later thread for a completing message, and marking each commitment done, open or unclear with the quoted line. Use when someone wants forgotten contacts, relationship topics or never-completed follow-ups recovered from past email, or an end-of-day open-loops list. Not for sending messages, scoring leads, analysing internal or automated mail, or handling inbound mid-project client revision or scope-creep fee replies against a SOW or quote (use freelance-scope-creep-reply-draft).
 metadata:
   tier: open
   level: L3

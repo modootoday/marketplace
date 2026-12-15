@@ -1,6 +1,6 @@
 ---
 name: recipe-yield-and-costing
-description: Scale a recipe from its base yield to a target number of portions and compute cost per portion, applying trim loss in the right direction, converting units explicitly and costing from the purchase unit price, with the chef or manager confirming loss rates and prices. Use when a kitchen or caterer needs a recipe for 50 or 120 portions, an ingredient purchase quantity, or a menu item cost. Not for copying or adapting a recipe (use recipe-source-fidelity-and-adaptation), menu planning, or nutrition values.
+description: Scale a recipe from its base yield to a target number of portions and compute cost per portion, applying trim loss in the right direction, converting units explicitly and costing from the purchase unit price, with the chef or manager confirming loss rates and prices. Use when a kitchen or caterer needs a recipe for 50 or 120 portions, an ingredient purchase quantity, or a menu item cost. Not for copying or adapting a recipe (use recipe-source-fidelity-and-adaptation), menu planning, nutrition values, or refreshing multi-item menu cost ratios and profit margins across monthly ingredient price changes and delivery fees (use menu-cost-ratio-and-margin-refresh).
 metadata:
   tier: open
   level: L2

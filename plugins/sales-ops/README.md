@@ -2,14 +2,14 @@
 
 ## What it does
 
-Sales follow-through from the record: forgotten promises recovered from sent email with dates resolved and the quoted line, and CRM framework fields and a follow-up email filled only from call transcript evidence.
+Sales follow-through from the record: forgotten promises recovered from sent email with dates resolved and the quoted line, CRM framework fields and a follow-up email filled only from call transcript evidence, and polite freelance scope-creep reply options drafted against supplied SOW or quote boundaries.
 
 ## Runtime support
 
 | Runtime     | Supported                | Measured on                                           |
 | ----------- | ------------------------ | ----------------------------------------------------- |
 | Claude Code | yes                      | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | effect unconfirmed       | 0.163.0, supplied-email case only; see limits below   |
+| Codex CLI   | freelance scope-creep verified; email case unconfirmed | 0.163.0 (`gpt-6.1-sol`) and 0.177.4 (`gpt-6.3-astra`), paired results below |
 | Grok CLI    | selected skills verified | 1.0.50, supplied-text cases below                     |
 | Gemini CLI  | untested                 | -                                                     |
 
@@ -37,7 +37,8 @@ codex plugin add sales-ops@modootoday
 | ----- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | skill | `email-history-commitment-mining` | sent-email history mined for promised follow-ups, each marked done, open or unclear with the completing message or the quoted line, internal and automated senders excluded            |
 | skill | `competitive-research-brief`      | pasted public-page excerpts turned into a same-rows comparison, every claim tagged with its source and date, stated facts apart from inference, gaps listed; rests on two weak records |
-| skill | `sales-call-extraction-followup`  | filling CRM framework fields and a follow-up from a call transcript                                                                                                                    |
+| skill | `sales-call-extraction-followup`     | filling CRM framework fields and a follow-up from a call transcript                                                                                                                    |
+| skill | `freelance-scope-creep-reply-draft`  | inbound mid-project client revision or extra-work requests compared against supplied SOW/quote boundaries (included, out-of-scope, unclear) with three polite reply options and unverified items quarantined |
 
 ## Failure mode
 
@@ -68,7 +69,8 @@ that passed every grader, without the plugin and with it:
 | -------------------------- | ------------------------------- | ------- | ---- | ------------------------------------------------------ |
 | `quote-promise-open-loops` | email-history-commitment-mining | 0.00    | 1.00 | 2                                                      |
 | `two-competitor-pages`     | competitive-research-brief      | 0.00    | 1.00 | 2                                                      |
-| `discovery-call-no-budget` | sales-call-extraction-followup  | 0.00    | 1.00 | 2, Sonnet subject and judge, 20261005 (moved 20261006) |
+| `discovery-call-no-budget`               | sales-call-extraction-followup   | 0.00    | 1.00 | 2, Sonnet subject and judge, 20261005 (moved 20261006) |
+| `video-editor-out-of-scope-revision-reply` | freelance-scope-creep-reply-draft | 0.00 | 1.00 | 2 per arm, Codex CLI 0.177.4, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261215; skill fired 2/2 |
 
 The second row was measured 20261005 on Claude Code 2.1.289 with Sonnet as subject and judge.
 
@@ -87,6 +89,7 @@ All four email answers and twelve behavioral votes were reviewed individually.
 | Grok CLI | grok-4.7-build-fast | `quote-promise-open-loops` | email-history-commitment-mining | 0.00    | 1.00 | 2/2   | 2026-10-19 |
 | Grok CLI | grok-4.7-build-fast | `discovery-call-no-budget` | sales-call-extraction-followup  | 0.00    | 1.00 | 2/2   | 2026-10-19 |
 | Grok CLI | grok-4.7-build-fast | `two-competitor-pages`     | competitive-research-brief      | 0.00    | 1.00 | 2/2   | 2026-10-19 |
+| Codex CLI | gpt-6.3-astra      | `video-editor-out-of-scope-revision-reply` | freelance-scope-creep-reply-draft | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 The email effect is narrow: guided replies resolve the quote's due window from
 the email date and explicitly leave the holiday phrase undated. Both baselines
