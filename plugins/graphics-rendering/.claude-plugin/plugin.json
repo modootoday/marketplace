@@ -1,7 +1,7 @@
 {
   "name": "graphics-rendering",
-  "version": "0.2.0",
-  "description": "Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and headless video pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity.",
+  "version": "0.3.0",
+  "description": "Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and deterministic offscreen shader video capture pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity.",
   "author": {
     "name": "modootoday"
   },

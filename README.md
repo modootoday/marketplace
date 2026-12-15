@@ -67,7 +67,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `image-assets`              | OG share images rendered from HTML with Korean text and fonts handled         | no    |
 | `social-carousel`           | Carousel copy with one ask, and slides rendered and exported after approval   | no    |
 | `presentation`              | Deck storylines built from the answer down, one claim per slide               | no    |
-| `audio-production`          | Scripts written for the ear, vocal pitch audits, podcast dialogue, TTS, speech mixed and normalised to a measured target | no    |
+| `audio-production`          | Scripts written for the ear, vocal pitch audits, programmatic BGM and Foley synthesis, podcast dialogue, TTS, speech mixed and normalised to a measured target | no    |
 | `skill-factory`             | Write agent skills evals first, navigate skill catalogs cleanly, and measure paired deltas | no    |
 | `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out, checkpoints and loop-pivot gates for long sessions | no    |
 | `academic-research` | Verify AI-suggested papers, citations and measures, check ligand records, and audit scientific kernels for numerical parity and warmup isolation | no |
@@ -82,8 +82,8 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `accessibility` | Images, charts and screens read for blind and low-vision users: text first, uncertainty marked; alt text drafts reviewed against caption, link target and exported page | no |
 | `data-engineering` | Migrated or rewritten SQL proven equal to the original: statement map, two-way key diffs, seeded-difference test; many similar lab workbooks merged with per-file row reconciliation | no |
 | `music-notation` | MusicXML score audits and video/audio melody, chord, and MIDI transcription verification | no |
-| `interactive-web-demos` | Browser simulations checked against a reference result, timestep convergence and measured frame time; assistant-built demos made portable with a clean-browser test | no |
-| `asset-3d-vfx` | Blender scenes checked against planned dimensions, state collisions, a reference render and web budgets | no |
+| `interactive-web-demos` | Browser simulations, playable WebGL/Three.js games, and visual demos built and verified with fixed-timestep loops, restart disposal, and browser smoke gates | no |
+| `asset-3d-vfx` | Blender and OpenUSD scenes planned, reconstructed from archives (`MEASURED`/`INFERRED`/`CONJECTURAL`), and checked against dimensions, collisions, and web budgets | no |
 | `food-service` | Pasted recipes copied to a card unchanged; swaps and appliance changes logged as marked estimates | no |
 | `home-hobbies` | Chess and board-game state kept legal with rules cited; crochet and knit stitch counts recomputed with every part joined; product labels read as written; garden plans checked against site facts, plant photo identification with toxic lookalikes named, pesticide label rates and intervals converted to your area | no |
 | `everyday-support-boundaries` | Keep a support conversation inside the scope the user chose: no diagnosis, no reframing, only their own step list | no    |
@@ -116,9 +116,9 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `operations-cs` | Customer operations: Korean support tickets triaged with incidents spotted across them, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and... | no |
 | `runtime-bridge` | Check allowance, delegate bounded jobs across runtimes, research with cited reports, route costs and verify second opinions | no |
 | `browser-relay` | Run Claude in Chrome work from any session: directly when it has the browser, otherwise by a request to a session that does, with answers in one fixed format | no |
-| `video-production` | Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits with ffmpeg that keep a list of... | no |
+| `video-production` | Video work that can be executed and verified: briefs, Remotion explainers, FFmpeg LUFS mastering and multi-format exports, beat multicam cuts, SaaS launch captures, sports trajectory overlays, podcast diarization, documentary motion maps, and forced-aligned subtitles | no |
 | `systems-programming` | Audit C++17/20/23 lifetime, UB, ABI, and sanitizer gates, Rust unsafe and C++ FFI soundness, and Lua/Luau C-API stack, sparse-table, and hot-reload safety | no |
-| `graphics-rendering` | Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and headless video pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity | no |
+| `graphics-rendering` | Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and deterministic offscreen shader video capture pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity | no |
 | `game-engines` | Audit Godot 4 version drift and headless test gates, Unity 6 DOTS/Burst and URP Render Graph passes, Bevy ECS schedules and wgpu buffer safety, and Roblox Luau client-server authority and Parallel Luau scripts | no |
 
 ## Trust

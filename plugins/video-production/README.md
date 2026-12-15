@@ -2,14 +2,14 @@
 
 ## What it does
 
-Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits with ffmpeg that keep a list of every cut, and Korean subtitles timed to the voice by forced alignment.
+Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits and multi-format LUFS mastering with ffmpeg, beat-driven multicam cuts, SaaS launch captures, sports trajectory overlays, podcast diarization switchers, documentary motion maps, and Korean subtitles timed to the voice by forced alignment.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`), and 0.177.4 with gpt-6.3-astra (`manim-math-animation-verification`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol, 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`), and 0.177.4 with gpt-6.3-astra (`manim-math-animation-verification`, `ffmpeg-mastering-and-multiformat-assembly`, `beat-and-melody-driven-multicam-cut`, `saas-screen-capture-to-launch-video`, `sports-and-action-video-trajectory-overlay`, `video-podcast-multicam-diarization-cut`, `documentary-motion-map-and-archival-timeline`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -48,6 +48,12 @@ codex plugin add video-production@modootoday
 | skill | `subject-continuity-reference-sheet-check` | fictional or user-owned characters in generated shots checked against the approved reference sheet: fixed traits split from per-episode state, each re-appearance labelled match, intended change, drift or cannot judge with frame evidence, approval left to the director; it checks and does not generate footage or identify real people |
 | skill | `audiovisual-render-self-qa-loop` | closed-loop render QA inspecting video and audio segments without trusting CLI exit 0, logging timecoded visual/audio defects with observation vs root-cause separation and scoped window re-renders |
 | skill | `manim-math-animation-verification` | Manim Community vs 3b1b ManimGL dialect collisions, LaTeX `MathTex` validity, screen bounding-box clipping, label overlaps, `run_time`/`Wait` audio cue summation, and CLI quality flag parity |
+| skill | `ffmpeg-mastering-and-multiformat-assembly` | deterministic FFmpeg filtergraphs normalizing multi-engine CFR/timebase streams, 2-pass `-14`/`-16` LUFS normalization, dialogue sidechain ducking, subtitle burns, and `16:9` + `9:16` exports |
+| skill | `beat-and-melody-driven-multicam-cut` | recorded multicam and B-roll cuts snapped to musical beat/onset grids with frame quantization, decoupled speed-ramp audio, jumpcut/axis guards, and cumulative phase checks |
+| skill | `saas-screen-capture-to-launch-video` | SaaS screen captures assembled into `16:9` and `9:16` launch videos with secret/PII redaction gates, eased cursor zoom stabilization, narration-paced cuts, and CTA safe framing |
+| skill | `sports-and-action-video-trajectory-overlay` | sports broadcast homography calibration, tracked trajectory overlays, whistle/strike audio cue alignment, and strict quarantine of uncalibrated monocular depth or spin claims |
+| skill | `video-podcast-multicam-diarization-cut` | VFR-to-CFR multi-cam podcast switching with bleed noise gating, reaction hysteresis, minimum shot holds, wide crosstalk fallbacks, conservative pause floors, and duration-bounded chapters |
+| skill | `documentary-motion-map-and-archival-timeline` | QGIS/MapLibre/BlenderGIS documentary motion maps and archival timelines enforcing CRS disclosure, citation lower-thirds, and `fact_checked` quarantine gates |
 
 The newly added `subtitle-media-timebase-check` reviews subtitle/media clock mapping from independent fit and held-out anchors, preserving intentional overlap. It ships three self-contained synthetic cases (normal, exception and missing input). These cases were compared as supplied-fixture reasoning; the results and limitations are recorded under Verify. Existing sibling-skill runtime results do not verify this skill.
 
@@ -222,6 +228,17 @@ Re-evaluated 20261214 (Wave 7 recovery) on `codex-cli 0.177.4` (`gpt-6.3-astra` 
 | Case | Skill | Without | With | Runs per arm |
 | --- | --- | --- | --- | --- |
 | `manim-ce-gl-mixup-and-bbox-overlap` | manim-math-animation-verification | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
+
+Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `ffmpeg-vfr-lufs-ducking-and-9x16-assembly` | ffmpeg-mastering-and-multiformat-assembly | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `beat-multicam-onset-sync-and-jumpcut-guard` | beat-and-melody-driven-multicam-cut | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `saas-capture-zoom-sync-and-dual-aspect` | saas-screen-capture-to-launch-video | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `sports-monocular-homography-and-audio-cue` | sports-and-action-video-trajectory-overlay | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `podcast-multicam-vfr-bleed-and-crosstalk` | video-podcast-multicam-diarization-cut | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `docu-map-projection-citation-and-quarantine` | documentary-motion-map-and-archival-timeline | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 ## License
 

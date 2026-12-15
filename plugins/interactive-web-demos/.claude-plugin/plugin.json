@@ -1,7 +1,7 @@
 {
   "name": "interactive-web-demos",
-  "version": "0.2.0",
-  "description": "Browser simulations and visual demos checked against a known result: error against an analytic or reference value, timestep convergence, unit consistency between views, and frame time reported only for the devices actually measured. It verifies a demo; it does not build one.",
+  "version": "0.3.0",
+  "description": "Browser simulations, playable WebGL/Three.js games, and visual demos built and checked against reference invariants: analytic error checks, fixed-timestep simulation loops, restart state-machine disposal, unit consistency, browser smoke gates, and frame times reported only for measured devices.",
   "author": {
     "name": "modootoday"
   },

@@ -1,7 +1,7 @@
 {
   "name": "asset-3d-vfx",
-  "version": "0.3.0",
-  "description": "Blender scenes planned and checked against numbers: dimensions, connections and collisions per state, reference comparison, and web delivery budgets.",
+  "version": "0.4.0",
+  "description": "Blender and OpenUSD scenes planned, reconstructed from archives, and checked against numbers: dimensions, connections and collisions per state, MEASURED/INFERRED/CONJECTURAL archival layers, reference comparison, and web delivery budgets.",
   "author": {
     "name": "modootoday"
   },

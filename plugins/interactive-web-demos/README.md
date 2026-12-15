@@ -2,14 +2,14 @@
 
 ## What it does
 
-Browser simulations and visual demos checked against a known result: error against an analytic or reference value, timestep convergence, unit consistency between views, and frame time reported only for the devices actually measured. It verifies a demo; it does not build one.
+Browser simulations, playable WebGL/Three.js games, and visual demos built and checked against reference invariants: analytic error checks, fixed-timestep simulation loops, restart state-machine disposal, unit consistency, browser smoke gates, and frame times reported only for measured devices.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.177.4 with gpt-6.3-astra (`single-prompt-playable-web-game-pipeline`, 2026-12-15); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -38,6 +38,7 @@ codex plugin add interactive-web-demos@modootoday
 | skill | `interactive-simulation-reference-check` | a simulation or visual demo compared with a reference result: error per timestep, unit and view consistency, rule limits, state persistence, and measured frame time with untested devices listed |
 | skill | `interactive-3d-explorer-data-binding-check` | a 3D explorer or configurator checked against its data: selection-to-order round trip, recomputed price, input limits, guide text and highlighted object on the same item, local data and a non-3D fallback; it checks and does not build the viewer |
 | skill | `interactive-demo-portable-export` | an assistant-built demo made to run outside the preview: dependency and host-API inventory, each replacement recorded, behaviour kept live, a clean-browser test checklist, and only the environments actually tested reported; rests on one user report and one independent workaround project (moderate evidence, one ecosystem) |
+| skill | `single-prompt-playable-web-game-pipeline` | single-bundle Three.js/Canvas playable browser games built with fixed-timestep accumulators, full restart state-machine disposal, WebAudio unlock and focus recovery, and headless smoke checks |
 
 ## Failure mode
 
@@ -79,6 +80,12 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `quiz-artifact-standalone` | interactive-demo-portable-export | 0.00 | 1.00 | 2 of 2 |
+
+Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `single-prompt-3d-web-game-dt-and-smoke-gate` | single-prompt-playable-web-game-pipeline | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 ## License
 
