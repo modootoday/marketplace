@@ -1,6 +1,6 @@
 ---
 name: clinical-note-fact-preserving-structuring
-description: Reorganise a clinician's own brief session notes or stated goals into a required progress-note or treatment-plan template (SOAP, DAP, goals and interventions) by placing each fragment in a field, marking empty fields NOT DOCUMENTED, and ending with a list of every phrase that is the model's wording or inference. Use when a clinician or practice admin pastes short notes plus a template and wants a draft record. Not for diagnosis, risk assessment, billing codes, treatment advice or summarising a record for someone else.
+description: Reorganise a clinician's own brief session notes or stated goals into a required progress-note or treatment-plan template (SOAP, DAP, goals and interventions) by placing each fragment in a field, marking empty fields NOT DOCUMENTED, and ending with a list of every phrase that is the model's wording or inference. Use when a clinician or practice admin pastes short notes plus a template and wants a draft record. Not for diagnosis, risk assessment, billing codes, treatment advice or summarising a record for someone else, or translating veterinary clinic chart notes into plain-language pet-owner discharge care guides (use vet-discharge-care-guide-ko).
 metadata:
   tier: open
   level: L3

@@ -72,11 +72,11 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out, checkpoints and loop-pivot gates for long sessions | no    |
 | `academic-research` | Verify AI-suggested papers, citations and measures, check ligand records, and audit scientific kernels for numerical parity and warmup isolation | no |
 | `ux-research` | Index interview transcripts by theme and timestamp, audit quotes, and review usability video hesitation and tone gaps | no |
-| `education` | Reading passages at a measured grade level; language drills that stay in one dialect | no |
+| `education` | Reading passages at a measured grade level; language drills in one dialect; Korean parent notices polished with missing fields flagged | no |
 | `localization` | Translation post-edit checks and subtitle limit checks reported by segment or cue id | no |
 | `legal-ops` | Draft billing time entries that follow the client's pasted guidelines, each change tied to a rule | no |
 | `real-estate` | Listings screened against must-haves, room layouts checked, tenant dispute records arranged with no legal conclusions | no |
-| `sales-ops` | Promised follow-ups recovered from sent email; CRM fields and follow-ups filled only from call transcripts | no |
+| `sales-ops` | Promised follow-ups recovered from sent email; CRM fields and follow-ups from call transcripts; polite freelance scope-creep reply drafts | no |
 | `software-qa` | Test cases traced to changes, screen-recording bug repros, surgical diff scope-creep gates, and migration parity checks | no |
 | `build-performance` | Build benchmark controls, portability reviews and toolchain equivalence pilots | no |
 | `accessibility` | Images, charts and screens read for blind and low-vision users: text first, uncertainty marked; alt text drafts reviewed against caption, link target and exported page | no |
@@ -84,7 +84,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `music-notation` | MusicXML score audits and video/audio melody, chord, and MIDI transcription verification | no |
 | `interactive-web-demos` | Browser simulations, playable WebGL/Three.js games, and visual demos built and verified with fixed-timestep loops, restart disposal, and browser smoke gates | no |
 | `asset-3d-vfx` | Blender and OpenUSD scenes planned, reconstructed from archives (`MEASURED`/`INFERRED`/`CONJECTURAL`), and checked against dimensions, collisions, and web budgets | no |
-| `food-service` | Pasted recipes copied to a card unchanged; swaps and appliance changes logged as marked estimates | no |
+| `food-service` | Pasted recipes kept intact with marked adaptations; EP/AP scaling and stock-led plans; multi-item menu cost-ratio and channel margin refreshes | no |
 | `home-hobbies` | Chess and board-game state kept legal with rules cited; crochet and knit stitch counts recomputed with every part joined; product labels read as written; garden plans checked against site facts, plant photo identification with toxic lookalikes named, pesticide label rates and intervals converted to your area | no |
 | `everyday-support-boundaries` | Keep a support conversation inside the scope the user chose: no diagnosis, no reframing, only their own step list | no    |
 | `events-travel`             | Day plans from fixed times, opening hours, travel legs and protected rest, with backups | no    |
@@ -102,7 +102,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `genealogy-research` | Surname mention index across volumes with gaps and same-name risk, uncertain handwriting readings, tree-export date and relationship checks, evidence-separated ancestor sheets, and search plans that fix the historical jurisdiction first | no |
 | `design-delivery` | A wireframe mapped to design-system components with missing ones flagged and tokens kept (one weak record) | no |
 | `finance-ops` | Statement rows tied out to balances, documents named from evidence and cash flow bridged by driver; supplied figures only, no advice (two skills, each on two reports) | no |
-| `healthcare-admin` | Clinician notes placed into a required template with nothing added: empty fields marked NOT DOCUMENTED, model wording listed (rests on two weak records) | no |
+| `healthcare-admin` | Clinician notes placed into a required template (`NOT DOCUMENTED` gaps kept honest); veterinary chart notes turned into Korean KakaoTalk pet-owner discharge guides | no |
 | `construction` | Inspection findings and warranty narratives split into one item per finding, routed by trade, unclear trades flagged, counts reconciled (rests on two first-person reports) | no |
 | `commerce` | Second-hand items identified from photos as ranked candidates with photos to request; authenticity and value not claimed (rests on one first-person report) | no |
 | `fitness` | Workout logs tabulated, equipment substitutes by movement pattern, load changes left to a trainer; macro targets, wearable exports and running plans checked by arithmetic | no |
@@ -113,7 +113,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `trust-safety` | Abuse detection that can be trusted: signals ranked by how abusers work and how cheaply they could evade, rules measured on labelled data before they act, and appeals that restore what a false... | no |
 | `growth-community` | Growth and community work: store listings written for the people searching that store, Discord servers run with structure and consistent moderation, newsletters readers open and finish, a month of... | no |
 | `platform-review` | Reviews of platform pieces that fail in production for configuration reasons: Cloudflare Worker bindings, Manifest V3 extension lifecycles, Chrome Web Store policy before submission, MCP tool design... | no |
-| `operations-cs` | Customer operations: Korean support tickets triaged with incidents spotted across them, status updates that say what is affected and when the next update comes, read-only runbooks for on-call, and... | no |
+| `operations-cs` | Customer operations: Korean support tickets triaged, calm Korean local-store owner review replies drafted, incident status updates, read-only runbooks, and... | no |
 | `runtime-bridge` | Check allowance, delegate bounded jobs across runtimes, research with cited reports, route costs and verify second opinions | no |
 | `browser-relay` | Run Claude in Chrome work from any session: directly when it has the browser, otherwise by a request to a session that does, with answers in one fixed format | no |
 | `video-production` | Video work that can be executed and verified: briefs, Remotion explainers, FFmpeg LUFS mastering and multi-format exports, beat multicam cuts, SaaS launch captures, sports trajectory overlays, podcast diarization, documentary motion maps, and forced-aligned subtitles | no |

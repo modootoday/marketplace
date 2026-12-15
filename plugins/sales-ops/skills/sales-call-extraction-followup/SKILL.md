@@ -1,6 +1,6 @@
 ---
 name: sales-call-extraction-followup
-description: Turn a sales discovery or demo call transcript into CRM framework fields (such as MEDDICC) backed by short transcript quotes, a list of open gaps as next-call questions, and a follow-up email built only from commitments actually stated. Use when a rep has a call transcript and must update the CRM and write the follow-up. Not for forecasting, deal scoring, or inventing budget, authority or timeline the customer did not state.
+description: Turn a sales discovery or demo call transcript into CRM framework fields (such as MEDDICC) backed by short transcript quotes, a list of open gaps as next-call questions, and a follow-up email built only from commitments actually stated. Use when a rep has a call transcript and must update the CRM and write the follow-up. Not for forecasting, deal scoring, inventing budget, authority or timeline the customer did not state, or handling inbound mid-project client revision or scope-creep fee replies (use freelance-scope-creep-reply-draft).
 metadata:
   tier: open
   level: L4

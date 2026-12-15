@@ -2,14 +2,14 @@
 
 ## What it does
 
-Reading passages that hit a measured grade level, language drills, and teacher-side checks for coverage, answer keys, lesson timing, study calendars and rule-valid puzzles, with the numbers and logs shown.
+Reading passages that hit a measured grade level, language drills, Korean school parent notices audited for missing fields and rewritten in warm plain Korean, and teacher-side checks for coverage, answer keys, lesson timing, study calendars and rule-valid puzzles, with the numbers and logs shown.
 
 ## Runtime support
 
 | Runtime     | Supported                    | Measured on                                           |
 | ----------- | ---------------------------- | ----------------------------------------------------- |
 | Claude Code | yes                          | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | named fixture cases measured | added skill only; see Verify                          |
+| Codex CLI   | named fixture cases measured | `codex-cli 0.160.1` (`gpt-6.1-sol`) and `codex-cli 0.177.4` (`gpt-6.3-astra`); see Verify |
 | Grok CLI    | untested                     | -                                                     |
 | Gemini CLI  | untested                     | -                                                     |
 
@@ -50,6 +50,7 @@ codex plugin add education@modootoday
 | skill | `lecture-script-timing-fit`                | script words converted to spoken minutes at a stated rate, activity time added, minutes per slide against the total, overrun and concrete cuts. Rests on one record                                                                       |
 
 | skill | `scorm-attempt-state-persistence-check` | Trace SCORM completion/success, API returns, persisted state and relaunch observations for a specific SCO and attempt |
+| skill | `school-parent-notice-polish-ko` | Korean school parent notices and consultation letters audited for missing administrative fields with explicit `[TEACHER_TO_FILL]` placeholders and rewritten from stiff bureaucratic prose into warm, clear Korean without inventing dates, links, or fees |
 
 ## Failure mode
 
@@ -92,6 +93,7 @@ that passed every grader, without the plugin and with it:
 | `homeschool-20-week-calendar`        | study-calendar-allocation                | 0.00    | 0.25 | 2 per arm, Sonnet subject and judge, 20261006  |
 | `homeschool-20-week-calendar` (Opus) | study-calendar-allocation                | 0.00    | 1.00 | 2 per arm, Opus subject and judge, 20261006    |
 | `lecture-90-minute-fit`              | lecture-script-timing-fit                | 0.00    | 1.00 | 2 per arm, Sonnet subject and judge, 20261006  |
+| `middle-school-parent-notice-tone-and-missing-fields` | school-parent-notice-polish-ko | 0.00 | 1.00 | 2 per arm, Codex CLI 0.177.4, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 2026-12-15; skill fired 2/2 |
 
 The eight skills added in 0.3.0 have one case each; two more per skill are needed for the three-case release gate. Rows below are measured 20261005 with Sonnet as subject and judge; the `notes-to-recall-cards` row is Opus as subject and judge on both arms. The calendar and lecture rows are both-arm runs (2 per arm) from 20261006; the calendar passes 0.25 on Sonnet (the `slots` grader fails in most with-arm runs) and 1.00 on Opus.
 A case that already passes without the plugin stays in the suite to catch a regression, not as
@@ -120,6 +122,7 @@ These rows apply only to the named added skill. Other clients and actual applica
 | Codex CLI | gpt-6.1-sol | `scorm-completed-failed-resume`  | scorm-attempt-state-persistence-check | 1.00    | 1.00 (open) | 2/2   | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `scorm-threshold-failed-commit`  | scorm-attempt-state-persistence-check | 0.00    | 0.00 (open) | 2/2   | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `scorm-attempt-contract-missing` | scorm-attempt-state-persistence-check | 0.00    | 1.00        | 2/2   | 2026-10-07 |
+| Codex CLI | gpt-6.3-astra | `middle-school-parent-notice-tone-and-missing-fields` | school-parent-notice-polish-ko | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input; reasoning output is included in output. No OPEN row supports a badge.
 

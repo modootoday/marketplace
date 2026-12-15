@@ -1,7 +1,7 @@
 {
   "name": "healthcare-admin",
-  "version": "0.1.1",
-  "description": "Fact-preserving drafting of clinical notes: a clinician's own brief notes placed into a required template, empty fields marked NOT DOCUMENTED, model wording listed for the clinician to confirm.",
+  "version": "0.2.0",
+  "description": "Fact-preserving drafting of clinical notes and discharge guides: a clinician's own brief notes placed into a required template with empty fields marked NOT DOCUMENTED, and veterinary clinic chart shorthand translated into plain-language Korean KakaoTalk pet-owner discharge guides with unrecorded fields marked for veterinarian confirmation.",
   "author": {
     "name": "modootoday"
   },

@@ -1,7 +1,7 @@
 {
   "name": "food-service",
-  "version": "0.2.2",
-  "description": "Home and kitchen recipe work that keeps the source intact: a pasted recipe copied to a card without invented changes, then every ingredient swap or appliance change logged as a marked, estimated adaptation.",
+  "version": "0.3.0",
+  "description": "Home, kitchen, and cafe menu operations: recipe cards copied intact with marked adaptations, recipe scaling from EP/AP yield and purchase prices, stock-led menu plans, and monthly multi-item menu cost-ratio and channel margin refreshes across ingredient, packaging, and delivery fee changes.",
   "author": {
     "name": "modootoday"
   },

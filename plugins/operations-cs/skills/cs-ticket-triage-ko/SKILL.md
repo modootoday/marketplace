@@ -1,6 +1,6 @@
 ---
 name: cs-ticket-triage-ko
-description: Triage Korean customer support tickets - classify by type and urgency, pull out the facts needed to act (account, order, error, time), detect duplicates and incidents across tickets, route to the right owner, and draft a polite reply in haeyo-che that promises only what the product does. Use when sorting a batch of Korean support messages or answering one. Not for writing help-center articles.
+description: Triage Korean customer support tickets - classify by type and urgency, pull out the facts needed to act (account, order, error, time), detect duplicates and incidents across tickets, route to the right owner, and draft a polite reply in haeyo-che that promises only what the product does. Use when sorting a batch of Korean support messages or answering one. Not for writing help-center articles, or drafting public local-store owner replies to delivery-app and map reviews (use local-store-review-reply-ko).
 metadata:
   tier: open
   level: L2
