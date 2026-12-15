@@ -1,7 +1,7 @@
 {
   "name": "agent-orchestration",
-  "version": "0.1.1",
-  "description": "Coordinating subagents: whether and how widely to delegate, briefs with boundaries and hand-back schemas, partitioned writes with an idempotent merge, verifying what a subagent claims, fair comparisons, and fan-out scripts with caps and resume.",
+  "version": "0.2.0",
+  "description": "Coordinating subagents and multi-skill catalog workflows: delegation sizing, briefs with boundaries and hand-back schemas, partitioned writes with an idempotent merge, verifying subagent claims, fair eval comparisons, fan-out scripts with caps, and catalog-grounded multi-stage DAG planning with single-skill worker isolation and whole-graph preflight.",
   "author": {
     "name": "modootoday"
   },

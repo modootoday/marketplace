@@ -2,17 +2,14 @@
 
 ## What it does
 
-Procedures for coordinating subagents, from one helper to a scripted fan-out: whether and how widely to
-delegate, a brief a subagent can succeed from, partitioned writes with a safe merge, checking what a
-subagent claims, fair with-versus-without measurements, and fan-out scripts with caps and resume. The
-procedures are runtime-neutral; Claude Code subagents and workflow scripts are used as named examples.
+Procedures for coordinating subagents and planning catalog-grounded multi-skill workflows: whether and how widely to delegate, briefs with boundaries and hand-back schemas, partitioned writes with a safe merge, checking what a subagent claims, fair comparisons, fan-out scripts with caps and resume, and isolated multi-stage DAGs with single-skill workers and whole-graph preflight over existing MCP discovery tools.
 
 ## Runtime support
 
 | Runtime     | Supported          | Measured on                                                                                      |
 | ----------- | ------------------ | ------------------------------------------------------------------------------------------------ |
 | Claude Code | yes                | yes; eval suite in `evals/` (see Verify)                                                         |
-| Codex CLI   | two cases verified | CLI 0.163.0, gpt-6.1-sol, 2026-10-19; see Codex comparison                                       |
+| Codex CLI   | yes (three cases)  | CLI 0.163.0 (`gpt-6.1-sol`, 2026-10-19) and 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `skill-catalog-workflow-planner`); see Verify |
 | Grok CLI    | yes                | measured 20261006 on grok-4.7 and grok-4.7-build-fast for 2 cases; see Other runtimes            |
 | Gemini CLI  | yes                | measured 20261006 on gemini-3.1-pro-preview and gemini-3.8-flash for 2 cases; see Other runtimes |
 
@@ -44,6 +41,7 @@ codex plugin add agent-orchestration@modootoday
 | skill | `subagent-claim-verification`           | load-bearing claims re-measured from artifacts, shortcut checks, independent refutation, verified, refuted and unverified reported apart; evidence 7 sources (4 vendor, 3 measured) and 2 observed cases                             |
 | skill | `eval-comparison-hygiene`               | both arms held constant, baselines invalidated by grader edits, references independent of the case, judge strength, reruns, round caps and reserved budget; evidence 4 sources (1 vendor, 3 measured) and 3 observed cases           |
 | skill | `fan-out-script-design`                 | discover, pipeline, verify, reduce; deterministic scripts and what a resume reruns, schema hand-backs, caps on heavy tools, pilot slice; evidence 6 sources (5 vendor, 1 practitioner)                                               |
+| skill | `skill-catalog-workflow-planner`        | catalog-grounded multi-stage DAGs over existing MCP discovery primitives with strict one-skill-per-worker isolation, whole-graph binary/env preflight, SoD verifier stages, and uncovered-gap fallback contracts                      |
 
 ## Failure mode
 
@@ -136,6 +134,12 @@ Both baselines permit direct shared-index edits and omit numeric retry caps and
 parts of the return contract. These are planning-only cases; no subagents were
 launched. Other Codex cases remain unverified, including evaluation hygiene after
 bounded failed retries. Existing per-skill case-count gaps remain unchanged.
+
+Codex scores, measured 2026-12-15 on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `composite-goal-skill-dag-and-preflight` | skill-catalog-workflow-planner | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 ## License
 
