@@ -1,6 +1,6 @@
 ---
 name: programmatic-soundtrack-and-foley-synthesis
-description: Audit or synthesize code-generated BGM, seamless game and video loops, UI sonic cues, and Foley stems (WebAudio, Python DSP, Strudel, SuperCollider, MIDI) with sample-accurate BPM duration locking, loop-seam zero-crossing guards, true-peak/LUFS loudness headroom, and narrator TTS vocal pocket carving. Covers synthesized soundtrack loudness, PCM16 headroom, and EQ ducking self-contained inside generator code. Use when auditing or authoring WebAudio or Python DSP soundtrack scripts for sample-count mismatches, loop-boundary DC clicks, PCM16 clipping, vocal frequency masking, or unverified render checks. Not for mixing pre-recorded spoken-audio stems or DAW podcasts without generator code.
+description: Self-contained audit and synthesis for procedural WebAudio, Python DSP, Strudel, SuperCollider, and MIDI soundtrack or Foley generator code without external WAV, ffmpeg, or DAW stems. Enforces sample-accurate BPM frame locking, loop-seam zero-crossing/crossfade guards, pre-PCM16 true-peak/LUFS headroom, and narrator TTS EQ pocket carving inside generator code. Use when auditing or authoring procedural soundtrack/Foley generator scripts for sample-count drift, loop-boundary DC clicks, PCM16 clipping, vocal frequency masking, or unverified render checks. Not for mixing pre-recorded spoken-audio files, ffmpeg post-processing, or DAW podcasts without generator code.
 metadata:
   tier: open
   level: L3

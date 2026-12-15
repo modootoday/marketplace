@@ -1,6 +1,6 @@
 ---
 name: audio-mix-master
-description: Correct spoken-audio noise, loudness and mixing with measured export verification. Use when the user requests cleanup, normalization or voice/music balance for an identified audio track or supplied measurements. Not for guessing edits without source audio or measurements, or writing TTS scripts.
+description: Correct pre-recorded spoken-audio noise, ffmpeg loudness mastering, and recorded voice/music mixing with measured WAV/MP3 export verification. Use when the user requests ffmpeg cleanup, normalization or voice/music balance for an identified recorded audio file or supplied measurements. Not for guessing edits without source audio or measurements, writing TTS scripts, or auditing procedural WebAudio or Python DSP soundtrack generator scripts (even when LUFS, true peak, or narrator vocal-pocket EQ is inside generator code).
 metadata:
   tier: open
   level: L3

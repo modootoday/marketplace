@@ -1,0 +1,9 @@
+{
+  "name": "robotics-physical-ai",
+  "version": "0.1.0",
+  "description": "Audit ROS 2 Humble and Jazzy URDF/Xacro models, TF2 static and dynamic frames, actuator joint effort and velocity limits, inertial tensors, topic QoS parity, and cmd_vel e-stop watchdogs.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

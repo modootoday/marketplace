@@ -1,0 +1,9 @@
+{
+  "name": "hardware-embedded",
+  "version": "0.1.0",
+  "description": "Audit bare-metal C, Embedded Rust, and FreeRTOS firmware for ISR-shared volatile/atomic state, ISR-safe RTOS API calls, DMA cache-line alignment and coherency, MMIO read-modify-write races, and SPSC ring-buffer memory barriers.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}
