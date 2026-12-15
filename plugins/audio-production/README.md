@@ -170,7 +170,7 @@ Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `code-soundtrack-loop-zerocross-and-clip-guard` | programmatic-soundtrack-and-foley-synthesis | 0.00 | 1.00 | 0/2 (held: brace-expanded read) | 2026-12-15 |
 
-`programmatic-soundtrack-and-foley-synthesis` passed behaviour grading (`0.00` without / `1.00` with), but the Codex harness recorded `0/2` isolated skill opens across retries because the model read multiple `SKILL.md` paths via shell brace expansion, so it remains honestly held without a `codex-cli` badge.
+`programmatic-soundtrack-and-foley-synthesis` passed behaviour grading (`0.00` without / `1.00` with), but the Codex harness recorded `0/2` isolated skill opens across retries because the model read multiple `SKILL.md` paths via shell brace expansion, so it remains honestly held without a `codex-cli` badge (Wave 10 follow-up re-run after disambiguating `audio-mix-master` still scored `0.00` without / `0.50` with, `0/2` isolated opens).
 
 ## License
 

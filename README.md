@@ -120,6 +120,12 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `systems-programming` | Audit C++17/20/23 lifetime, UB, ABI, and sanitizer gates, Rust unsafe and C++ FFI soundness, and Lua/Luau C-API stack, sparse-table, and hot-reload safety | no |
 | `graphics-rendering` | Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and deterministic offscreen shader video capture pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity | no |
 | `game-engines` | Audit Godot 4 version drift and headless test gates, Unity 6 DOTS/Burst and URP Render Graph passes, Bevy ECS schedules and wgpu buffer safety, and Roblox Luau client-server authority and Parallel Luau scripts | no |
+| `robotics-physical-ai` | Audit ROS 2 Humble and Jazzy URDF/Xacro models, TF2 static and dynamic frames, actuator joint effort and velocity limits, inertial tensors, topic QoS parity, and cmd_vel e-stop watchdogs. | no |
+| `hardware-embedded` | Audit bare-metal C, Embedded Rust, and FreeRTOS firmware for ISR-shared volatile/atomic state, ISR-safe RTOS API calls, DMA cache-line alignment and coherency, MMIO read-modify-write races, and SPSC ring-buffer memory barriers. | no |
+| `cad-fabrication` | Audit parametric CAD scripts in CadQuery, OpenSCAD, and Python-to-STEP/STL for non-manifold boolean shells, thin walls, unsupported overhangs above 45 degrees, tolerance-stack clearances, and unclosed B-rep or STL edges. | no |
+| `quant-trading` | Audit pandas, polars, VectorBT, and Zipline quantitative trading backtests for future-bar lookahead leakage, non-point-in-time fundamental joins, survivorship bias, zero-cost fill assumptions, and non-purged overlapping splits. | no |
+| `broadcast-livestream` | Audit OBS, FFmpeg, GStreamer, and SRT live broadcast encoding pipelines and ABR/HLS ladders for closed-GOP keyframe alignment, SRT latency and MTU sizing, bitrate ceiling spikes, and audio sample-rate drift. | no |
+| `iot-edge-industrial` | Audit industrial edge MQTT, OPC-UA, and Modbus telemetry agents for QoS and CleanSession mismatches, dangerous retained command topics, disabled TLS certificate pinning, unbounded in-memory offline queues, and missing LWT detection. | no |
 
 ## Trust
 

@@ -674,6 +674,60 @@
         "name": "modootoday"
       },
       "source": "./plugins/game-engines"
+    },
+    {
+      "name": "robotics-physical-ai",
+      "description": "Audit ROS 2 Humble and Jazzy URDF/Xacro models, TF2 static and dynamic frames, actuator joint effort and velocity limits, inertial tensors, topic QoS parity, and cmd_vel e-stop watchdogs.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/robotics-physical-ai"
+    },
+    {
+      "name": "hardware-embedded",
+      "description": "Audit bare-metal C, Embedded Rust, and FreeRTOS firmware for ISR-shared volatile/atomic state, ISR-safe RTOS API calls, DMA cache-line alignment and coherency, MMIO read-modify-write races, and SPSC ring-buffer memory barriers.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/hardware-embedded"
+    },
+    {
+      "name": "cad-fabrication",
+      "description": "Audit parametric CAD scripts in CadQuery, OpenSCAD, and Python-to-STEP/STL for non-manifold boolean shells, thin walls, unsupported overhangs above 45 degrees, tolerance-stack clearances, and unclosed B-rep or STL edges.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/cad-fabrication"
+    },
+    {
+      "name": "quant-trading",
+      "description": "Audit pandas, polars, VectorBT, and Zipline quantitative trading backtests for future-bar lookahead leakage, non-point-in-time fundamental joins, survivorship bias, zero-cost fill assumptions, and non-purged overlapping splits.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/quant-trading"
+    },
+    {
+      "name": "broadcast-livestream",
+      "description": "Audit OBS, FFmpeg, GStreamer, and SRT live broadcast encoding pipelines and ABR/HLS ladders for closed-GOP keyframe alignment, SRT latency and MTU sizing, bitrate ceiling spikes, and audio sample-rate drift.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/broadcast-livestream"
+    },
+    {
+      "name": "iot-edge-industrial",
+      "description": "Audit industrial edge MQTT, OPC-UA, and Modbus telemetry agents for QoS and CleanSession mismatches, dangerous retained command topics, disabled TLS certificate pinning, unbounded in-memory offline queues, and missing LWT detection.",
+      "version": "0.1.0",
+      "author": {
+        "name": "modootoday"
+      },
+      "source": "./plugins/iot-edge-industrial"
     }
   ],
   "renames": {

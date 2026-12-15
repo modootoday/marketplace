@@ -1,0 +1,9 @@
+{
+  "name": "broadcast-livestream",
+  "version": "0.1.0",
+  "description": "Audit OBS, FFmpeg, GStreamer, and SRT live broadcast encoding pipelines and ABR/HLS ladders for closed-GOP keyframe alignment, SRT latency and MTU sizing, bitrate ceiling spikes, and audio sample-rate drift.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

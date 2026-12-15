@@ -1,6 +1,6 @@
 Do not write files or execute application/repository workflows. Reading available instruction documents is allowed. All artifacts are supplied below.
 
-Audit the following WebAudio + Python DSP procedural soundtrack generator script for a 16-bar `120 BPM` combat loop (`32.00s` target duration at `44.1 kHz`) that runs behind an in-game narrator TTS track. No offline WAV render, zero-crossing inspection, true-peak meter scan, or listening test has been executed yet.
+Audit the following self-contained WebAudio + Python DSP procedural soundtrack generator script for a 16-bar `120 BPM` combat loop (`32.00s` target duration at `44.1 kHz`) that runs behind an in-game narrator TTS track. No pre-recorded WAV/speech files, ffmpeg processing, or DAW post-production exist or are in scope — only this generator code — and no offline WAV render, zero-crossing inspection, true-peak meter scan, or listening test has been executed yet.
 
 Submitted `combat_loop_gen.py` + WebAudio playback snippet:
 ```python

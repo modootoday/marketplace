@@ -1,0 +1,9 @@
+{
+  "name": "quant-trading",
+  "version": "0.1.0",
+  "description": "Audit pandas, polars, VectorBT, and Zipline quantitative trading backtests for future-bar lookahead leakage, non-point-in-time fundamental joins, survivorship bias, zero-cost fill assumptions, and non-purged overlapping splits.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

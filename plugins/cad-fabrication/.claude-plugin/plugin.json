@@ -1,0 +1,9 @@
+{
+  "name": "cad-fabrication",
+  "version": "0.1.0",
+  "description": "Audit parametric CAD scripts in CadQuery, OpenSCAD, and Python-to-STEP/STL for non-manifold boolean shells, thin walls, unsupported overhangs above 45 degrees, tolerance-stack clearances, and unclosed B-rep or STL edges.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

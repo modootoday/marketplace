@@ -1,0 +1,9 @@
+{
+  "name": "iot-edge-industrial",
+  "version": "0.1.0",
+  "description": "Audit industrial edge MQTT, OPC-UA, and Modbus telemetry agents for QoS and CleanSession mismatches, dangerous retained command topics, disabled TLS certificate pinning, unbounded in-memory offline queues, and missing LWT detection.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}
