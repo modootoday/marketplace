@@ -2,14 +2,14 @@
 
 ## What it does
 
-Blender scenes planned and checked against numbers: dimensions and connections of modular parts, collisions in every state, a render compared with its reference, and web delivery budgets for size and frame rate. It verifies a scene; it does not generate meshes, textures or renders.
+Blender and OpenUSD scenes planned, reconstructed from archives, and checked against numbers: dimensions, connections and collisions per state, MEASURED/INFERRED/CONJECTURAL archival layers, reference comparison, and web delivery budgets.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`), 20261214 (Wave 6 cases; see Verify) |
+| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`, 20261214) and 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `archival-reference-to-3d-scene-reconstruction`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -41,6 +41,7 @@ codex plugin add asset-3d-vfx@modootoday
 | skill | `openusd-gltf-scene-handoff-check` | cross-DCC and engine OpenUSD and glTF 2.0 scene handoff audit covering metersPerUnit scale, upAxis orientation, PBR texture color spaces, path portability, and usdchecker or gltf-transform verification |
 | skill | `blender-headless-batch-render-pipeline` | headless Blender Python (`blender -b --python`) render-farm scripts for version pinning, `--factory-startup` isolation, `--python-exit-code 1` failure propagation, AgX/ACES color management, and contiguous frame-gap checks |
 | skill | `houdini-vex-pdg-procedural-pipeline-check` | Houdini VEX wrangles, HDA parameter contracts, and PDG/TOPs graphs for attribute-class mismatches, implicit float coercion, missing `waitforall` dependency barriers, and `$HIP`/`$JOB` portable cache paths |
+| skill | `archival-reference-to-3d-scene-reconstruction` | historical sites and lost buildings reconstructed into modular Blender `bpy` `MEASURED`, `INFERRED`, and `CONJECTURAL` layers anchored to scaled blueprints and photos |
 
 ## Failure mode
 
@@ -85,6 +86,12 @@ Codex scores, measured 20261214 (Wave 6) on `codex-cli 0.173.0` (`gpt-6.2-sol` s
 | `openusd-gltf-unit-and-colorspace-handoff` | openusd-gltf-scene-handoff-check | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 | `blender-headless-agx-and-frame-gaps` | blender-headless-batch-render-pipeline | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
 | `houdini-vex-class-and-pdg-waitforall` | houdini-vex-pdg-procedural-pipeline-check | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.2-sol / gpt-6.2-sol, 3 votes, 20261214; skill fired 2/2 |
+
+Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `archival-3d-measured-vs-conjectural-layers` | archival-reference-to-3d-scene-reconstruction | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 
 ## License
 

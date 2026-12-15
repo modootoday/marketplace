@@ -200,8 +200,8 @@
     },
     {
       "name": "audio-production",
-      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.",
-      "version": "0.7.0",
+      "description": "Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, programmatic BGM and Foley stem synthesis with sample-accurate loops, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.",
+      "version": "0.8.0",
       "author": {
         "name": "modootoday"
       },
@@ -254,8 +254,8 @@
     },
     {
       "name": "video-production",
-      "description": "Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits with ffmpeg that keep a list of every cut, and Korean subtitles timed to the voice by forced alignment.",
-      "version": "0.6.0",
+      "description": "Video work that can be executed and verified: briefs and storyboards someone else can produce from, Remotion explainers rendered from frame math, talking-head edits and multi-format LUFS mastering with ffmpeg, beat-driven multicam cuts, SaaS launch captures, sports trajectory overlays, podcast diarization switchers, documentary motion maps, and Korean subtitles timed to the voice by forced alignment.",
+      "version": "0.7.0",
       "author": {
         "name": "modootoday"
       },
@@ -362,8 +362,8 @@
     },
     {
       "name": "interactive-web-demos",
-      "description": "Browser simulations and visual demos checked against a known result: error against an analytic or reference value, timestep convergence, unit consistency between views, and frame time reported only for the devices actually measured. It verifies a demo; it does not build one.",
-      "version": "0.2.0",
+      "description": "Browser simulations, playable WebGL/Three.js games, and visual demos built and checked against reference invariants: analytic error checks, fixed-timestep simulation loops, restart state-machine disposal, unit consistency, browser smoke gates, and frame times reported only for measured devices.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
@@ -371,8 +371,8 @@
     },
     {
       "name": "asset-3d-vfx",
-      "description": "Blender scenes planned and checked against numbers: dimensions, connections and collisions per state, reference comparison, and web delivery budgets.",
-      "version": "0.3.0",
+      "description": "Blender and OpenUSD scenes planned, reconstructed from archives, and checked against numbers: dimensions, connections and collisions per state, MEASURED/INFERRED/CONJECTURAL archival layers, reference comparison, and web delivery budgets.",
+      "version": "0.4.0",
       "author": {
         "name": "modootoday"
       },
@@ -659,8 +659,8 @@
     },
     {
       "name": "graphics-rendering",
-      "description": "Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and headless video pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity.",
-      "version": "0.2.0",
+      "description": "Audit GPU shader uniform and storage buffer layouts alongside Vulkan and WebGPU synchronization barriers, verify code-driven 3D renderer and deterministic offscreen shader video capture pipelines, check 3D Gaussian Splatting spherical-harmonics and mesh LOD budgets, and audit Three.js and PlayCanvas WebGPU browser scenes for dispose leaks and color parity.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },

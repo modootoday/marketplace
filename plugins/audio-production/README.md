@@ -2,7 +2,7 @@
 
 ## What it does
 
-Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.
+Audio from brief to file: a brand's sonic directions, original lyrics structured with section metatags and rights boundaries, programmatic BGM and Foley stem synthesis with sample-accurate loops, scripts written for the ear, multi-speaker podcast dialogue scripts compatible with 2026 neural audio engines, Korean TTS with spoken numbers, vocal pitch and intonation feedback audits, mixing to a measured loudness, and consistent sound effect sets.
 
 Voice rights reviews are available to signed-in users.
 
@@ -47,6 +47,7 @@ codex plugin add audio-production@modootoday
 | skill | `ai-songwriting-lyric-arrangement` | lyrics structured with standalone section and vocal metatags plus style specifications, Free-vs-paid official download commercial rights, and copyright vs authorship boundaries |
 | skill | `multi-speaker-podcast-script` | 2+ speaker conversational podcast dialogue scripts in spoken forms with natural turn-taking, pronunciation lists, 2026 neural audio formatting, and AI Basic Act Art. 31 synthetic audio disclosure |
 | skill | `vocal-pitch-and-intonation-feedback-audit` | singing and vocal-cover pitch/cents drift vs expressive vibrato, backing-bleed f0 corruption, pocket timing, and non-medical evidence boundaries |
+| skill | `programmatic-soundtrack-and-foley-synthesis` | Strudel, SuperCollider, WebAudio, MIDI, and Python DSP soundtrack and Foley stem synthesis with sample-accurate BPM loops, zero-crossing seams, `-1.0 dBTP` headroom, and vocal frequency pockets |
 
 ### Scene narration ledger release 0.4.1
 
@@ -162,6 +163,14 @@ Codex scores, measured 20261214 (Wave 7) with the Codex eval harness (codex-cli 
 | `vocal-cover-cents-drift-and-medical-boundary` | vocal-pitch-and-intonation-feedback-audit | 0.00 | 1.00 | 2 per arm, Codex, gpt-6.3-astra / gpt-6.3-astra, 3 votes, 20261214; skill fired 2/2 |
 
 `vocal-pitch-and-intonation-feedback-audit` passed (`0.00`/`1.00`, `2/2` fired) and earns the `codex-cli` badge.
+
+Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `code-soundtrack-loop-zerocross-and-clip-guard` | programmatic-soundtrack-and-foley-synthesis | 0.00 | 1.00 | 0/2 (held: brace-expanded read) | 2026-12-15 |
+
+`programmatic-soundtrack-and-foley-synthesis` passed behaviour grading (`0.00` without / `1.00` with), but the Codex harness recorded `0/2` isolated skill opens across retries because the model read multiple `SKILL.md` paths via shell brace expansion, so it remains honestly held without a `codex-cli` badge.
 
 ## License
 
