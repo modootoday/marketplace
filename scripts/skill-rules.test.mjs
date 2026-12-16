@@ -240,12 +240,30 @@ test("tracked eval results fail, other tracked eval files do not", () => {
   assert.equal(trackedResultsFindings(["plugins/a/evals/results/run.json", "plugins/b/evals/results/x/y.md"]).length, 2);
 });
 
-test("free plugins end in -plus and open plugins never do", () => {
-  assert.deepEqual(pluginNamingFindings("free", ["a-plus"]), []);
-  assert.deepEqual(pluginNamingFindings("free", ["a"]), ["plugin a must end in -plus in the free tier"]);
+test("all four tiers enforce their plugin naming suffixes without colliding with open", () => {
   assert.deepEqual(pluginNamingFindings("open", ["a"]), []);
-  assert.deepEqual(pluginNamingFindings("open", ["a-plus"]), ["plugin a-plus must not end in -plus in the open tier"]);
-  assert.deepEqual(pluginNamingFindings("internal", ["a", "b-plus"]), []);
+  assert.deepEqual(pluginNamingFindings("open", ["a-plus", "b-pro", "c-internal"]), [
+    "plugin a-plus must not end in -plus in the open tier",
+    "plugin b-pro must not end in -pro in the open tier",
+    "plugin c-internal must not end in -internal in the open tier",
+  ]);
+  assert.deepEqual(pluginNamingFindings("free", ["a-plus"]), []);
+  assert.deepEqual(pluginNamingFindings("free", ["a", "a-pro"]), [
+    "plugin a must end in -plus in the free tier",
+    "plugin a-pro must end in -plus in the free tier",
+  ]);
+  assert.deepEqual(pluginNamingFindings("paid", ["a-pro"]), []);
+  assert.deepEqual(pluginNamingFindings("paid", ["a", "paid-a", "a-plus"]), [
+    "plugin a must end in -pro in the paid tier",
+    "plugin paid-a must end in -pro in the paid tier",
+    "plugin a-plus must end in -pro in the paid tier",
+  ]);
+  assert.deepEqual(pluginNamingFindings("internal", ["a-internal"]), []);
+  assert.deepEqual(pluginNamingFindings("internal", ["a", "a-plus", "a-pro"]), [
+    "plugin a must end in -internal in the internal tier",
+    "plugin a-plus must end in -internal in the internal tier",
+    "plugin a-pro must end in -internal in the internal tier",
+  ]);
 });
 
 test("a plugin name that exists in two tiers fails", () => {

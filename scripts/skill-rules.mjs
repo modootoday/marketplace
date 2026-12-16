@@ -309,7 +309,8 @@ export function installDefaultFindings(metadatas, tier) {
   return count > cap && cap > 0 ? [`${count} skills use install default; the ${tier} tier allows ${cap}`] : [];
 }
 
-const PLUS = "-plus";
+const TIER_SUFFIX = { free: "-plus", paid: "-pro", internal: "-internal" };
+const RESERVED_SUFFIXES = Object.values(TIER_SUFFIX);
 
 /** Plugin directories that hold skills but are named by no marketplace entry. */
 export function unregisteredFindings(skillPluginDirs, registeredDirs) {
@@ -326,13 +327,21 @@ export function trackedResultsFindings(trackedFiles) {
     .map((f) => `${f} is tracked by git; eval results stay local and are gitignored`);
 }
 
-/** Free-tier plugins end in -plus so they never collide with an open plugin; open ones never do. */
+/** Tier plugins enforce a reserved suffix per tier (open bare, free -plus, paid -pro, internal -internal). */
 export function pluginNamingFindings(tier, names) {
-  if (tier === "free") {
-    return names.filter((n) => !n.endsWith(PLUS)).map((n) => `plugin ${n} must end in ${PLUS} in the free tier`);
+  const required = TIER_SUFFIX[tier];
+  if (required) {
+    return names
+      .filter((n) => !n.endsWith(required))
+      .map((n) => `plugin ${n} must end in ${required} in the ${tier} tier`);
   }
   if (tier === "open") {
-    return names.filter((n) => n.endsWith(PLUS)).map((n) => `plugin ${n} must not end in ${PLUS} in the open tier`);
+    const found = [];
+    for (const n of names) {
+      const hit = RESERVED_SUFFIXES.find((suffix) => n.endsWith(suffix));
+      if (hit) found.push(`plugin ${n} must not end in ${hit} in the open tier`);
+    }
+    return found;
   }
   return [];
 }
