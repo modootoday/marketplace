@@ -1,0 +1,9 @@
+{
+  "name": "paid-media",
+  "version": "0.1.0",
+  "description": "Performance ad creative brief structuring across Meta, TikTok, YouTube Shorts, and Search Display: maps funnel stage, 0-3s hook variants, primary value proposition, mandatory CTA and claim disclaimers, and safe-zone aspect ratios (9:16, 1:1, 4:5, 16:9), while flagging unstated CPA/ROAS targets or unverified claims as NEEDS CONFIRMATION and quarantining unrun ad-policy reviews and CTR benchmarks as NOT OBSERVED / NOT VERIFIED.",
+  "author": {
+    "name": "modootoday"
+  },
+  "skills": "./skills/"
+}

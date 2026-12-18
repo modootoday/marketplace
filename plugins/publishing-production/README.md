@@ -44,6 +44,7 @@ codex plugin add publishing-production@modootoday
 | skill | `series-treatment-causal-review` | a series bible compressed to a length limit with each episode's cause, choice and consequence kept, missing motivation marked as questions, and a cut list; rests on one moderate record |
 | skill | `manuscript-continuity-audit` | new chapters checked against a canon ledger and outline, with repeated information, unmotivated actions and tense or POV slips reported and the author's prose left alone |
 | skill | `docx-revision-comment-delivery-check` | owner-approved text, revision/comment residuals and exact saved/reopened/attachment identity |
+| skill | `audiobook-narration-script-normalizer` | print chapters converted to voice-ready audiobook scripts with separated callouts, spoken expansions, NEEDS CONFIRMATION flags, and quarantined casting/mastering checks |
 
 The two fiction skills came from the former `fiction-editing` plugin, now merged here.
 
@@ -94,6 +95,14 @@ Both arms, 2 runs per arm, 3 judge votes, the model as subject and judge. A row 
 | Grok CLI | grok-4.7-build-fast | `style-sheet-number-variants` | 0.00 | 1.00 | 2/2 | 20261006 |
 | Antigravity CLI | gemini-3.8-flash-low | `style-sheet-number-variants` | 0.00 | 1.00 | 2/2 | 20261006 |
 | Gemini CLI | gemini-3.8-flash | `style-sheet-number-variants` | 0.00 | 1.00 | 2/2 | 20261006 |
+
+### Audiobook narration fixture measurements
+
+Measured 2026-12-18 on `codex-cli 0.177.4` (`gpt-6.3-astra` subject and judge, 3 votes, 2 runs per arm):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `audiobook-narration-pronunciation-and-callout-audit` | audiobook-narration-script-normalizer | 0.00 | 1.00 | 2/2 | 2026-12-18 |
 
 ### Artifact handoff fixture measurements
 

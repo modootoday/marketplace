@@ -106,7 +106,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `construction` | Inspection findings and warranty narratives split into one item per finding, routed by trade, unclear trades flagged, counts reconciled (rests on two first-person reports) | no |
 | `commerce` | Second-hand items identified from photos as ranked candidates with photos to request; authenticity and value not claimed (rests on one first-person report) | no |
 | `fitness` | Workout logs tabulated, equipment substitutes by movement pattern, load changes left to a trainer; macro targets, wearable exports and running plans checked by arithmetic | no |
-| `publishing-production` | Typeset text diffed against the approved manuscript by page and edition; print and EPUB checked against separate rules; automated accessibility results paired with manual items left unverified; house style sheets applied, index locators checked against proofs, series continuity and treatment causality reviewed | no |
+| `publishing-production` | Typeset text diffed against the approved manuscript by page and edition; print and EPUB checked against separate rules; automated accessibility results paired with manual items left unverified; house style sheets applied, index locators checked against proofs, series continuity and treatment causality reviewed, and audiobook narration scripts normalized | no |
 | `pr-comms` | Media targets and pitch angles checked against pasted pages; press-release facts and quotes routed to a named approver; interview briefs with stale figures flagged | no |
 | `everyday-readings` | Numerology, chart and spread inputs computed only from the rules you name; tarot spreads read by position from a recorded draw; reading journals counted for patterns and echoes; reflection only with no predictions | no |
 | `agent-orchestration` | Subagent coordination and catalog DAG planning: delegation sizing, briefs and hand-backs, partitioned writes and merge, claim verification, fair eval comparisons, fan-out scripts, and single-skill isolated catalog DAG planning | no |
@@ -126,6 +126,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `quant-trading` | Audit pandas, polars, VectorBT, and Zipline quantitative trading backtests for future-bar lookahead leakage, non-point-in-time fundamental joins, survivorship bias, zero-cost fill assumptions, and non-purged overlapping splits. | no |
 | `broadcast-livestream` | Audit OBS, FFmpeg, GStreamer, and SRT live broadcast encoding pipelines and ABR/HLS ladders for closed-GOP keyframe alignment, SRT latency and MTU sizing, bitrate ceiling spikes, and audio sample-rate drift. | no |
 | `iot-edge-industrial` | Audit industrial edge MQTT, OPC-UA, and Modbus telemetry agents for QoS and CleanSession mismatches, dangerous retained command topics, disabled TLS certificate pinning, unbounded in-memory offline queues, and missing LWT detection. | no |
+| `paid-media` | Performance ad creative brief structuring across Meta, TikTok, YouTube Shorts, and Search Display: maps funnel stage, 0-3s hook variants, primary value proposition, mandatory CTA and claim disclaimers, and safe-zone aspect ratios (9:16, 1:1, 4:5, 16:9). | no |
 
 ## Trust
 
