@@ -1,7 +1,7 @@
 {
   "name": "ux-research",
   "version": "0.2.0",
-  "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, and audit usability test videos for speech-versus-behavior hesitation and tone gaps.",
+  "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, audit usability test videos for speech-versus-behavior hesitation and tone gaps, and build evidence-isolated competitor UX heuristic matrices.",
   "author": {
     "name": "modootoday"
   },

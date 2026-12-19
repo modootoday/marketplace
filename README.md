@@ -71,7 +71,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `skill-factory`             | Write agent skills evals first, navigate skill catalogs cleanly, and measure paired deltas | no    |
 | `agent-session-craft`       | Status briefings, follow-up waves, subagent fan-out, checkpoints and loop-pivot gates for long sessions | no    |
 | `academic-research` | Verify AI-suggested papers, citations and measures, check ligand records, and audit scientific kernels for numerical parity and warmup isolation | no |
-| `ux-research` | Index interview transcripts by theme and timestamp, audit quotes, and review usability video hesitation and tone gaps | no |
+| `ux-research` | Index interview transcripts by theme and timestamp, audit quotes, review usability video hesitation/tone gaps, and build evidence-isolated competitor UX matrices | no |
 | `education` | Reading passages at a measured grade level; language drills in one dialect; Korean parent notices polished with missing fields flagged | no |
 | `localization` | Translation post-edit checks and subtitle limit checks reported by segment or cue id | no |
 | `legal-ops` | Draft billing time entries that follow the client's pasted guidelines, each change tied to a rule | no |
@@ -101,7 +101,7 @@ gemini extensions link <repo>/plugins/<plugin> --consent
 | `it-ops` | Safe patch-back of a fix made on an anonymized script copy, with no real value sent to a model; one-record evidence | no |
 | `genealogy-research` | Surname mention index across volumes with gaps and same-name risk, uncertain handwriting readings, tree-export date and relationship checks, evidence-separated ancestor sheets, and search plans that fix the historical jurisdiction first | no |
 | `design-delivery` | A wireframe mapped to design-system components with missing ones flagged and tokens kept (one weak record) | no |
-| `finance-ops` | Statement rows tied out to balances, documents named from evidence and cash flow bridged by driver; supplied figures only, no advice (two skills, each on two reports) | no |
+| `finance-ops` | Statement rows tied out to balances, documents named from evidence, receipts/tax invoices prepped for bookkeeping, and cash flow bridged by driver; supplied figures only, no advice | no |
 | `healthcare-admin` | Clinician notes placed into a required template (`NOT DOCUMENTED` gaps kept honest); veterinary chart notes turned into Korean KakaoTalk pet-owner discharge guides | no |
 | `construction` | Inspection findings and warranty narratives split into one item per finding, routed by trade, unclear trades flagged, counts reconciled (rests on two first-person reports) | no |
 | `commerce` | Second-hand items identified from photos as ranked candidates with photos to request; authenticity and value not claimed (rests on one first-person report) | no |
