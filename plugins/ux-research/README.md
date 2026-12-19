@@ -2,14 +2,14 @@
 
 ## What it does
 
-Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, and audit usability test videos for speech-versus-behavior hesitation and tone gaps.
+Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, audit usability test videos for speech-versus-behavior hesitation and tone gaps, and build evidence-isolated competitor UX heuristic matrices.
 
 ## Runtime support
 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, for `usability-video-hesitation-and-tone-audit` | 0.177.4, gpt-6.3-astra, 2026-12-14 (see Verify) |
+| Codex CLI | yes, for `usability-video-hesitation-and-tone-audit` and `competitor-ux-heuristic-comparison-matrix` | 0.177.4, gpt-6.3-astra, 2026-12-19 (see Verify) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -39,6 +39,7 @@ codex plugin add ux-research@modootoday
 | skill | `ia-sitemap-diagram` | a Mermaid sitemap derived from user tasks within a depth limit, a task-to-node table and open questions; a first draft untested with users; rests on 1 record |
 | skill | `interview-evidence-index` | a session and theme index with timestamps, verbatim quotes only, and a quote audit that reports mismatches |
 | skill | `usability-video-hesitation-and-tone-audit` | recorded usability video and audio transcripts aligned by timestamp to expose say-vs-do hesitation, backtracking, and tone shifts without clinical or cohort overreach |
+| skill | `competitor-ux-heuristic-comparison-matrix` | Nielsen usability heuristic and task-flow comparison matrix across supplied competitor notes separating observed UI evidence from unverified flows and conversion claims |
 
 ## Failure mode
 
@@ -79,6 +80,7 @@ Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `usability-video-say-vs-do-hesitation` | usability-video-hesitation-and-tone-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
+| Codex CLI | gpt-6.3-astra | `competitor-ux-heuristic-matrix` | competitor-ux-heuristic-comparison-matrix | 0.00 | 1.00 | 2/2 | 2026-12-19 |
 
 ## License
 

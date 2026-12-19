@@ -2,7 +2,7 @@
 
 ## What it does
 
-Supplied financial figures checked by arithmetic: bank statement rows tied out to opening and closing balances with a file inventory named from evidence, and cash flow movements bridged by driver with a named residual and a drilled expense spike. It checks numbers you give it; it gives no tax, accounting or investment advice.
+Supplied financial figures checked by arithmetic: statement rows tied out to opening and closing balances, documents inventoried with evidence, receipts and tax invoices prepped for bookkeeping, and cash flow movements bridged by driver.
 
 ## Runtime support
 
@@ -39,6 +39,7 @@ codex plugin add finance-ops@modootoday
 | skill | `cashflow-variance-bridge` | a month-over-month cash flow bridge that sums with a named residual, an expense spike drilled by vendor, causes marked evidenced or hypothesis, and a re-runnable filter |
 
 | skill | `qif-date-amount-import-interpretation-check` | Compare QIF exporter date/year and field-specific numeric conventions with independent controls and actual stored importer rows |
+| skill | `receipt-and-tax-invoice-evidence-prep` | extract pasted receipt/tax-invoice fields, check subtotal and VAT arithmetic, flag missing evidence or ambiguous purpose, and isolate uninspected originals and tax rulings |
 
 ## Failure mode
 
@@ -95,6 +96,7 @@ These rows apply only to the named added skill. Other clients and actual applica
 | Codex CLI | gpt-6.1-sol | `qif-explicit-source-field-match` | qif-date-amount-import-interpretation-check | 1.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `qif-date-shift-totals-match` | qif-date-amount-import-interpretation-check | 1.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `qif-ambiguous-source-missing` | qif-date-amount-import-interpretation-check | 0.00 | 1.00 | 2/2 | 2026-10-07 |
+| Codex CLI | gpt-6.3-astra | `receipt-tax-invoice-prep` | receipt-and-tax-invoice-evidence-prep | 0.00 | 1.00 | 2/2 | 2026-12-19 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input; reasoning output is included in output. No OPEN row supports a badge.
 

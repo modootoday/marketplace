@@ -281,7 +281,7 @@
     },
     {
       "name": "ux-research",
-      "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, and audit usability test videos for speech-versus-behavior hesitation and tone gaps.",
+      "description": "Index interview transcripts by session, theme and timestamp with verbatim audited quotes, score SUS questionnaires with the scoring rule the user supplies, draw an information-architecture sitemap from a feature list, audit usability test videos for speech-versus-behavior hesitation and tone gaps, and build evidence-isolated competitor UX heuristic matrices.",
       "version": "0.2.0",
       "author": {
         "name": "modootoday"
@@ -524,7 +524,7 @@
     },
     {
       "name": "finance-ops",
-      "description": "Supplied financial figures checked by arithmetic: statement rows tied out to opening and closing balances, documents inventoried with evidence, and cash flow movements bridged by driver.",
+      "description": "Supplied financial figures checked by arithmetic: statement rows tied out to opening and closing balances, documents inventoried with evidence, receipts and tax invoices prepped for bookkeeping, and cash flow movements bridged by driver.",
       "version": "0.1.1",
       "source": "./plugins/finance-ops",
       "author": {
