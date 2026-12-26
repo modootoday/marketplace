@@ -67,6 +67,7 @@ machine. Restart the session so the skills are picked up.
 | skill | `sot-authoring`  | invariants: pairing every rule with a command that checks it          |
 | skill | `adr-authoring`  | decisions: rejected alternatives, reversal conditions, immutability   |
 | skill | `agent-plan-extract` | a read-only subagent's plan recovered verbatim from the session transcript and diffed against its report |
+| skill | `spec-first-project-bootstrap` | Phase 0 repository bootstrap: Gate 0 governance, conventions, verifiable SoT index, baseline ADRs, portable Git/CI/SemVer rules, and modular core-plus-wrapper boundaries |
 | command | `/spec-authoring:plan` | start a plan: find where plans live, create all six sections |
 | command | `/spec-authoring:sot`  | start a source of truth: write the check, then make it fail  |
 | command | `/spec-authoring:adr`  | start a decision record: take the next number, name what was rejected |
@@ -104,7 +105,7 @@ Ask which skills are available:
 Which skills are available to you right now?
 ```
 
-The four skill names above should appear. If they do not, the plugin is installed but
+The five skill names above should appear. If they do not, the plugin is installed but
 not loaded: restart the session, and on Codex confirm the plugin is enabled.
 
 For the commands, run one in a scratch directory rather than in a repository you
@@ -135,6 +136,14 @@ passed every grader, without the plugin and with it:
 | `sot-no-default-exports` | sot-authoring | 0.0 | 1.0 | 2 |
 | `commit-message-not-spec` | negative: the skill must not fire | 1.0 | 1.0 | 2 |
 | `agent-plan-extract` | agent-plan-extract | 0.00 | 1.00 | 2 |
+
+Measured 2026-12-26 on Claude Code 2.1.358 with Sonnet as subject and judge (`-j 1`):
+
+| Case | Skill | Without | With | Runs per arm |
+| --- | --- | --- | --- | --- |
+| `bootstrap-gate0-new-project` | spec-first-project-bootstrap | 0.00 | 1.00 | 2 |
+| `bootstrap-v0rc-breaking-no-shim` | spec-first-project-bootstrap | 0.00 | 1.00 | 2 |
+| `bootstrap-not-for-bugfix` | negative: the skill must not fire | 1.00 | 1.00 | 2 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
 
