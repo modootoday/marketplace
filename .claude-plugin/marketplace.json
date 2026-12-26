@@ -29,8 +29,8 @@
     },
     {
       "name": "spec-authoring",
-      "description": "Write plans, source-of-truth documents and decision records that can be proven stale, superseded without deletion, and told apart from one another.",
-      "version": "0.2.0",
+      "description": "Write plans, source-of-truth documents and decision records that can be proven stale, superseded without deletion, and told apart from one another, and bootstrap new repositories with Gate 0 governance, conventions, portable CI/SemVer rules, and modular core-plus-wrapper architecture before writing source code.",
+      "version": "0.3.0",
       "author": {
         "name": "modootoday"
       },
