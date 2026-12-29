@@ -145,6 +145,14 @@ Measured 2026-12-26 on Claude Code 2.1.358 with Sonnet as subject and judge (`-j
 | `bootstrap-v0rc-breaking-no-shim` | spec-first-project-bootstrap | 0.00 | 1.00 | 2 |
 | `bootstrap-not-for-bugfix` | negative: the skill must not fire | 1.00 | 1.00 | 2 |
 
+Codex scores, measured 2026-12-29 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `bootstrap-gate0-new-project` | spec-first-project-bootstrap | 0.00 | 1.00 | 2/2 | 2026-12-29 |
+| Codex CLI | gpt-6.3-astra | `bootstrap-v0rc-breaking-no-shim` | spec-first-project-bootstrap | 0.00 | 1.00 | 2/2 | 2026-12-29 |
+| Codex CLI | gpt-6.3-astra | `bootstrap-not-for-bugfix` | negative: the skill must not fire | 1.00 | 1.00 | 0/2 | 2026-12-29 |
+
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
 
 ## Security
