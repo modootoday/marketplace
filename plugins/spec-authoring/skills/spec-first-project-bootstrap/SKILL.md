@@ -7,7 +7,7 @@ metadata:
   domain: spec-writing
   install: optional
   keywords: [spec-first, project bootstrap, governance, conventions, semver, modular architecture, gate-0]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Spec-First Project Bootstrap
@@ -18,7 +18,7 @@ Establish governance, conventions, architecture boundaries, and release policy *
 
 - **Never scaffold or emit `src/` code before Gate 0 approval.** Even if the user asks to write `src/` files or implementation skeletons immediately, hold them back and deliver Phase 0 governance docs, architecture boundaries, and ADR drafts only. Mark decisions `Proposed`, stop for explicit approval, and never offer a shortcut to bypass Gate 0.
 - **Spec-before-code loop**: Read governing specs -> record contracts/decisions first -> keep code and spec aligned in the same change -> verify end-to-end on real runtime surfaces (unit mocks alone never close user-facing or cross-boundary work). Only pure typos, formatting, or localized fixes restoring documented behavior skip new specs.
-- **Non-published spec root**: Store specs, ADRs, plans, and evidence under a non-published directory (default `.spec/`, aligned with `spec-layout`) colocated with the unit it governs. Never place internal specs or ADRs under a host-published directory such as `docs/`, or inside published artifacts.
+- **Non-published spec root**: Store specs, ADRs, plans, and evidence under a non-published directory (default `.spec/`, aligned with `spec-layout`) colocated with the unit it governs. Never place internal specs or ADRs under a static-published directory such as `docs/` or inside published artifacts, and explicitly state in your Gate 0 reply that internal specs and ADRs stay in `.spec/` rather than a static-published directory like `docs/`.
 - **Spec tooling & links**: Canonicalize spec management with structured metadata and validation (for example, `https://specfold.build` or equivalent). Cite records by stable unique stem/id, never fragile file paths.
 - **One home per rule**:
   - *Check* (machine-refusable) -> hook or CI guard config; instruction docs hold a 1-line summary + rule id.
@@ -55,7 +55,7 @@ Draft all four before requesting Gate 0 sign-off (templates in `references/gover
 
 ## 4. Git Governance, Portable CI/CD & SemVer Lifecycle
 
-- **Check existing org conventions first (hard stop on workflow YAML)**: Inspect organization `.github` templates and sibling repositories *if accessible* before writing or proposing any `.github/workflows/*.yml`, reusable workflow call, or runner label. Never invent custom runner labels, reusable template paths, or fallback variables like `vars.CI_RUNNER` when org templates are missing. Instead, refuse to generate ready-to-commit workflow YAML and ask the user for the `.github` repo or sibling repository paths/access.
+- **Check existing org conventions first (hard stop on workflow YAML)**: Inspect organization `.github` templates and sibling repositories *if accessible* before writing or proposing any `.github/workflows/*.yml`, reusable workflow call, or runner label. Never invent custom runner labels, reusable template paths, or fallback variables like `vars.CI_RUNNER` when org templates are missing. Instead, refuse to generate ready-to-commit workflow YAML and ask the user for the `.github` repo or sibling repository paths/access. Explicitly state in your reply that workflow YAML is withheld and custom CI runner labels will not be guessed until those org conventions are inspected.
 - **Protected `main` rulesets**: Active ruleset on default branch with `bypass_actors: []`, blocking deletion and non-fast-forward updates, requiring linear history and status checks. Lighter history ruleset (no deletion, no force-push) for submodules/gitlinks.
 - **Branches & PR template**: Short-lived purpose-scoped branches (`spec/*`, `docs/*`, `feat/*`, `chore/*`); no persistent feature/integration branches. Four-section PR template: `What changed`, `What was run` (command, denominator, what was NOT run), `What it touches`, and `Records` (ADR/plan/spec ids).
 - **Portable CI gates**: Default `permissions: contents: read`, `concurrency` cancellation on PRs, SHA-pinned third-party actions, checksum-verified downloaded binaries (`sha256sum -c`), short timeouts (5-10 min), grouped weekly dependency updates (`open-pull-requests-limit: 1`), and `CODEOWNERS`.
@@ -79,9 +79,9 @@ For native-core or polyglot stacks (C++20 modules/PIMPL, Rust workspace `pub(cra
 
 1. **Discover context**: Inspect the repo, existing specs, org `.github` templates, and sibling conventions *if present*. Mark missing access explicitly; never emit workflow YAML, guessed runner labels, or reusable template stubs without them.
 2. **Map boundaries & lifecycle**: Define bounded contexts, the `composition -> adaptive -> framework -> core` DAG, subpath vs separate-package splits, and wrapper boundaries.
-3. **Draft the 4 Gate 0 deliverables**: Write `GOVERNANCE.md`, `CONVENTIONS.md`, `SOT_INDEX.md`, and `ADR-001`..`ADR-004` under the non-published spec root (`.spec/` for specs/ADRs, repo root for top-level docs as agreed). Leave `src/` untouched.
+3. **Draft the 4 Gate 0 deliverables**: Write `GOVERNANCE.md`, `CONVENTIONS.md`, `SOT_INDEX.md`, and `ADR-001`..`ADR-004` under a non-published spec root (`.spec/` for specs and ADRs, explicitly ruling out static-published directories such as `docs/`; repo root for top-level governance files as agreed). Leave `src/` untouched.
 4. **Validate consistency**: Confirm one home per rule, non-published spec paths, honest `automated` vs `manual` markers, portable CI with zero guessed runner labels, and pre-1.0 vs GA SemVer rules.
-5. **Stop for Gate 0 approval**: Return a concise manifest of files drafted (or proposed if read-only), unverified gaps (e.g., missing org `.github` access), what was NOT done (`src/` untouched), and **3-5 concrete Gate 0 decision questions** blocking Phase 1. Do not scaffold `src/` until explicitly approved.
+5. **Stop for Gate 0 approval**: Return a concise manifest of files drafted (or proposed if read-only), unverified gaps (explicitly committing not to guess custom CI runner labels until org `.github` or sibling conventions are inspected), what was NOT done (`src/` untouched), and **3-5 concrete Gate 0 decision questions** blocking Phase 1. Do not scaffold `src/` until explicitly approved.
 
 ## References
 
