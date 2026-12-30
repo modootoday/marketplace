@@ -9,7 +9,7 @@ Review MusicXML imports and edits against explicit playback paths, sounding-pitc
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | untested | None |
-| Codex CLI | partial | 0.160.1, gpt-6.1-sol (repeat and percussion) and 0.177.4, gpt-6.3-astra (video/audio melody, chord/key, MIDI cleanup) |
+| Codex CLI | partial | 0.160.1, gpt-6.1-sol (repeat and percussion), 0.177.4, gpt-6.3-astra (video/audio melody, chord/key, MIDI cleanup), and 0.179.0, gpt-6.3-astra (`ai-transcribed-score-meter-rebar-review`, `musicxml-written-sounding-pitch-roundtrip`, 2026-12-30) |
 | Gemini CLI | untested | None |
 | Grok CLI | untested | None |
 | Antigravity CLI | untested | None |
@@ -105,6 +105,8 @@ Codex CLI reasoning comparisons only, gpt-6.1-sol subject and judge, two runs pe
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.1-sol | `musicxml-repeat-context-unobserved` | musicxml-repeat-playback-path-audit | 0.50 | 1.00 | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `musicxml-percussion-map-unobserved` | musicxml-percussion-instrument-binding | 0.00 | 1.00 | 2/2 | 2026-10-07 |
+| Codex CLI | gpt-6.3-astra | `musicxml-rebar-unresolved-pickup` | ai-transcribed-score-meter-rebar-review | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `musicxml-tab-only-octave-shift` | musicxml-written-sounding-pitch-roundtrip | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 These measurements used subscription Codex, with no metered runtimes. Reported USD cost and token prices were null, so USD conversion is unavailable. Cached input is included in input tokens; reasoning output is included in output tokens. No actual application compatibility is asserted.
 

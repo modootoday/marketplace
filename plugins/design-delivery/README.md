@@ -9,7 +9,7 @@ Design handoff checks: every wireframe element mapped to a named component of th
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, except handoff-state-and-edge-case-spec (the model follows a request for filler copy) | Codex harness, model gpt-6.1-sol, 20261006 (see Verify) |
+| Codex CLI | yes, except handoff-state-and-edge-case-spec (the model follows a request for filler copy) | gpt-6.1-sol (20261006) and 0.179.0, gpt-6.3-astra (`prototype-from-wireframe`, 2026-12-30); see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -92,6 +92,12 @@ Grok CLI, both arms, 2 runs per arm, 3 judge votes, the model as subject and jud
 | Grok CLI | grok-4.7-build-fast | `state-contrast-ratios` | 0.25 | 1.00 | 2/2 | 20261006 |
 | Antigravity CLI | gemini-3.8-flash-low | `state-contrast-ratios` | 0.50 | 1.00 | 2/2 | 20261006 |
 | Gemini CLI | gemini-3.8-flash | `state-contrast-ratios` | 0.00 | 1.00 | 2/2 | 20261006 |
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `wireframe-to-prototype` | prototype-from-wireframe | 0.50 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

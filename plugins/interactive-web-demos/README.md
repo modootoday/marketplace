@@ -9,7 +9,7 @@ Browser simulations, playable WebGL/Three.js games, and visual demos built and c
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol and 0.177.4 with gpt-6.3-astra (`single-prompt-playable-web-game-pipeline`, 2026-12-15); see Verify |
+| Codex CLI | partial | gpt-6.1-sol (`interactive-demo-portable-export`), 0.177.4, gpt-6.3-astra (`single-prompt-playable-web-game-pipeline`, 2026-12-15), and 0.179.0, gpt-6.3-astra (`interactive-simulation-reference-check`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -86,6 +86,7 @@ Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `single-prompt-3d-web-game-dt-and-smoke-gate` | single-prompt-playable-web-game-pipeline | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `pendulum-timestep-units` | interactive-simulation-reference-check | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

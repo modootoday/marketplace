@@ -7,7 +7,7 @@ metadata:
   domain: finance-ops
   install: optional
   keywords: [cash flow, variance, bridge, expense spike, duplicate invoice, driver analysis]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Cash flow variance bridge

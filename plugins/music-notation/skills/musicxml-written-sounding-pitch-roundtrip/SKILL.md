@@ -7,6 +7,7 @@ metadata:
   domain: music-notation
   install: optional
   keywords: [MusicXML, notation, import, roundtrip, verification]
+  verified-runtimes: [codex-cli]
 ---
 
 # MusicXML written and sounding pitch roundtrip

@@ -9,7 +9,7 @@ Photo cull and batch-grade checks from the scores, logs and settings you supply:
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | partial | gpt-6.1-sol (`stock-photo-metadata-format-check`) and 0.179.0, gpt-6.3-astra (`photo-cull-calibration`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -77,6 +77,14 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `harbour-stock-csv` | stock-photo-metadata-format-check | 0.00 | 1.00 | 2 of 2 |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `burst-bird-cull` | photo-cull-calibration | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
 
