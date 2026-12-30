@@ -9,7 +9,7 @@ Media targets and pitch angles for a PR pitch, checked against what was actually
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, for the cases listed in Verify | measured 20261006 with gpt-6.1-sol |
+| Codex CLI | yes, for the cases listed in Verify | measured 20261006 (`gpt-6.1-sol`) and 2026-12-30 (`codex-cli 0.179.0` / `gpt-6.3-astra`) |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -97,6 +97,7 @@ Measured 2026-10-08 on codex-cli 0.161.0 with gpt-6.1-sol as subject and judge, 
 | Runtime   | Model       | Case                           | Skill                        | Without | With | Fired | Date       |
 | --------- | ----------- | ------------------------------ | ---------------------------- | ------- | ---- | ----- | ---------- |
 | Codex CLI | gpt-6.1-sol | `interview-brief-stale-figure` | interview-briefing-fact-pack | 0.00    | 1.00 | 2/2   | 2026-10-08 |
+| Codex CLI | gpt-6.3-astra | `stale-calendar-no-browsing` | media-target-and-angle-verification | 0.50 | 1.00 | 2/2 | 2026-12-30 |
 
 This comparison uses clarified supplied-context criteria and preserves the earlier recorded results. Four answers produce twenty-four judge votes: ten PASS and fourteen FAIL, including two minority With FAIL. One dissent concerns the engine-failure question also appearing in Safety despite a separate off-limits response; the other requires an explicit absent fare-source statement beyond the missing figure and owner request. Both baseline answers omit the prescribed staleness treatment and separate approved holding-response structure. The accepted effect is confined to this briefing structure, not a new skill-body improvement, general interview reliability or approval authority.
 

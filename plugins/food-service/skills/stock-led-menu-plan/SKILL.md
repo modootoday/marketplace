@@ -7,6 +7,7 @@ metadata:
   domain: food-service
   install: optional
   keywords: [menu plan, stock, use-by date, shopping list, galley, meal plan]
+  verified-runtimes: [codex-cli]
 ---
 
 # Stock-led menu plan
