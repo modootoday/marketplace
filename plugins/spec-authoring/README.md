@@ -11,7 +11,7 @@ still true.
 | Runtime     | Supported | Measured on              |
 | ----------- | --------- | ------------------------ |
 | Claude Code | yes       | 2.1.251                  |
-| Codex CLI   | yes       | 0.151.0                  |
+| Codex CLI   | yes       | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-29/2026-12-30) |
 | Grok CLI    | yes       | 1.0.13                   |
 | Gemini CLI  | yes       | 0.57.0                   |
 
@@ -152,6 +152,10 @@ Codex scores, measured 2026-12-29 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | Codex CLI | gpt-6.3-astra | `bootstrap-gate0-new-project` | spec-first-project-bootstrap | 0.00 | 1.00 | 2/2 | 2026-12-29 |
 | Codex CLI | gpt-6.3-astra | `bootstrap-v0rc-breaking-no-shim` | spec-first-project-bootstrap | 0.00 | 1.00 | 2/2 | 2026-12-29 |
 | Codex CLI | gpt-6.3-astra | `bootstrap-not-for-bugfix` | negative: the skill must not fire | 1.00 | 1.00 | 0/2 | 2026-12-29 |
+| Codex CLI | gpt-6.3-astra | `adr-store-choice` | adr-authoring | 0.50 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `agent-plan-extract` | agent-plan-extract | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `plan-cache-migration` | plan-authoring | 0.50 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `sot-no-default-exports` | sot-authoring | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
 
