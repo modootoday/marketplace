@@ -9,7 +9,7 @@ Supplied financial figures checked by arithmetic: statement rows tied out to ope
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.160.1, gpt-6.1-sol (`qif-date-amount-import-interpretation-check`) and 0.179.0, gpt-6.3-astra (`receipt-and-tax-invoice-evidence-prep`, `cashflow-variance-bridge`); see Verify |
+| Codex CLI | yes | 0.160.1, gpt-6.1-sol (`qif-date-amount-import-interpretation-check`) and 0.179.0, gpt-6.3-astra (`receipt-and-tax-invoice-evidence-prep`, `cashflow-variance-bridge`, `financial-document-intake-tieout`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -98,6 +98,7 @@ These rows apply only to the named added skill. Other clients and actual applica
 | Codex CLI | gpt-6.1-sol | `qif-ambiguous-source-missing` | qif-date-amount-import-interpretation-check | 0.00 | 1.00 | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.3-astra | `receipt-tax-invoice-prep` | receipt-and-tax-invoice-evidence-prep | 0.00 | 1.00 | 2/2 | 2026-12-19 |
 | Codex CLI | gpt-6.3-astra | `travel-spike-cashflow-bridge` | cashflow-variance-bridge | 0.50 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `statement-and-scans-intake` | financial-document-intake-tieout | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input; reasoning output is included in output. No OPEN row supports a badge.
 

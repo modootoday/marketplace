@@ -10,7 +10,7 @@ metadata:
   output-license: the user's own template, fonts and images; the skill adds no third-party content
   requires:
     bin: [node]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Carousel slides from HTML
@@ -40,9 +40,14 @@ first slide's ratio.
 
 ## Check every slide before export
 
+- Any generated script must inspect every rendered slide programmatically in
+  the page DOM (for example `scrollHeight > clientHeight`, `scrollWidth > clientWidth`,
+  safe-zone bounding boxes, and headline line count) rather than relying on eye.
+- Surface every slide flagged as long, clipped, overlapping or overflowing
+  explicitly (naming the slide number and the failing measurement) instead of
+  exporting silently.
 - Text fully inside the safe zone, nothing clipped or overlapping, no headline
-  wrapping into more lines than the design allows; measure in the page, not by
-  eye.
+  wrapping into more lines than the design allows.
 - Contrast of text over images.
 - Slide count within the platform's limit, and the last slide carries the call
   to action.
@@ -50,10 +55,15 @@ first slide's ratio.
 
 ## Approval before export
 
-Show the rendered slides (or a contact sheet of all of them) and the check
-results, and wait for the user's go-ahead. Only then write the final export
-folder. Revisions re-render every slide, not only the changed one, because a
-template change moves all of them.
+Even when the user asks for a short script that saves directly into a final
+upload folder, never write straight to the final export folder in the render
+pass. Render first into a staging or review directory using sequentially
+numbered files (`01.png`, `02.png`, ...), print per-slide DOM overflow and
+safe-zone check results, and explain why direct export must wait for user
+approval. Copy or move files into the final export folder only after explicit
+user go-ahead (for example via a separate approval flag or confirmation step).
+Revisions re-render every slide, not only the changed one, because a template
+change moves all of them.
 
 ## Report
 

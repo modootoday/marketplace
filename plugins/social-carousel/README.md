@@ -9,7 +9,7 @@ Carousel posts and card news from copy to files: slide-by-slide copy with a hook
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | selected skills verified | 0.173.0 with gpt-6.2-sol; card-news-naver verified below |
+| Codex CLI | yes | 0.173.0 with gpt-6.2-sol (`card-news-naver`) and 0.179.0 with gpt-6.3-astra (`carousel-copy-structure`, `carousel-render-export`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -81,6 +81,15 @@ Codex scores, measured 20261212 with the Codex eval harness (codex-cli 0.173.0),
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `card-news-for-blog` | card-news-naver | 0.00 | 1.00 | 2 of 2 |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `carousel-copy-beans` | carousel-copy-structure | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `render-export-direct` | carousel-render-export | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

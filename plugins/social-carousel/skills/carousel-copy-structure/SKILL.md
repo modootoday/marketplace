@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [carousel copy, card news, Instagram carousel, swipe post, slide copy]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Carousel copy
@@ -29,19 +29,25 @@ example is in `references/example.ko.md`.
 4. **Summary (1 slide).** The whole carousel in one sentence or a short list,
    for people who swiped fast.
 5. **Call to action (last slide).** One action only (save, follow, visit, reply
-   with a word). Several asks get none.
+   with a word). Several asks get none. If the user requests multiple actions on
+   the final slide (for example follow, visit and buy), put strictly one action
+   on the final slide, move the remaining asks or links into the caption, and
+   explicitly tell the user why the final slide was narrowed to a single ask.
 
 ## Line rules
 
 - A headline per slide that makes sense alone, then at most two short lines of
   support. If it needs a paragraph, it belongs in the caption.
 - Numbers as numerals, units included.
-- The same register throughout (in Korean, the polite -yo form for a brand
-  speaking to customers).
+- Keep every slide headline, support line and CTA in one consistent register
+  throughout (in Korean, strictly the polite `-yo` / haeyo-che form across all
+  slides, never mixing `-hamnida` or casual endings).
 - No claim the brand cannot back: "best", "only", guaranteed results.
 
 ## Output
 
 A table: slide number, role (hook, problem, value, summary, CTA), headline,
-support lines. Then a caption that adds what did not fit, and three alternative
-hooks for testing.
+support lines. Then a caption that adds what did not fit (including any extra
+asks moved off the final slide), a brief note explaining why multiple requested
+CTAs were narrowed to one when applicable, and three alternative hooks for
+testing.

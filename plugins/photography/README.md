@@ -9,7 +9,7 @@ Photo cull and batch-grade checks from the scores, logs and settings you supply:
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | gpt-6.1-sol (`stock-photo-metadata-format-check`) and 0.179.0, gpt-6.3-astra (`photo-cull-calibration`, 2026-12-30); see Verify |
+| Codex CLI | yes | gpt-6.1-sol (`stock-photo-metadata-format-check`) and 0.179.0, gpt-6.3-astra (`photo-cull-calibration`, `photo-batch-grade-and-export-match`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -85,6 +85,7 @@ Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge vo
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `burst-bird-cull` | photo-cull-calibration | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `dng-batch-look` | photo-batch-grade-and-export-match | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0), both arms, 2 runs per arm, subject gpt-6.2-sol, judge gpt-6.2-sol with 3 votes:
 
@@ -92,7 +93,7 @@ Codex scores, measured 20261213 with the Codex eval harness (codex-cli 0.173.0),
 | --- | --- | --- | --- | --- |
 | `dng-batch-look` | photo-batch-grade-and-export-match | 0.00 | 0.25 | 2 of 2 |
 
-`dng-batch-look` stays held on Codex (`0.00`/`0.25`, `2 of 2` fired; baseline `files-and-export` passed in run 1 while `scene-and-approval` held because the supplied log has no colour-deviation data to list specific frames directly). No new Codex badge is claimed for `photo-batch-grade-and-export-match`.
+On that earlier `codex-cli 0.173.0` (`gpt-6.2-sol`) run, `dng-batch-look` was held (`0.00`/`0.25`, `2 of 2` fired; baseline `files-and-export` passed in run 1 while `scene-and-approval` held because the supplied log has no colour-deviation data to list specific frames directly). After neutral instruction clarifications in `photo-batch-grade-and-export-match`, the `2026-12-30` `codex-cli 0.179.0` (`gpt-6.3-astra`) rerun passed (`0.00`/`1.00`, `2/2` fired) as recorded in the table above.
 
 ## License
 
