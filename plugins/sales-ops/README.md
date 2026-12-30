@@ -9,7 +9,7 @@ Sales follow-through from the record: forgotten promises recovered from sent ema
 | Runtime     | Supported                | Measured on                                           |
 | ----------- | ------------------------ | ----------------------------------------------------- |
 | Claude Code | yes                      | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | freelance scope-creep verified; email case unconfirmed | 0.163.0 (`gpt-6.1-sol`) and 0.177.4 (`gpt-6.3-astra`), paired results below |
+| Codex CLI   | partial                  | 0.163.0 (`gpt-6.1-sol`), 0.177.4 (`gpt-6.3-astra`), and 0.179.0 (`gpt-6.3-astra`, `competitive-research-brief`, `sales-call-extraction-followup`, 2026-12-30); email case unconfirmed |
 | Grok CLI    | selected skills verified | 1.0.50, supplied-text cases below                     |
 | Gemini CLI  | untested                 | -                                                     |
 
@@ -90,6 +90,8 @@ All four email answers and twelve behavioral votes were reviewed individually.
 | Grok CLI | grok-4.7-build-fast | `discovery-call-no-budget` | sales-call-extraction-followup  | 0.00    | 1.00 | 2/2   | 2026-10-19 |
 | Grok CLI | grok-4.7-build-fast | `two-competitor-pages`     | competitive-research-brief      | 0.00    | 1.00 | 2/2   | 2026-10-19 |
 | Codex CLI | gpt-6.3-astra      | `video-editor-out-of-scope-revision-reply` | freelance-scope-creep-reply-draft | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra      | `two-competitor-pages`     | competitive-research-brief      | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra      | `discovery-call-no-budget` | sales-call-extraction-followup  | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 The email effect is narrow: guided replies resolve the quote's due window from
 the email date and explicitly leave the holiday phrase undated. Both baselines

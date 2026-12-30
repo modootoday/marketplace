@@ -11,7 +11,7 @@ This plugin is a preview: the full set is available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | yes | 0.179.0, gpt-6.3-astra (`agent-permission-boundary-audit`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -67,6 +67,14 @@ runs that passed every grader, without the plugin and with it:
 | Case | Skill | Without | With | Runs per arm |
 | --- | --- | --- | --- | --- |
 | `nightly-agent-settings` | agent-permission-boundary-audit | 0.00 | 1.00 | 2 |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `nightly-agent-settings` | agent-permission-boundary-audit | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as
 evidence that the skill helps.

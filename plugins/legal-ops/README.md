@@ -11,7 +11,7 @@ This plugin is a preview: OCR and transcript review lists and the other legal-op
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | yes | 0.179.0, gpt-6.3-astra (`legal-time-entry-client-rules`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -67,6 +67,14 @@ that passed every grader, without the plugin and with it:
 | Case | Skill | Without | With | Runs per arm |
 | --- | --- | --- | --- | --- |
 | `block-billed-day-entries` | legal-time-entry-client-rules | 0.00 | 1.00 | 2, Sonnet subject and judge (20261005) |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `block-billed-day-entries` | legal-time-entry-client-rules | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 The output is a set of draft entries for a person to review. It is not legal advice and it does not
 decide what is billable.

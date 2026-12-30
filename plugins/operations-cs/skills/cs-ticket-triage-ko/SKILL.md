@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [customer support, ticket triage, support reply, Korean CS, helpdesk]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Korean support ticket triage
