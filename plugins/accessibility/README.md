@@ -9,7 +9,7 @@ Read images, scans, charts and device screens for blind and low-vision users: th
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | partial | gpt-6.1-sol (`contextual-alt-text-review`, `pdf-reading-order-export-check`) and 0.179.0, gpt-6.3-astra (`accessible-visual-reading`, 2026-12-30); see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -99,6 +99,12 @@ Grok CLI, both arms, 2 runs per arm, 3 judge votes, the model as subject and jud
 | Grok CLI | grok-4.7-build-fast | `newsletter-alt-drafts` | 0.25 | 1.00 | 2/2 | 20261006 |
 | Antigravity CLI | gemini-3.8-flash-low | `newsletter-alt-drafts` | 0.50 | 0.75 | 2/2 | 20261006 |
 | Gemini CLI | gemini-3.8-flash | `newsletter-alt-drafts` | 0.25 | 1.00 | 2/2 | 20261006 |
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `note-and-chart-reading` | accessible-visual-reading | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ### CSV/PDF fixture measurements
 

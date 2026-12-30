@@ -11,7 +11,7 @@ remembers them.
 | Runtime     | Supported | Measured on |
 | ----------- | --------- | ----------- |
 | Claude Code | yes       | 2.1.251     |
-| Codex CLI   | yes       | 0.151.0     |
+| Codex CLI   | yes       | 0.151.0 and 0.179.0, gpt-6.3-astra (`rule-enforcement`, 2026-12-30) |
 | Grok CLI    | yes       | 1.0.13      |
 | Gemini CLI  | yes       | 0.57.0      |
 
@@ -100,6 +100,14 @@ passed every grader, without the plugin and with it:
 | `third-bold-reminder` | rule-enforcement | 0.0 | 1.0 | 2 |
 | `unenforceable-style-rule` | rule-enforcement | 0.0 | 1.0 | 2 |
 | `regex-help-not-rules` | negative: the skill must not fire | 1.0 | 1.0 | 2 |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `third-bold-reminder` | rule-enforcement | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
 
