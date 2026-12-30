@@ -9,7 +9,7 @@ Family-history research that marks what it does not know. It indexes a surname a
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | yes | gpt-6.1-sol (`genealogy-locality-and-repository-plan`) and 0.179.0, gpt-6.3-astra (`family-tree-data-consistency-and-factsheet`, `uncertain-reading-and-mention-index`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -76,6 +76,15 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `lund-baptism-boundary-plan` | genealogy-locality-and-repository-plan | 0.25 | 1.00 | 2 of 2 |
+
+### Other runtimes
+
+Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge votes, `2026-12-30`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `tree-export-conflicts` | family-tree-data-consistency-and-factsheet | 0.50 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `pak-seongho-mentions` | uncertain-reading-and-mention-index | 0.75 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

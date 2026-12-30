@@ -7,7 +7,7 @@ metadata:
   domain: interactive-web-demos
   install: optional
   keywords: [simulation, physics demo, timestep convergence, frame time, webgl, reference check]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Interactive simulation reference check

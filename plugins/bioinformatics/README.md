@@ -9,7 +9,7 @@ Refactors of analysis pipelines that must keep results equal: baseline frozen, s
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | named fixture cases measured | FASTQ/VCF cases only; see Verify |
+| Codex CLI | partial | 0.160.1, gpt-6.1-sol (FASTQ/VCF cases) and 0.179.0, gpt-6.3-astra (`bio-analysis-script-pitfalls`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -102,6 +102,7 @@ These rows apply only to the named additions. Other clients and actual applicati
 | Codex CLI | gpt-6.1-sol | `vcf-local-sequence-equivalence` | vcf-reference-allele-normalization-check | 1.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `vcf-ref-swap-stale-pl` | vcf-reference-allele-normalization-check | 0.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 | Codex CLI | gpt-6.1-sol | `vcf-exact-reference-missing` | vcf-reference-allele-normalization-check | 0.00 | 1.00 | 2/2 | 2026-10-07 |
+| Codex CLI | gpt-6.3-astra | `gtf-gene-length-parser` | bio-analysis-script-pitfalls | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input; reasoning output is included in output. No OPEN row supports a badge.
 
