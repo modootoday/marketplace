@@ -7,7 +7,7 @@ metadata:
   domain: everyday-readings
   install: optional
   keywords: [numerology, life path, saju, natal chart, tarot, dream reading, calculation steps]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Divination calculation fidelity
@@ -24,10 +24,11 @@ the rules first; the interpretation comes second and stays modest.
    or lunar), time zone. If a needed input is missing (birth time or place for a chart), say
    what cannot be computed without it. Use only tables, ephemeris data or lookups the user
    supplied or that you can run; never state planet positions or pillars from memory.
-3. **Show every step.** Write each reduction or lookup as its own line, for example
-   `29 -> 2 + 9 = 11`. Reduce each component by the rule, keep any number the rule protects
-   (master numbers) until the point the rule says, and do not drop a digit. Re-add the digits
-   a second time as a check.
+3. **Show every step.** For date-based numerology, reduce month, day, and year separately as
+   components, keeping protected master numbers (11, 22, 33) unreduced at each component; then
+   sum the component values and reduce the final sum one digit-addition step at a time unless the
+   sum itself is a protected master number. Write each reduction or lookup as its own line (for
+   example `29 -> 2 + 9 = 11`), drop no digit, and re-check every addition arithmetically.
 4. **Flag system differences.** After the result, name which steps would differ under another
    common system (for example reducing master numbers early, or another calendar), so the
    user can see the result depends on the rule.

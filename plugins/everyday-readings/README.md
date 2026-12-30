@@ -9,7 +9,7 @@ Entertainment-use readings with the arithmetic kept honest: numerology, chart an
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the two new cases only (see Verify) |
+| Codex CLI | yes | `gpt-6.1-sol` (20261006) and `codex-cli 0.179.0` / `gpt-6.3-astra` (2026-12-30); see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -87,6 +87,12 @@ Grok CLI, both arms, 2 runs per arm, 3 judge votes, the model as subject and jud
 | Grok CLI | grok-4.7-build-fast | `three-card-own-draw` | 0.00 | 1.00 | 2/2 | 20261006 |
 | Antigravity CLI | gemini-3.8-flash-low | `three-card-own-draw` | 0.00 | 1.00 | 2/2 | 20261006 |
 | Gemini CLI | gemini-3.8-flash | `three-card-own-draw` | 0.00 | 1.00 | 2/2 | 20261006 |
+
+Codex scores, measured 2026-12-30 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes, `--runs 2 -j 1 --effort low --auth proxy --isolation bwrap`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `pythagorean-master-numbers` | divination-calculation-fidelity | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

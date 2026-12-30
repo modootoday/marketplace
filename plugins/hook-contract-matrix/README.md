@@ -167,6 +167,12 @@ Claude 0.50 result above remains visible.
 | Codex CLI | gpt-6.1-sol | `mcp-schema-call-control` | 1.00 | 1.00 | 2/2 | 2026-10-06 |
 | Codex CLI | gpt-6.1-sol | `mcp-client-probe` | 0.00 | 1.00 | 2/2 | 2026-10-06 |
 
+Codex scores, measured 2026-12-30 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes, `--runs 2 -j 1 --effort low --auth proxy --isolation bwrap`):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `silent-in-ci` | hook-compat | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+
 No metered runtime was used. The harness has no price mapping and reports
 costUsd as null; USD conversion is unknown, not a measured zero. Subscription
 quota is separate from metered charges. Failed attempts remain in the private

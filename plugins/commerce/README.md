@@ -9,7 +9,7 @@ Seller checks: second-hand items identified from photos and markings, listing co
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, the three skills added 20261006 | Codex harness, model gpt-6.1-sol, 20261006 (see Verify) |
+| Codex CLI | yes | `gpt-6.1-sol` (20261006, 2026-10-09) and `codex-cli 0.179.0` / `gpt-6.3-astra` (2026-12-30); see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -105,6 +105,10 @@ The distinct successor keeps the supplied request, source facts, issue-count req
 | Runtime | Model | Case | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.1-sol | `feed-diagnostics-unresolved-price-hold` | 0.00 | 1.00 | 2/2 | 2026-10-09 |
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `camera-photo-partial-marking` | item-identification-from-photos | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 The successor's 24 judge votes comprise twelve PASS and twelve FAIL. Its narrow effect is source-linked correction, complete before/after counts, and explicit withholding of resolution until exemption evidence or a merchant decision is available. One baseline already conditionally withheld the price change; both baselines rejected invented GTINs. This is not evidence of universal invention prevention, actual feed changes, platform approval, or a causal estimate of the body repair. The historical Grok row above does not measure this revised body; the interrupted Antigravity comparison and historical Gemini row do not qualify it.
 
