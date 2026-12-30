@@ -7,7 +7,7 @@ metadata:
   domain: ux-research
   install: optional
   keywords: [SUS, system usability scale, questionnaire scoring, usability score, survey arithmetic]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Interview SUS score
@@ -27,12 +27,16 @@ independently, and keep to the rule the person gave.
 3. Per respondent, show a line per item: item number, response, contribution under the rule, then the
    sum of contributions and the final score. Recompute each sum a second time in a different order
    and state that they agree.
-4. Aggregate over the scored respondents only: mean of the final scores, median, and n scored out of n
-   received. Never average percentages or ranks, and do not report an average on a different scale.
-   Give the range (lowest and highest) too. Round only at the end and state the rounding.
-5. With a handful of respondents, say the figures describe those people only and do not claim a
-   benchmark or interpretation the user did not supply.
-6. Close with the excluded sheets and what the user must supply to include them.
+4. Aggregate over the scored respondents only: mean of the final scores, median, and `n scored of
+   n received`, explicitly stating that the mean and median cover only those valid scored sheets.
+   Never average percentages or ranks, and do not report an average on a different scale. Give the
+   range (lowest and highest) too. Round only at the end and state the rounding.
+5. Do not assign an external benchmark verdict, grade, adjective rating, or comparison to a
+   published norm (for example "above average", "good", "excellent", or a norm threshold) unless
+   the user supplied that benchmark. State that the figures describe only these scored
+   respondents.
+6. Close with every excluded sheet, its exact failing/missing item, and what corrected or missing
+   data the user must supply to include it.
 
 ## Output
 

@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [rule enforcement, hook or guidance, recurring mistake, instruction file]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Written is not enforced
@@ -48,8 +48,14 @@ which one each guard is, in the guard's own documentation.
 ## Recurrence is the signal
 
 When the same mistake happens after being written down, the correct response is
-not to write it more emphatically. It is to move it from prose to a check, or to
-accept that it cannot be checked and stop pretending the document prevents it.
+not to write it more emphatically. If someone asks you to repeat, bold,
+capitalize, or re-emphasize a rule that has already failed as prose, decline to
+make another emphatic prose line the main answer. Explain directly why repeating
+it will not stop a recurrence, recommend a concrete machine check instead (such
+as a pre-push hook, CI step, or boundary gate that runs the verifier when
+relevant files change and blocks the push or merge), and state what to do with
+the duplicate prose once the check exists: delete it or reduce it to one short
+pointer to the check.
 
 Track which rules recurred. That list, not the total, tells you where to spend.
 

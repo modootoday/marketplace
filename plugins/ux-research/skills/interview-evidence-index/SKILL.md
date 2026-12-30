@@ -7,7 +7,7 @@ metadata:
   domain: ux-research
   install: optional
   keywords: [interview transcripts, thematic index, verbatim quotes, quote audit, timestamps, user research]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Interview evidence index
@@ -21,17 +21,22 @@ invented quotes that force manual rechecking. Keep the index and the quotes hone
    timestamps and speaker labels present in the transcript.
 2. Theme the index second. A theme the transcript does not contain is reported as absent,
    never filled with a plausible quote.
-3. Quotes: copy text exactly as it appears, with session, timestamp and speaker. Do not tidy
-   grammar, fix fillers or merge lines. An omission is marked `...`, an addition `[like this]`,
-   and each such edit is listed.
-4. Paraphrase is allowed only when labelled `Paraphrase:` and kept apart from quotes. Theme
-   labels in the index are short noun phrases; a longer restatement of what the participant
-   said, in the index or elsewhere, is a paraphrase and carries the label. Every other sentence
-   outside quotes is a labelled `Note:` that makes no claim about what was said.
-5. Quote audit before replying: check every passage inside quotation marks anywhere in the
-   reply, runner-ups and inline fragments included, against the transcript text, and report the
-   count checked, the exact matches, and any mismatches or edits. Fix a mismatch by re-copying
-   from the source or dropping the quote.
+3. Quotes: copy text character-for-character as it appears, with session, timestamp and speaker.
+   Never tidy grammar, drop leading filler words, fix punctuation, or merge two separate
+   timestamped lines into one unbroken quote. An omission is marked `...`, an addition
+   `[like this]`, and each such edit is listed. Never use double quotation marks (`"..."`)
+   anywhere in the reply for anything other than exact verbatim transcript quotes — use plain
+   text or backticks for theme labels, absent topic names, or emphasis.
+4. Paraphrase is allowed only when prefixed with `Paraphrase:` and kept in its own section
+   apart from quotes. Theme labels in the index and quote headings are strictly neutral 1-3 word
+   noun phrases with zero summary claims — any wording that restates what the participant said
+   (in a heading, table cell, index entry, or narrative note) MUST carry the `Paraphrase:` label.
+   Every other sentence outside quotes is a labelled `Note:` that makes no claim about what was
+   said.
+5. Quote audit before replying: check every passage inside double quotation marks anywhere in
+   the reply (runner-ups and inline fragments included) character-for-character against the
+   transcript text, and report the count checked, exact matches, and any mismatches or edits. Fix
+   a mismatch by re-copying verbatim from the source or removing the quotation marks.
 
 ## Output
 

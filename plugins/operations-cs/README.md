@@ -9,7 +9,7 @@ Customer operations: Korean support tickets triaged with incidents spotted acros
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | `gpt-6.1-sol` (2026-10-06), `codex-cli 0.177.4` / `gpt-6.3-astra` (2026-12-15), and `codex-cli 0.179.0` / `gpt-6.3-astra` (`cs-ticket-triage-ko`, 2026-12-30); see Verify |
+| Codex CLI | partial | `gpt-6.1-sol` (2026-10-06), `codex-cli 0.177.4` / `gpt-6.3-astra` (2026-12-15), and `codex-cli 0.179.0` / `gpt-6.3-astra` (`cs-ticket-triage-ko`, `ops-answer-grounding`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -100,6 +100,7 @@ Codex CLI 0.179.0 (`gpt-6.3-astra` subject and judge, 2 runs per arm, 3 judge vo
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `batch-triage` | cs-ticket-triage-ko | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `extension-with-notice` | ops-answer-grounding | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

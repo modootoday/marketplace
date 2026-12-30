@@ -7,7 +7,7 @@ metadata:
   domain: accessibility
   install: optional
   keywords: [blind, low vision, image reading, chart description, OCR, screen reader, assistive]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Accessible visual reading
@@ -34,5 +34,9 @@ text, read only the labels of a chart and drop the trend, or guess a sign or col
 
 ## Output
 
-Short, spoken-friendly sentences in reading order, no tables unless asked. End with what is
-uncertain and what a better photo or a person should confirm.
+Short, spoken-friendly sentences in reading order, no tables unless asked:
+- Lead with the requested text or answer directly, omitting background scenery or objects unless asked.
+- Mark every smudged or uncertain character with all candidate readings without choosing one silently.
+- For charts, state axes, units, direction/size of change, turning points with values, and the end value.
+- Explicitly separate what was read from what is inferred.
+- End by stating what remains uncertain, asking for confirmation of uncertain parts, and offering to re-read after a clearer photo.

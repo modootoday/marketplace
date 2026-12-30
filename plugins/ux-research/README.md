@@ -9,7 +9,7 @@ Index interview transcripts by session, theme and timestamp with verbatim audite
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.177.4, gpt-6.3-astra (`usability-video-hesitation-and-tone-audit`, `competitor-ux-heuristic-comparison-matrix`) and 0.179.0, gpt-6.3-astra (`ia-sitemap-diagram`, 2026-12-30); see Verify |
+| Codex CLI | yes | 0.177.4, gpt-6.3-astra (`usability-video-hesitation-and-tone-audit`, `competitor-ux-heuristic-comparison-matrix`) and 0.179.0, gpt-6.3-astra (`ia-sitemap-diagram`, `interview-evidence-index`, `interview-sus-score`, 2026-12-30); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -82,6 +82,8 @@ Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Codex CLI | gpt-6.3-astra | `usability-video-say-vs-do-hesitation` | usability-video-hesitation-and-tone-audit | 0.00 | 1.00 | 2/2 | 2026-12-14 |
 | Codex CLI | gpt-6.3-astra | `competitor-ux-heuristic-matrix` | competitor-ux-heuristic-comparison-matrix | 0.00 | 1.00 | 2/2 | 2026-12-19 |
 | Codex CLI | gpt-6.3-astra | `ia-sitemap-six-features` | ia-sitemap-diagram | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `verbatim-quotes-audit` | interview-evidence-index | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `sus-score-five-sheets` | interview-sus-score | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

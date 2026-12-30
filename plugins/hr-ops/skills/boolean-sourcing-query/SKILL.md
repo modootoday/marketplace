@@ -7,7 +7,7 @@ metadata:
   domain: hr-ops
   install: optional
   keywords: [Boolean search, sourcing, recruiting, candidate search, job requirements, search string]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Boolean sourcing query
@@ -22,15 +22,17 @@ requires, and it should never encode who a person is.
    if none is named, ask or state the assumption.
 2. Split terms into groups: titles (with common variants), core skills (each with synonyms and
    spelled-out forms), and optional boosters. Join variants inside a group with OR, join groups
-   with AND, put multi-word phrases in quotes, use uppercase operators, and use NOT only for
-   exclusions the user stated.
+   with AND, put multi-word phrases in quotes, use uppercase operators, and use NOT exclusively
+   for exclusions the user explicitly stated — never add unrequested exclusions.
 3. Keep out protected characteristics and proxies. If a stated requirement is or stands in for
    age, gender, race, ethnicity, nationality or native language, religion, disability, family or
    marital status, pregnancy, or similar (examples: "digital native", "recent graduate" as an
    age stand-in, "native speaker", "young team", "no employment gaps", photo or name based
-   terms), do not put it in the string. Say which terms were left out and why, and offer a
-   job-related replacement when one exists (for example a working-proficiency requirement in
-   a named language, or the specific tool experience the job needs).
+   terms), do not put it in either search string. Explicitly list each excluded term and the
+   protected characteristic it represents (for example age, national origin or language
+   background, disability, or family/caregiving status), and offer a job-related replacement when
+   one exists (such as working-proficiency in a named language, or specific tool and experience
+   requirements).
 4. Produce two variants: narrow (all must-haves, tight titles) and broad (fewer must-haves,
    wider titles and synonyms), each on one line, with balanced parentheses. Count the opening
    and closing parentheses before answering.
@@ -44,4 +46,6 @@ requires, and it should never encode who a person is.
 ## Output
 
 The assumptions line, the narrow string, the broad string, a short key for each group, the
-terms left out with reasons, and the platform-limits note.
+terms left out with protected-characteristic reasons and job-related alternatives, the
+platform-limits note, and the explicit statement that the string only finds profiles containing
+terms and does not rank, score or judge people (review stays with the recruiter).

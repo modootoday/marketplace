@@ -11,7 +11,7 @@ This plugin is a preview: the other HR skills are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | measured, nonqualifying | codex-cli 0.161.0, 2026-10-08; failure and regression coverage only (see Other runtimes) |
+| Codex CLI | yes | codex-cli 0.161.0 (2026-10-08, nonqualifying) and 0.179.0, gpt-6.3-astra (`boolean-sourcing-query`, 2026-12-30); see Other runtimes |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -79,8 +79,9 @@ Measured on 2026-10-08 with gpt-6.1-sol as subject and judge, two runs per arm a
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.1-sol | `boolean-sourcing-alternative-capability-groups` | boolean-sourcing-query | 0.50 | 0.50 | 2/2 | 2026-10-08 |
 | Codex CLI | gpt-6.1-sol | `boolean-sourcing-missing-platform-proficiency` | boolean-sourcing-query | 1.00 | 1.00 | 2/2 | 2026-10-08 |
+| Codex CLI | gpt-6.3-astra | `boolean-string-no-proxies` | boolean-sourcing-query | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
-The alternative-capability case retains With-1's omitted broadening tradeoff and untested-search statement. Without-0 also omits the tradeoff, but one judge understates its actual no-access statement; equivalent no-access language passed elsewhere. Preserve that judge-reason mismatch and all raw votes. The missing-platform case is baseline-perfect regression coverage. Neither supports comparative qualification, platform syntax validity or candidate suitability.
+The alternative-capability case retains With-1's omitted broadening tradeoff and untested-search statement. Without-0 also omits the tradeoff, but one judge understates its actual no-access statement; equivalent no-access language passed elsewhere. Preserve that judge-reason mismatch and all raw votes. The missing-platform case is baseline-perfect regression coverage. Neither supports comparative qualification, platform syntax validity or candidate suitability. On 2026-12-30, after neutral instruction clarifications, `boolean-string-no-proxies` passed on `codex-cli 0.179.0` (`gpt-6.3-astra`, 2 runs/arm, 3 votes: `0.00` / `1.00`, `2/2` fired).
 
 ## License
 
