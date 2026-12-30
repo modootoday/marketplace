@@ -9,7 +9,7 @@ Blender and OpenUSD scenes planned, reconstructed from archives, and checked aga
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | 0.173.0 (`gpt-6.2-sol`, 20261214) and 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `archival-reference-to-3d-scene-reconstruction`); see Verify |
+| Codex CLI | partial | 0.173.0 (`gpt-6.2-sol`, 20261214), 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `archival-reference-to-3d-scene-reconstruction`), and 0.179.0 (`gpt-6.3-astra`, 2026-12-30: `blender-procedural-and-rig-asset-verification`, `blender-scene-build-and-reference-check`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -92,6 +92,8 @@ Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `archival-3d-measured-vs-conjectural-layers` | archival-reference-to-3d-scene-reconstruction | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `road-kit-parameter-and-walk-cycle` | blender-procedural-and-rig-asset-verification | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `corridor-kit-web-budget` | blender-scene-build-and-reference-check | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 ## License
 

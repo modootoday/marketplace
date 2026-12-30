@@ -7,7 +7,7 @@ metadata:
   domain: spec-writing
   install: optional
   keywords: [subagent plan, plan agent, session transcript, jsonl, recover plan, save plan verbatim]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Saving a subagent's plan verbatim

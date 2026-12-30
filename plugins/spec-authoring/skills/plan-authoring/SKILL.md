@@ -7,6 +7,7 @@ metadata:
   domain: spec-writing
   install: optional
   keywords: [plan document, investigation notes, design plan]
+  verified-runtimes: [codex-cli]
 ---
 
 # Writing a plan
