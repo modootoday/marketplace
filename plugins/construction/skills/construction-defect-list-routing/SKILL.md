@@ -7,7 +7,7 @@ metadata:
   domain: construction
   install: optional
   keywords: [punch list, defect list, inspection, warranty, trade routing, homebuilding]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Defect list routing by trade
@@ -24,12 +24,12 @@ written. It does not decide what is wrong, how serious it is, or who is liable.
    and level if given), symptom (as written, no cause), and the source wording in quotes. Do not
    add a cause, a severity or a fix.
 3. Route to a trade only when the symptom and place make the trade clear on their face (a cracked
-   concrete step to concrete or masonry, a sticking interior door to carpentry or finish
-   carpentry, a dripping tap to plumbing). Where more than one trade could own it, or the
-   location is vague, write "trade unclear" with the candidate trades, and do not pick one. A
-   stain, a smell or anything whose origin the narrative does not state gets "trade unclear, needs a
-   site visit" and names who could decide. Never describe a finding's type or weight ("structural
-   crack", "serious", "cosmetic"); list the symptom in the homeowner's words only.
+   front step or concrete step to concrete or masonry, a sticking interior door to carpentry or
+   finish carpentry, a dripping tap to plumbing) as a routing, not a cause. Reserve "trade
+   unclear, needs a site visit" for findings whose origin or trade is genuinely open (such as a
+   stain, leak, or smell whose source the narrative does not state), listing candidate trades
+   without picking one and naming who could decide. Never describe a finding's type or weight
+   ("structural crack", "serious", "cosmetic"); list the symptom in the homeowner's words only.
 4. Location gaps: if a finding has no room, level or side, flag "location unclear" and ask for it.
 5. Reconcile. Show the count: source findings, items produced, items per trade, unclear items.
    They must match: every finding appears once and only once. Name any finding merged or repeated.

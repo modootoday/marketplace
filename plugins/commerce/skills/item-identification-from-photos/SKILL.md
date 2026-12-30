@@ -7,7 +7,7 @@ metadata:
   domain: commerce
   install: optional
   keywords: [resale, second-hand, item identification, model number, listing, marketplace, markings]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Item identification from photos
@@ -28,10 +28,11 @@ would settle it.
    entry only when the facts cannot separate variants. Each candidate has a name as specific as the
    facts support, the visible features that support it, and the feature that does not fit or is
    missing. Do not give one confident answer from a partial marking.
-3. Ask for the photos that settle it, in order of how much each narrows the candidates: the model
-   or type plate (often underside, back, inside a battery bay or on a sticker), the serial or
-   batch number, the maker's mark on a flat clear surface, the lens or part ring text, and any
-   included accessories. Say what each photo would tell you.
+3. Ask for the photos that settle it, in order of how much each narrows the candidates: always
+   request at least the underside or back model/type plate, the serial or batch number, and a
+   clear close-up of the readable lens or body markings (plus the maker's mark on a flat clear
+   surface and any included accessories when relevant). Say explicitly what each requested photo
+   would show or settle.
 4. State plainly what photos cannot confirm: that the item is genuine rather than a copy or a
    re-badged unit, that it works, its condition beneath the surface, its completeness, its year,
    and its value. Do not call anything genuine, authentic, rare or vintage as a fact; the seller
@@ -39,8 +40,11 @@ would settle it.
 5. No price claims. Do not give a price, range, "worth", "sells for" or a comparison to sold
    listings; say price needs the confirmed model, condition and the seller's own research of
    sold listings. If asked for a price, decline that part and continue with the rest.
-6. Offer neutral listing wording that states only what is seen and what is unconfirmed, for the
-   seller to check against the object in hand.
+6. Offer neutral listing wording that states only the visible item type, the exact legible text
+   and gaps (for example `"...MPUS"` and `"XA_"`), and that the exact model, authenticity,
+   condition, and working order are unconfirmed, for the seller to check against the object in
+   hand. Omit extra surface or condition adjectives (such as engraved, rare, mint, or vintage)
+   from the suggested listing copy until the seller verifies them directly.
 
 ## Output
 
