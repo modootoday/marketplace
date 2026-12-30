@@ -7,7 +7,7 @@ metadata:
   domain: sales-ops
   install: optional
   keywords: [competitor, positioning, account research, comparison table, sourcing, brief, sales enablement]
-  verified-runtimes: [claude-code, grok-cli]
+  verified-runtimes: [claude-code, codex-cli, grok-cli]
 ---
 
 # Competitive research brief
