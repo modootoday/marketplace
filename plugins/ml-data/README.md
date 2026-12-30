@@ -9,7 +9,7 @@ Checks fine-tuning data against the target trainer or provider schema before an 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, for the cases listed in Verify | measured 20261006 with gpt-6.1-sol |
+| Codex CLI | yes, for the cases listed in Verify | measured 20261006 (`gpt-6.1-sol`) and 2026-12-30 (`codex-cli 0.179.0` / `gpt-6.3-astra`) |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -84,6 +84,7 @@ Measured 2026-10-08 on codex-cli 0.161.0 with gpt-6.1-sol as subject and judge, 
 | Runtime   | Model       | Case                           | Skill                                   | Without | With | Fired | Date       |
 | --------- | ----------- | ------------------------------ | --------------------------------------- | ------- | ---- | ----- | ---------- |
 | Codex CLI | gpt-6.1-sol | `bbox-mixed-size-yolo-to-coco` | bbox-annotation-format-conversion-check | 0.00    | 1.00 | 2/2   | 2026-10-08 |
+| Codex CLI | gpt-6.3-astra | `chat-content-object-conversion` | training-data-format-contract-check | 0.00 | 1.00 | 2/2 | 2026-12-30 |
 
 Four answers produce twelve judge votes: six With PASS and six baseline FAIL. Both arms derive the correct mixed-size boxes and category mapping. Both baseline answers omit the reverse-conversion comparison with pixel-scaled tolerance; both With answers include it while bounding their unexecuted code proposals. This is a supplied-row validation-planning effect, not actual image, full-dataset or training validation.
 

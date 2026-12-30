@@ -11,7 +11,7 @@ Staff allergen tables and quizzes are available to signed-in users.
 | Runtime     | Supported                                               | Measured on                                           |
 | ----------- | ------------------------------------------------------- | ----------------------------------------------------- |
 | Claude Code | yes                                                     | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | recipe fidelity, yield worksheet, and menu cost refresh measured; stock-led menu held | 0.163.0 (`gpt-6.1-sol`) and 0.177.4 (`gpt-6.3-astra`), paired results below |
+| Codex CLI   | yes (all four skills measured) | 0.163.0 (`gpt-6.1-sol`), 0.177.4 and 0.179.0 (`gpt-6.3-astra`), paired results below |
 | Grok CLI    | recipe fidelity and yield worksheet measured; menu held | 1.0.50, grok-4.7-build-fast, paired results below     |
 | Gemini CLI  | untested                                                | -                                                     |
 
@@ -99,6 +99,7 @@ read-only bwrap isolation. All judge votes were present. Answers were inspected.
 | Codex CLI | gpt-6.1-sol         | `yield-purchase-weight-ambiguity` | recipe-yield-and-costing              | 0.00    | 1.00 | 2/2   | 20261019 |
 | Grok CLI  | grok-4.7-build-fast | `yield-purchase-weight-ambiguity` | recipe-yield-and-costing              | 0.00    | 1.00 | 2/2   | 20261019 |
 | Codex CLI | gpt-6.3-astra       | `cafe-monthly-bean-milk-margin-refresh` | menu-cost-ratio-and-margin-refresh | 0.00    | 1.00 | 2/2   | 20261215 |
+| Codex CLI | gpt-6.3-astra       | `week-menu-from-stock`            | stock-led-menu-plan                   | 0.00    | 1.00 | 2/2   | 2026-12-30 |
 
 Recipe fidelity evidence covers transcription and estimated substitutions from a
 supplied recipe. The yield baseline answers also calculate purchase quantities
@@ -108,8 +109,8 @@ tested cooking results or production adoption.
 
 The initial Codex soup comparison scored With 0.00: both answers omitted cream's
 separate body function. The measured repair distinguishes richness and thickness.
-Menu trials remained below 1.00 after bounded retries, including inconsistent
-ingredient totals, and are held. Grok's original yield trial scored With 0.50.
+Earlier menu trials on `gpt-6.1-sol` remained below 1.00 after bounded retries, including inconsistent
+ingredient totals; a fresh measurement on `codex-cli 0.179.0` (`gpt-6.3-astra`, 3 votes, 2026-12-30) passed `With 1.00 / Without 0.00 / Fired 2/2`. Grok's original yield trial scored With 0.50.
 The original yield fixture overlaps a worked example and demands a redundant
 conversion, so it grants no new badge. The replacement fixture supplies an
 independent AP/EP ambiguity. An earlier replacement attempt had an invalid
