@@ -11,7 +11,7 @@ Verify approved DOCX revision choices, comment remnants and saved/reopened/attac
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes, for the cases listed in Verify | measured 20261006 with gpt-6.1-sol |
+| Codex CLI | partial (5 of 8) | 0.160.1 (gpt-6.1-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -155,6 +155,16 @@ These rows apply only to the named added skill. Other clients and actual applica
 | Codex CLI | gpt-6.1-sol | `epub-preview-missing-package-evidence` | epub-resource-graph-handoff-check | 0.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input; reasoning output is included in output. No OPEN row supports a badge.
+
+Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `print-epub-proof-check` | book-layout-proof-and-epub-check | 0.17 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `chapter-canon-drift` | manuscript-continuity-audit | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `bible-two-page-motivation` | series-treatment-causal-review | 0.00 | 0.75 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `docx-clean-screenshot-no-approval` | docx-revision-comment-delivery-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `epub-preview-missing-package-evidence` | epub-resource-graph-handoff-check | 1.00 | 1.00 (open) | 2/2 | 2026-12-31 |
 
 ## License
 

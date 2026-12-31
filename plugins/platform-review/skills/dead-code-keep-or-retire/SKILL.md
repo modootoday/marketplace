@@ -7,7 +7,7 @@ metadata:
   domain: platform-review
   install: optional
   keywords: [dead code, unused code, retire, remove module, cleanup, knip, unused exports, decision record, stop service, retain data]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Dead code: keep or retire
