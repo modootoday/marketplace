@@ -7,6 +7,7 @@ metadata:
   domain: home-hobbies
   install: optional
   keywords: [product label, ingredients, layering, pilling, patch trial, cosmetics, label check]
+  verified-runtimes: [codex-cli]
 ---
 
 # Product label claim and trial check
