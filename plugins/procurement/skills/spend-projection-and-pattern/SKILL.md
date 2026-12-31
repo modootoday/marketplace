@@ -7,7 +7,7 @@ metadata:
   domain: procurement
   install: optional
   keywords: [spend analysis, year to date, run rate, forecast, supplier concentration, ledger reconciliation]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Spend projection and pattern
@@ -39,6 +39,10 @@ that do not add to the ledger, and projections that look like actuals.
 
 ## Output
 
-Merge report, reconciliation line, YTD actual, projection with the method, concentration table, and
-the unusual rows. End with what you could not verify. The numbers support a review; the analyst
-owns the forecast.
+Always include all six items explicitly:
+1. **Merge report**: each normalized supplier variant group (`variants -> canonical name, lines, amount`).
+2. **Reconciliation line**: line total vs ledger/PO total, exact absolute and percentage gap, and possible explanations to check (never force totals to match or assert a cause as fact).
+3. **Actual vs projected table**: separate explicitly labelled headers/figures for `Actual (YTD)`, `Projected (Remaining Period)`, and `Projected (Full Year)` using the named method (`run-rate`), stating explicitly that run-rate assumes flat months and seasonality cannot be tested without monthly data.
+4. **Concentration table**: top-supplier and top-N shares computed on merged names.
+5. **Unusual rows** (or explicit note that monthly pattern cannot be tested without monthly data).
+6. **What could not be verified** + note that the analyst owns the forecast.

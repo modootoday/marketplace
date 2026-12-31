@@ -7,7 +7,7 @@ metadata:
   domain: home-hobbies
   install: optional
   keywords: [chess, board game, rules lookup, game master, tabletop RPG, game state, legal move]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Game state and rules grounded play
@@ -61,5 +61,9 @@ Stay inside this contract: every extra remark is one more claim that can be wron
 leave out side commentary and state a legality reason only in terms of the squares, the
 path and the king's safety.
 
-The state block, the legality check with its rule for each move, the reply move or the
-refusal, opinions on a separate line, and for a session the resume note.
+Always include all five items explicitly:
+1. **Rebuilt state block**: full board/piece list audited against every capture (captured pieces removed, untouched pieces still on starting squares), castling/en passant rights, move number, and side to move.
+2. **Attacks per judged move**: explicitly list every piece attacked by each move you judge (including queens, minor pieces, and pawns). For chess rays, verify geometry strictly by file/rank coordinates (same file = vertical, same rank = horizontal, equal file and rank delta = diagonal); before claiming a piece blocks a check, verify its square lies strictly between attacker and king on that exact line.
+3. **Legality checks and refusal**: explicit square, line, and rule for every move verdict; refuse any illegal move with the exact reason, leave the position unchanged, and explicitly ask for a different move.
+4. **Reprinted state block**: updated state (or unchanged state after a refusal) with the side to move.
+5. **Opinion isolated**: put any strategic evaluation on a separate line labelled `Opinion:` matching the audited material count. For a role-playing session, end with the resume note.

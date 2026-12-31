@@ -7,7 +7,7 @@ metadata:
   domain: procurement
   install: optional
   keywords: [dedicated fleet, fixed and variable bid, cost per mile, deadhead, break-even, lane scenario]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Dedicated fleet lane cost model
@@ -38,5 +38,8 @@ rates. Compare them at one stated volume, then show where the answer flips.
 
 ## Output
 
-One table (bid, weekly cost, per mile, per trip, per stop), the break-even line, the excluded-fee
-list per bid, and the assumptions the buyer must confirm.
+Always include all four sections explicitly:
+1. **Comparison table**: bid, weekly miles (counting empty-return deadhead miles when round trip), weekly cost, cost per mile, cost per trip, and cost per stop — stating which bid is cheaper at the stated volume.
+2. **Break-even line**: weekly miles formula `F / (b - a)` AND conversion to round trips/week, explicitly stating which bid is cheaper **below** and which is cheaper **above** break-even.
+3. **Excluded/unstated fees list per bid**: fuel surcharge, accessorials (detention, liftgate, extra stops), tolls, minimums, and term length — with zero invented dollar figures.
+4. **Assumptions to confirm**: explicitly flag that empty-return billing and volume figures require buyer/carrier confirmation and that the buyer decides the award.

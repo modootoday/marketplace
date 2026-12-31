@@ -9,7 +9,7 @@ Procurement working procedures: spend projection, dedicated lane cost models, fr
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | partial (4 of 6) | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `spend-projection-and-pattern`, `dedicated-fleet-lane-cost-model`, `freight-classification-lookup`, `purchase-request-intake-and-stage-check`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -78,6 +78,17 @@ plugin and with it:
 
 The plugin reads only what you supply, does no browsing of its own, and gives no classification,
 accounting or award decisions.
+
+### Other runtimes
+
+Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `spend-ytd-acme-merge` | spend-projection-and-pattern | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `fleet-bid-break-even` | dedicated-fleet-lane-cost-model | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `led-panel-class-lookup` | freight-classification-lookup | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `laptop-request-stage-gap` | purchase-request-intake-and-stage-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

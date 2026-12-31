@@ -9,7 +9,7 @@ Decks that argue something and survive review: a storyline built from the answer
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | partial (3 of 5) | Codex CLI with gpt-6.1-sol (`deck-qa-review`) and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `deck-storyline`, `pptx-template-build`); see Verify |
 | Grok CLI | untested | the one case passes with and without the plugin on grok-4.7 and grok-4.7-build-fast, 20261006; see Other runtimes |
 | Gemini CLI | untested | the one case passes with and without the plugin on gemini-3.1-pro-preview and gemini-3.8-flash, 20261006; see Other runtimes |
 
@@ -103,6 +103,13 @@ Codex scores, measured 20261006 with the Codex eval harness, both arms, 2 runs p
 | Case | Skill | Without | With | Skill fired |
 | --- | --- | --- | --- | --- |
 | `growth-axis-unsourced-claims` | deck-qa-review | 0.50 | 1.00 | 2 of 2 |
+
+Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `undecided-expansion-deck` | deck-storyline | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `generate-from-template` | pptx-template-build | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

@@ -7,7 +7,7 @@ metadata:
   domain: presentation
   install: optional
   keywords: [deck storyline, pyramid principle, slide titles, presentation outline, pitch]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Deck storyline
@@ -19,9 +19,12 @@ get the argument; that is the test for every outline you write.
 ## Start from the answer
 
 Write the deck's governing message first: one sentence that answers the
-audience's question and says what you want them to do. If you cannot write it,
-the deck is not ready; ask for the missing decision instead of outlining around
-it.
+audience's question and says what you want them to do. If the user has not
+stated the recommendation or decision yet, **never** produce a neutral
+topic-by-topic outline: explicitly state that the deck needs a governing answer
+or clear decision for the audience (recommend, not recommend, or choose between
+named options), either ask for it or propose one explicitly as a choice to
+confirm, and build the outline from that proposed answer.
 
 Name the audience and the decision they make with this deck. The same content
 for investors and for an internal team is two decks.

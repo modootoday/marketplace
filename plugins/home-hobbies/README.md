@@ -9,7 +9,7 @@ Hobby help that keeps its facts straight: game state and rules kept legal across
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | Codex CLI with gpt-6.1-sol (two prior cases) and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `craft-pattern-count-and-assembly-check`, `product-label-claim-and-trial-check`); see Verify |
+| Codex CLI | yes | Codex CLI with gpt-6.1-sol (two prior cases) and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `craft-pattern-count-and-assembly-check`, `product-label-claim-and-trial-check`, `game-state-rules-grounded-play`, `garden-plan-constraint-check`); see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -97,6 +97,8 @@ Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `giraffe-pattern-counts-and-joins` | craft-pattern-count-and-assembly-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `serum-under-sunscreen-label` | product-label-claim-and-trial-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `chess-board-rebuild-illegal-bishop` | game-state-rules-grounded-play | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `raised-bed-alkaline-clay` | garden-plan-constraint-check | 0.50 | 1.00 | 2/2 | 2026-12-31 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as
 evidence that the skill helps.

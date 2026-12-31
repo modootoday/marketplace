@@ -7,7 +7,7 @@ metadata:
   domain: procurement
   install: optional
   keywords: [purchase request, intake, requisition, purchase order, goods receipt, stage check]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Purchase request intake and stage check
@@ -38,5 +38,8 @@ someone said so. Two jobs: intake the request, then check its stage against the 
 
 ## Output
 
-Intake table with the original text, questions for the requester, a stage table (stage, status,
-unmet conditions, evidence), and the next actions. The operator decides what to chase.
+Always include all four items explicitly:
+1. **Verbatim original text**: quote the original request text word-for-word at the top.
+2. **Intake table and requester questions**: fixed fields filled only from the text; mark every missing required field (calling out vague urgency such as `"ASAP"` as **not a date**) and phrase each missing item as a concrete **question for the requester**. Mark any stated approval explicitly as `"claimed in request text (not independently verified)"`, even if recorded as approved.
+3. **Stage table**: stage, status (`incomplete` / `blocked` / `not started` — never complete while any required item is missing), unmet conditions, and evidence.
+4. **Next actions**: list the missing items to obtain, with owner and deadline marked `unknown` whenever the source gives none. The operator decides what to chase.
