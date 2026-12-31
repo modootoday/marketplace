@@ -7,7 +7,7 @@ metadata:
   domain: procurement
   install: optional
   keywords: [freight class, density, classification, shipment, commodity description, provisional]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Freight classification lookup
@@ -41,5 +41,10 @@ reclassification fees later. This skill gets the user to a provisional class and
 
 ## Output
 
-Edition and system, density arithmetic, candidate class with reasoning, what is missing, the
-provisional label, and who confirms it.
+Always include all six items explicitly:
+1. **System and edition**: name the classification system, explicitly ask for **both** the edition of the pasted density guide **and** the edition the carrier currently uses (in case they differ), and state that results can differ by edition.
+2. **Density arithmetic**: show full volume (`L * W * H / 1,728` cu ft per handling unit) and density (`weight / volume` lb/cu ft) arithmetic.
+3. **Candidate class with band reasoning**: apply the pasted density table once, stating which band contains the computed density and why (never emit a wrong class and correct it later).
+4. **No invented item numbers**: state `"item entry not located"` whenever the user supplied no official schedule entry, and list description terms to search in the official schedule.
+5. **Provisional label**: mark the class **provisional** and note that the official commodity schedule entry overrides density-based fallback.
+6. **Who confirms and evidence package**: state that the carrier or a licensed broker confirms the class, and list description, dimensions, weight, density, and packaging.

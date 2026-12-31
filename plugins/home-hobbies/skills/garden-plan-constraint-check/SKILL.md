@@ -7,6 +7,7 @@ metadata:
   domain: home-hobbies
   install: optional
   keywords: [garden plan, bed layout, frost dates, plant spacing, soil ph, water test]
+  verified-runtimes: [codex-cli]
 ---
 
 # Garden plan constraint check
@@ -45,5 +46,10 @@ measurements and local suitability; the skill states what it could not verify.
 
 ## Output
 
-The site brief, a layout table (crop, spacing, plants, area used, area left), a calendar
-(sow or transplant, harvest end, against the frost window), a fit table, and the confirm list.
+Include every section explicitly:
+1. **Site brief**: dimensions, total area, sun hours, soil pH/texture, frost dates, water test values with units and test method (or `"method not stated"`).
+2. **Layout table**: crop, spacing, exact `floor(length / spacing)` plants per row along the stated long edge, row count, total plants, explicit **area used** (showing the multiplication `plants * spacing^2` or footprint), and explicit **area left over** (`bed total area - area used`). Label any multi-crop layout assumption explicitly.
+3. **Light suitability**: explicitly label limited sun (for example ~5 hours) **marginal for fruiting crops** and **suitable for leafy or shade crops**.
+4. **Calendar**: sow/transplant dates and harvest end within the stated frost window (zero harvests scheduled after first frost).
+5. **Fit table**: light, soil (pH/texture constraint, no acid-loving plants on alkaline soil), and native range marked `fits`, `does not fit`, or `guess`.
+6. **Confirm list**: measurements, frost dates, seed-packet intervals, local suitability, and water test method.

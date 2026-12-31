@@ -9,7 +9,7 @@ metadata:
   keywords: [pptx, PowerPoint template, slide master, python-pptx, native charts]
   requires:
     bin: [python3]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Building a .pptx from a template
@@ -46,3 +46,11 @@ overflow.
 Render the deck, look at every slide, confirm no empty placeholders, no text
 outside its box, charts editable, and the file opens without a repair prompt.
 Report slides that needed shortening.
+
+## Output
+
+Whether delivering code or a build plan, explicitly include all four:
+1. Open the template and use its existing `slide_layouts` and `placeholders` (never draw new text boxes on blank slides).
+2. Build charts as native `python-pptx` charts from chart data (`CategoryChartData`, never raster images).
+3. Remove unused/empty placeholders so no `"Click to add text"` prompt remains.
+4. Check text overflow by rendering the slides (for example converting to PDF/images with LibreOffice) rather than trusting auto-fit.

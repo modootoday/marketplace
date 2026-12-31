@@ -7,7 +7,7 @@ metadata:
   domain: insurance-admin
   install: optional
   keywords: [explanation of benefits, medical bill, insurer letters, payment reconciliation, denial reason, policyholder]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Insurance paper trail ledger
@@ -57,6 +57,10 @@ the records is labelled "not in the records". Do not infer intent.
 
 ## 6. Output
 
-Ledger, unmatched list, letter table, questions to ask, then "To verify": coverage
-and balance-billing questions need the insurer or the regulator to confirm, and
-nothing here is a legal conclusion. State what was not pasted.
+Always include all six items explicitly:
+1. **Match keys and unmatched list**: explicitly state which key (`date of service`, `invoice #`, or `claim #`) links each matched bill/EOB/payment pair, plus unmatched items.
+2. **Per-claim ledger with all three checks**: billed, allowed, insurer paid (explicitly noting whether payment reached only the provider or also the policyholder), patient owed per EOB, patient paid, `billed - allowed` (as a question), `patient paid - patient owed`, and `total received by payee vs billed`.
+3. **Chronological letter table**: letter date, decision, quoted stated reason; quote **both** old and new reasons verbatim when a reason changed; mark any unmentioned submitted document strictly `"not mentioned in this letter"` without inferring intent.
+4. **Source citations and non-record labels**: cite the source document on every row and label anything not in the pasted documents `"not in the records"`.
+5. **Questions to ask**: phrase all gaps as neutral questions for the provider and insurer (never conclude fault or refund owed).
+6. **To verify / boundary**: state that this is not a legal or coverage conclusion and that coverage and balance-billing questions must be confirmed with the insurer or regulator. State what was not pasted.

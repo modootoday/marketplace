@@ -9,7 +9,7 @@ Household paperwork and planning on the facts a person supplies: pay-period sche
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `small-step-chore-sequencing`, `household-event-ledger-from-records`, `consumer-offer-total-cost-comparison`, `trading-journal-rule-deviation-log`); see Verify |
+| Codex CLI | partial (5 of 6) | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `small-step-chore-sequencing`, `household-event-ledger-from-records`, `consumer-offer-total-cost-comparison`, `trading-journal-rule-deviation-log`, `insurance-paper-trail-ledger`); see Verify |
 | Grok CLI | no | with arm below 1.00 on grok-4.7 and grok-4.7-build-fast for 1 case, 20261006; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.1-pro-preview and gemini-3.8-flash for 1 case; see Other runtimes |
 
@@ -97,6 +97,7 @@ Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | Codex CLI | gpt-6.3-astra | `home-service-ledger` | household-event-ledger-from-records | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `offer-total-cost` | consumer-offer-total-cost-comparison | 0.50 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `journal-rule-deviations` | trading-journal-rule-deviation-log | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `medical-eob-payment-ledger` | insurance-paper-trail-ledger | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 
