@@ -10,7 +10,7 @@ metadata:
   requires:
     bin: [node]
   approval: scripts
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Slope area from contours
@@ -25,18 +25,22 @@ areas, and no area figures come from this skill.
    projected, with metre units for hectares; if it is geographic, reproject first), study-area
    polygon and its area, and the slope breaks with their unit. If the unit is missing, ask,
    because 15 percent and 15 degrees are very different slopes.
-2. Build the surface: name the method (TIN from contours, topo-to-raster style interpolation, or
-   another) and choose a cell size no coarser than about half the narrowest contour spacing that
-   matters at the steepest break. Run `node scripts/slope-classes.mjs <interval> <breaks>` to get
-   the spacing at each break. Contours alone leave flat spots and terraces between lines; say
-   so, and add spot heights or ridge and stream lines if they exist.
-3. Derive slope with the unit the breaks use. Percent slope is rise over run times 100, degrees
-   is the arctangent; the calculator prints both, for example 15 percent is not 15 degrees.
-   Say which output the tool produces and convert the breaks, not the raster, if they differ.
-4. Reclassify with explicit breaks and who owns the boundary cell: for example under 15, 15 up to
-   and including 30, over 30. Keep a NoData class out of the totals but count it.
-5. Area per class: count cells times cell area in the projected CRS, or dissolve polygons and
-   use the geometry area. Do not compute in degrees. Clip to the study area first.
+2. Build the surface (required): **name an explicit interpolation method** (for example TIN from
+   contours or topo-to-raster style interpolation — never just "run the slope tool") and **state a
+   chosen cell size with its reason** (no coarser than roughly half the narrowest contour spacing
+   at the steepest break). Run `node scripts/slope-classes.mjs <interval> <breaks>` to get the exact
+   contour spacing at each break. Note that contours alone leave flat spots and terraces between
+   lines, and recommend spot heights or ridge/stream breaklines if available.
+3. Derive slope in the exact unit of the breaks (required): state explicitly whether the breaks are
+   **percent** (`rise / run * 100`) or **degrees** (`atan(rise / run)`), and state plainly that
+   **percent slope is not degree slope** (for example `15 percent` is not `15 degrees` — print the
+   calculator's conversion). Say which unit the GIS slope tool outputs and convert the breaks to
+   match rather than assuming percent.
+4. Reclassify with explicit breaks and boundary ownership (for example `< 15`, `>= 15 and <= 30`,
+   `> 30`). Keep a NoData class out of the totals while still counting it.
+5. Area per class (required): compute areas strictly in the **projected CRS (metre units, clipped
+   to the study-area polygon)** — never in geographic degrees. Multiply cell count by cell area or
+   dissolve and take geometry area.
 6. Sum check: the class areas plus NoData must equal the study area to within a stated tolerance
    (for example 0.5 percent); `node scripts/slope-classes.mjs <interval> <breaks> <study_ha>
    <class_ha,...>` prints the difference once the user has areas. A miss points to NoData cells,

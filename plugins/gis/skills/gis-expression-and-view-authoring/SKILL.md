@@ -7,7 +7,7 @@ metadata:
   domain: gis
   install: optional
   keywords: [qgis expression, label, postgis, spatial view, st_intersects, distinct on, null handling, srid, join cardinality]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # GIS expression and view authoring
@@ -28,17 +28,23 @@ defect. Write it against the quoted schema and test it on rows before handing it
    types (`to_string`, `::numeric`) rather than relying on implicit conversion.
 3. Test on three sample rows: a normal row, a NULL name row and an edge value row (zero, very
    large, empty string). Write the input and the expected output for each, worked by hand, and
-   tell the user to compare them with what their tool shows.
-4. For a spatial view, state: the join predicate, the SRID of both tables (they must match; if
-   not, transform one explicitly), whether the columns are in a spatial index (GiST) and that
-   the predicate uses it, and the cardinality of the join (one parcel can touch many zones).
-5. Pick one row per key on purpose: for largest overlap, order by the intersection area
-   (`ST_Area(ST_Intersection(a.geom, b.geom))`) descending with a tie-breaker and take the
-   first per parcel with `DISTINCT ON` or a window `row_number()`; area is computed in a
-   projected CRS. Decide whether parcels with no zone are kept (left join) or dropped.
-6. Add the checks to run: row count of the view equals the parcel count (or states why it
-   differs), no key appears twice, and a few parcels checked by eye in the map. Name the
-   invalid-geometry risk: `ST_Intersection` fails on invalid input, so `ST_IsValid` first.
+   explicitly tell the user to run and compare those three sample outputs inside their GIS tool
+   (e.g., QGIS or ArcGIS) because nothing was executed here.
+4. For a spatial view, always include an executable `CREATE VIEW` SQL block plus explicit notes on:
+   - **SRID and projection**: state that both tables must share the same SRID (or explicitly
+     `ST_Transform` one to match) and that intersection **area must be measured in a projected CRS**
+     (never geographic degrees). If SRIDs are unstated, call them out as unknown/to confirm.
+   - **Spatial index**: join with `ST_Intersects(a.geom, b.geom)` so GiST indexes are used.
+   - **Join cardinality**: note that one left row can intersect multiple right rows.
+5. Largest-overlap rule (required): compute `ST_Area(ST_Intersection(a.geom, b.geom))` (in the
+   projected CRS), order descending with a deterministic tie-breaker (e.g., right-table primary key
+   ascending), and pick **exactly one row per left-table key** using `DISTINCT ON (a.key)` or a
+   `row_number() OVER (PARTITION BY a.key ORDER BY overlap_area DESC, b.key ASC) = 1` CTE. Explicitly
+   state whether unmatched left rows are **kept** (`LEFT JOIN`, returning `NULL` for the right key)
+   or **dropped** (`INNER JOIN`).
+6. Always add a **one-row-per-key verification SQL check** comparing `COUNT(*)` and
+   `COUNT(DISTINCT key)` against the base table row count (flagging any duplicates), plus a note to
+   check `ST_IsValid` first because `ST_Intersection` fails on invalid geometries.
 7. Close with what the user confirms in their own tool: the exact field names, the three sample
    outputs, the view's row count, and the plan from `EXPLAIN` if speed matters. Nothing here
    was run against their data.

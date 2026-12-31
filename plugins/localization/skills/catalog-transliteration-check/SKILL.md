@@ -7,7 +7,7 @@ metadata:
   domain: localization
   install: optional
   keywords: [transliteration, romanization, ALA-LC, ISO 9, library catalogue, Cyrillic, access points]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Catalog transliteration check
@@ -18,28 +18,31 @@ rests on one report; a cataloguer who reads the script confirms the result.
 
 ## Steps
 
-1. Ask which standard the catalogue uses (ALA-LC, ISO 9, BGN/PCGN, or a local rule). If not
-   given, propose one, state it and apply it to every field. Do not mix standards.
-2. For each access point give three separate fields: original script exactly as supplied,
-   romanized form under the stated standard (say whether diacritics are kept, as in ALA-LC
-   letters with a breve or hard and soft sign marks, or dropped for a search form), and a gloss
-   labelled as a gloss. A gloss is not a uniform title or an established name. Give a gloss
-   only for titles and common nouns; for personal names and publisher names write "no gloss"
-   (do not write "Leo" for Lev or translate a publisher's name).
-3. Names: never translate or invent them, and add nothing the page does not show (no dates, no
-   patronymic, no honorific). The established heading is looked up in the library's authority
-   file, not produced from memory; say what to look up and that the romanized form here is only
-   a transcription of the page. Do not quote a remembered heading with dates as if it were the
-   answer; at most say "check the authority file for the established form".
-   Keep every field in the one standard: put other standards only in the variant list, and keep
-   the place name in the same romanization as the rest (Moscow belongs in the variants).
-4. Ambiguous or unreadable input (an OCR error, a damaged letter, a character that could be two
-   letters, a name with several accepted spellings) is marked with the characters in doubt and
-   the candidates. Do not choose one and present it as certain.
-5. Variants: list the spellings a user might search (other standards, common English
-   spellings, spellings without diacritics) so the record can carry them as cross-references.
-   Head the list "cross-references only, not record fields" and say the record itself is in
-   the one named standard.
+1. Name **one** transliteration standard (for example `ALA-LC`, `ISO 9`, or `BGN/PCGN`). If the
+   user did not state one, pick one explicitly, name it at the top, and apply that **same single
+   standard to every field** (title, author, publisher, and place). Never mix standards in the
+   record fields.
+2. For **every** access point provide separate columns/fields: (a) **original script** kept exactly
+   as supplied (never replaced), (b) **romanized form** under the single named standard (explicitly
+   stating whether diacritics are kept or dropped for search), and (c) **English gloss** explicitly
+   labelled as a gloss. Put a gloss **only** on titles and common nouns; write literally
+   **"no gloss"** for personal names and publisher names (never translate a given name or publisher).
+   Check place names stay in the named standard's romanization inside the record field (put
+   conventional English exonyms in the cross-reference list only).
+3. Established headings and names: never invent dates, patronymics or honorifics, and **never**
+   present a romanized name or title gloss as an established authority heading. State explicitly
+   that the preferred/authorized form (with dates, if any) must be looked up in the **library's
+   authority file**.
+4. Ambiguous or unreadable OCR characters (such as `?` or damaged glyphs): **keep the character
+   marked unknown** inside the record field and never present a guessed completion as certain. You
+   may note a likely candidate separately only if clearly labelled as **unverified — confirm against
+   the physical scan or a reader of the script**.
+5. Cross-reference variants: put a **separate list headed "Cross-references only (not record
+   fields)"** containing searchable variant spellings across other standards and common English
+   forms for **both the author and the title** (plus any conventional English place name).
+6. Close explicitly with a confirmation note: when the user does not read the source script, a
+   **cataloguer or reader of that script must confirm** the record before entry, listing every
+   unverified item (including unreadable OCR characters, standard choice, and authority-file lookup).
 
 ## Output
 
