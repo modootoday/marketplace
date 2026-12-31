@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [subagents, fan out, parallel agents, brief, chunking, integration agent, coordinator]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Subagent fan-out with one brief

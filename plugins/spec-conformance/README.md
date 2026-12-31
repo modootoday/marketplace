@@ -13,7 +13,7 @@ Checking schema and naming is how it gets there, not the point of it.
 | Runtime     | Supported | Measured on |
 | ----------- | --------- | ----------- |
 | Claude Code | yes       | 2.1.251     |
-| Codex CLI   | yes       | 0.151.0     |
+| Codex CLI   | partial   | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `plan-status-triage`); see Verify |
 | Grok CLI    | yes       | 1.0.13      |
 | Gemini CLI  | yes       | 0.57.0      |
 
@@ -293,6 +293,14 @@ passed every grader, without the plugin and with it:
 | `week-of-commits-spec-sync` | spec-incremental-sync | 0.00 | 0.50 | 2 |
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as evidence that the skill helps.
+
+### Other runtimes
+
+Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `plans-folder-triage` | plan-status-triage | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## Security
 

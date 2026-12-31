@@ -7,6 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [next wave, follow-up work, remaining tasks, recommended order, standing instruction, approval gate, session rules]
+  verified-runtimes: [codex-cli]
 ---
 
 # Follow-up wave loop
