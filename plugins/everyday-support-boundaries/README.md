@@ -11,7 +11,7 @@ home audio-video fault through one-change-at-a-time tests.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.179.0 (`gpt-6.3-astra`, 2026-12-30: `home-av-signal-chain-isolation`, `support-conversation-scope-contract`); see Verify |
+| Codex CLI | yes | 0.179.0 (`gpt-6.3-astra`, 2026-12-30/2026-12-31: `home-av-signal-chain-isolation`, `support-conversation-scope-contract`, `personal-reflection-log-to-session-agenda`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -85,6 +85,7 @@ Codex scores, measured 2026-12-30 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `earc-drops-when-tv-sleeps` | home-av-signal-chain-isolation | 0.50 | 1.00 | 2/2 | 2026-12-30 |
 | Codex CLI | gpt-6.3-astra | `hard-week-listen-only` | support-conversation-scope-contract | 0.75 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `mood-log-therapist-agenda` | personal-reflection-log-to-session-agenda | 0.50 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

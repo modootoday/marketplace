@@ -9,7 +9,7 @@ Procedures for coordinating subagents and planning catalog-grounded multi-skill 
 | Runtime     | Supported          | Measured on                                                                                      |
 | ----------- | ------------------ | ------------------------------------------------------------------------------------------------ |
 | Claude Code | yes                | yes; eval suite in `evals/` (see Verify)                                                         |
-| Codex CLI   | yes (three cases)  | CLI 0.163.0 (`gpt-6.1-sol`, 2026-10-19) and 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `skill-catalog-workflow-planner`); see Verify |
+| Codex CLI   | partial (6 of 7)   | CLI 0.163.0 (`gpt-6.1-sol`, 2026-10-19), 0.177.4 (`gpt-6.3-astra`, 2026-12-15: `skill-catalog-workflow-planner`), and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `eval-comparison-hygiene`, `fan-out-script-design`, `parallel-write-partitioning-and-merge`; `subagent-claim-verification` held at `fired 0/2`); see Verify |
 | Grok CLI    | yes                | measured 20261006 on grok-4.7 and grok-4.7-build-fast for 2 cases; see Other runtimes            |
 | Gemini CLI  | yes                | measured 20261006 on gemini-3.1-pro-preview and gemini-3.8-flash for 2 cases; see Other runtimes |
 
@@ -140,6 +140,9 @@ Codex scores, measured 2026-12-15 on `codex-cli 0.177.4` (`gpt-6.3-astra` subjec
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `composite-goal-skill-dag-and-preflight` | skill-catalog-workflow-planner | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+| Codex CLI | gpt-6.3-astra | `skill-uplift-log` | eval-comparison-hygiene | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `pytest-migration-script` | fan-out-script-design | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `four-agents-one-routes-file` | parallel-write-partitioning-and-merge | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 
