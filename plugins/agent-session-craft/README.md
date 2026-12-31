@@ -9,7 +9,7 @@ Habits for long agent sessions: status briefings with proof, follow-up work run 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | yes; eval suite measured 20261005 (see Verify) |
-| Codex CLI | yes (`agent-loop-pivot-and-zoomout-gate` held, fired 0/2) | Codex CLI with gpt-6.1-sol (`session-status-briefing`), 0.173.0 with gpt-6.2-sol (`persistent-run-checkpoint-and-stop-contract`), and 0.177.4 with gpt-6.3-astra (`agent-loop-pivot-and-zoomout-gate` held); see Verify |
+| Codex CLI | partial (4 of 7) | Codex CLI with gpt-6.1-sol (`session-status-briefing`), 0.173.0 with gpt-6.2-sol (`persistent-run-checkpoint-and-stop-contract`), 0.177.4 with gpt-6.3-astra (`agent-loop-pivot-and-zoomout-gate` held), and 0.179.0 with gpt-6.3-astra (2026-12-31: `followup-wave-loop`, `subagent-fanout-brief`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -95,6 +95,8 @@ Codex scores, measured 2026-12-14 (Wave 8) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `persistent-loop-pivot-after-micro-retries` | agent-loop-pivot-and-zoomout-gate | 0.00 | 1.00 | 0/2 (did not fire) | 2026-12-14 |
+| Codex CLI | gpt-6.3-astra | `next-wave-table` | followup-wave-loop | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `fanout-forty-files` | subagent-fanout-brief | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

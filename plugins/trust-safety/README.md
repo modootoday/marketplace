@@ -9,7 +9,7 @@ Abuse detection that can be trusted: signals ranked by how abusers work and how 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | partial | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `false-positive-appeal`, `unsolicited-offer-claim-verification`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -75,6 +75,15 @@ passed every grader, without the plugin and with it:
 
 A case that already passes without the plugin stays in the suite to catch a regression, not as
 evidence that the skill helps.
+
+### Other runtimes
+
+Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `seller-appeal` | false-positive-appeal | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `job-offer-deposit-text` | unsolicited-offer-claim-verification | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 
