@@ -10,7 +10,7 @@ metadata:
   requires:
     bin: [node]
   approval: scripts
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Raster NoData and scaling
@@ -35,22 +35,27 @@ conversion in their own GIS tool and confirms the numbers.
    and read the table: report the coarsest scale that meets the tolerance, the recommended one
    with a margin, the integer type, and any scale that does not fit. Prefer a round decimal
    scale (0.01 over 0.02) when it fits, and state offset (0 for signed types).
-4. NoData after conversion: choose a code outside the valid stored range (for example the
-   type minimum), set it as the band NoData value, and map the old NoData to it explicitly.
-   Never leave the old float NoData number as an ordinary integer.
-5. Verify the round trip: decode (stored x scale + offset), compare with the original on
-   valid cells only, and report maximum absolute error against the tolerance; check that the
-   count of NoData cells is unchanged and that valid zeros are still present.
-6. After trimming, compare grid extents: cell size unchanged, new origin an exact multiple of
-   the cell size from the old origin, same CRS, and row and column counts equal to the old ones
-   minus the trimmed rows and columns. A shifted origin means the layers no longer overlay.
+4. NoData after conversion (required): pick an explicit integer NoData code **outside** the valid
+   stored range (for example `-32768` for `int16`), explicitly state both actions: **set that code
+   as the band NoData metadata flag** and **remap every old float NoData pixel to that code**. Never
+   leave the old float NoData number as an ordinary integer or drop the NoData flag.
+5. Verify the round trip (plan only — never fabricate a measured test result): describe decoding
+   (`stored * scale + offset`), comparing with the original on valid cells only, and checking
+   maximum absolute error against the tolerance (label `scale / 2` strictly as the **theoretical
+   rounding bound**, never as a measured or synthetic test error). Confirm NoData cell counts are
+   unchanged and valid zeros remain present.
+6. Grid-extent check after trimming (required): compare the trimmed output against the original and
+   confirm all four conditions so the layers still overlay: (a) **cell size unchanged**, (b) **new
+   origin shifted by an exact integer multiple of the cell size** from the old origin, (c) **same
+   CRS**, and (d) row and column counts equal the original minus trimmed rows/columns.
 7. Tiled or parallel aggregation: run one tile (or a small window) both ways, whole-raster
    versus tiled, and compare cell by cell; check that tile edges overlap or are aligned to the
    cell grid and that the aggregation (sum, mean, count of valid) treats NoData the same in
    both. Do not report the tiled result as correct before this comparison runs.
-8. Close with what the user must confirm in their GIS tool: that the NoData flag is set, the
-   decoded range, the extent and CRS in the layer properties, and the file size, because this
-   skill measured none of them. Use only numbers the user gave or the calculator printed.
+8. Close with an explicit **"to confirm in your own GIS tool"** list (NoData flag value, decoded
+   min/max range, CRS, aligned extent, and actual output file size) and state plainly that no file
+   size or measured output was produced or verified here. Use only numbers the user gave or the
+   calculator printed.
 
 ## Output
 

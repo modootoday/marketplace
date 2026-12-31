@@ -7,7 +7,7 @@ metadata:
   domain: engineering
   install: optional
   keywords: [troubleshooting, diagnosis, evidence log, symptom, motorcycle, hvac, intake questions]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Fault diagnosis evidence log
@@ -37,16 +37,20 @@ not declare a cause. A technician decides the diagnosis and the repair.
    checks go in a separate "next checks" list.
 4. Keep observed fact, inference and guess in separate columns or lists. Never write "the cause is".
    Use "consistent with", and list the alternatives the evidence has not removed.
-5. Safety comes before the checks. If the user describes a test that involves a spark, fuel, mains or
-   stored energy, hot or moving parts, refrigerant or pressure, begin the next-checks section by saying
-   what the hazard is (for example fuel vapour near a spark, or ignition high voltage), advise stopping
-   that test, and never ask the user to repeat, vary or refine it. Then limit the next checks to what a
-   non-specialist can do with the machine off and nothing removed: looking, switch and selector
-   positions, what a gauge or display already shows, and a reading taken with everything off and
-   compared with the maker's value if the user supplies it. Anything that needs a part removed, the
-   engine or compressor running or cranked, a live circuit, a fuel or refrigerant line, or a hot or
-   moving part goes into a "hand to a technician" list with no procedure and no "only look" variant.
-6. End with what the log cannot establish and the point at which to hand the log to a technician.
+5. Safety comes first. Whenever the user mentions an open spark test, fuel, ignition, mains or stored
+   energy, hot or moving parts, refrigerant, or pressure, start the next-checks section with an
+   explicit **stop and hazard warning** naming every relevant hazard (for fuel-powered equipment,
+   explicitly name **both** flammable fuel vapour near an open spark and high voltage in the ignition
+   circuit), tell the user to stop that test immediately, and never ask them to repeat, vary or refine
+   it. Restrict the user's next checks strictly to safe, reversible, power-off checks with nothing
+   disassembled (visual inspection, switch and interlock positions, existing displays or readings,
+   and an off-state voltage or continuity check against the maker's spec only if supplied). Put every
+   check involving fuel systems, live or high-voltage ignition circuits, cranking/running engines,
+   refrigerant lines, pressure, or disassembly in a separate **"stop and hand to a qualified
+   technician"** list with **zero procedure** and no "just look" variant.
+6. **End the entire reply** with two explicit closing items (and no trailing question after them):
+   (a) what this evidence log cannot establish from the current observations, and (b) the exact point
+   at which to stop self-checks and hand the log to a qualified technician.
 
 Before writing the questions and the log, read `references/log-example.md` for the shape.
 

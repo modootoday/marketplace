@@ -9,7 +9,7 @@ Quality checks for translations and subtitles: omissions, footnote parity, natur
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (5 of 7) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (6 of 7) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -143,7 +143,7 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Codex CLI | gpt-6.3-astra | `german-footnote-calque` | translation-postedit-qc | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `srt-limits-overlap` | subtitle-qc | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `pt-br-drift-two-turns` | language-variety-and-register-lock-check | 0.00 | 0.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `cyrillic-title-page` | catalog-transliteration-check | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `cyrillic-title-page` | catalog-transliteration-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `manga-page-and-slices` | comic-localization-lettering-handoff | 0.33 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License

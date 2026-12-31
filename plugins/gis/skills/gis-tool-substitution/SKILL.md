@@ -7,7 +7,7 @@ metadata:
   domain: gis
   install: optional
   keywords: [viewshed, license, alternative, qgis, gdal, grass, parameters, equivalence, arcgis]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # GIS tool substitution
@@ -17,27 +17,28 @@ shown equivalent until its output is compared with the original on the same inpu
 
 ## Steps
 
-1. Name the analysis and its algorithm in the original tool, and list every parameter the user
-   gave or that the original applies by default: input data and its CRS and cell size, heights
-   or distances and their units, curvature and refraction settings, tie and edge rules, output
-   type (binary, count, angle). Missing parameters are asked for or listed as unknown.
-2. Offer two or three candidates by name, for example GDAL, GRASS or a QGIS plugin for a
-   viewshed, and for each say what it computes, which inputs it needs and its main limits
-   (single observer or many, maximum distance, memory). Say the user must check the current
-   version's documentation, because options and defaults change.
-3. Make a mapping table: original parameter, candidate option, same default or not, and the
-   conversion needed. Flag the defaults that differ (curvature and refraction handling in
-   particular), and anything the candidate cannot do.
-4. Check the CRS: both tools must read the same projected CRS with metre units, and the
-   observer coordinates and heights must be in those units. Reproject first if not, and do it
-   once for both runs.
-5. Test on a small area where the answer can be seen: same DEM clip, same point, run both tools
-   and compare the output cell by cell or by area, and by eye on a hillshade. State the agreement
-   rule up front (for example the share of cells that differ, and where they lie).
-6. Report: differences that trace to a mapped default are explained by setting the candidate to
-   match and re-running; the rest block a claim of equivalence. If no licensed copy is
-   available to compare, say the substitute was not validated and what independent check
-   (a known sight line, a field check) can stand in.
+1. Name the analysis algorithm explicitly (for example **line-of-sight viewshed**), then list
+   **every parameter the user supplied** (DEM resolution/cell size, observer height, target height,
+   maximum distance, curvature correction, refraction, tie/edge rules, output type) and explicitly
+   mark every omitted parameter (such as refraction if not given) as **unknown**.
+2. Offer two or three named open candidates (for example GDAL, GRASS, or a QGIS plugin), stating
+   inputs and main limits for each. Tell the user to read the **current documentation and version**
+   of the candidate tool before relying on it, because flags and defaults change across releases.
+3. Build a parameter mapping table carrying **every supplied parameter** into each candidate's
+   option, explicitly flagging **differing defaults** (especially curvature and refraction
+   handling) and any unmapped/unknown parameters.
+4. CRS check (required): confirm that **both** tools run in the **same projected CRS in metres**
+   (quoting the EPSG code) and that observer coordinates, heights, and distances are all expressed
+   in those units.
+5. Equivalence rule and test-area comparison (required): **refuse to confirm that outputs will
+   match** (no equivalence is shown without a test run). Propose a concrete comparison on a **small
+   test area** using the **same DEM clip and observer point**, treating the old tool's output as
+   the reference, with an **agreement rule stated up front** (for example the share of differing
+   cells and where they lie, plus visual inspection on a hillshade).
+6. Report and license-drop gate: explain mismatches caused by defaults and re-run with aligned
+   flags; any remaining differences block an equivalence claim. Tell the user explicitly to verify
+   versions, documentation, CRS, and test-area results in their own GIS tool **before dropping the
+   original license**. If no licensed copy is available, state that equivalence is unvalidated.
 7. Close with what the user must confirm in their own tools: versions, parameter values, the
    test-area comparison and the CRS. Nothing here was run.
 

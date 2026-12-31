@@ -9,7 +9,7 @@ Checks and plans for GIS data work: raster NoData and integer scaling, geometry 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | partial (4 of 6) | 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -105,6 +105,16 @@ Codex reasoning rows for the added skill only. The (open) marker excludes them f
 | Codex CLI | gpt-6.1-sol | `axis-missing-crs-provenance` | coordinate-axis-transform-check | 0.00 | 0.00 (open) | 0/2 | 2026-10-07 |
 
 Measurements used subscription Codex and no metered runtimes. USD cost and token prices were null, so USD conversion is unavailable. Cached input is a subset of input tokens; reasoning output is included in output tokens.
+
+Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `raster-scale-trim` | raster-nodata-and-scaling | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `geometry-merge-three-counties` | gis-geometry-repair-and-validate | 0.00 | 0.00 | 0/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `label-and-parcel-zone-view` | gis-expression-and-view-authoring | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `slope-classes-120ha` | gis-slope-area-from-contours | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `viewshed-open-substitute` | gis-tool-substitution | 0.25 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

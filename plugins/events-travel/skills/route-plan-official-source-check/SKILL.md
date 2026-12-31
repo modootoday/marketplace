@@ -7,7 +7,7 @@ metadata:
   domain: travel
   install: optional
   keywords: [route plan, transit closure, transfer check, hiking route, official notice, unverified]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Route plan with official-source check
@@ -20,18 +20,25 @@ advisories. This skill does not replace them.
 
 1. List the stated closures first, quoting the notice if one was pasted, and the pasted
    network facts (lines, stations, transfers). Anything not pasted is unknown.
-2. Build each candidate route as a segment table: from, to, line or trail, source (the
-   pasted line or notice, or "none"), status (checked, unchecked).
-3. Re-read the closures against the finished table: no segment may use a closed line or a
-   station it serves. Every transfer must appear in the pasted network as a transfer; if
-   not, mark it unverified rather than assuming it.
-4. For a hike, name the mountain, its area and its elevation only if a pasted source gives
-   them. Otherwise say the place and elevation are unchecked and point to the official map
-   or land manager to confirm trailhead, connection and conditions.
-5. Give no times, fares, frequencies or entry rules beyond what the user pasted. Live status
-   (delays, shuttle runs, trail closures) is always unverified here.
-6. Close with a label: "checked against what you pasted" or "unverified", and the list of
-   segments to confirm on the operator's site or the official map before leaving.
+2. Build each candidate route as a segment-by-segment table with columns: leg / transfer, from, to,
+   line or trail, pasted source (line or notice), status (`checked` against pasted text vs
+   `unchecked`). Check every individual leg **and** every transfer explicitly against the pasted
+   network.
+3. Re-read the closures against the finished table: no leg may use a closed line, and no transfer
+   may connect to a closed line. If a notice mentions a replacement bus or shuttle without route,
+   stop, or schedule details, **do not quote or restate it as running** — describe it only as an
+   unspecified replacement-service note with no route or schedule details, unverified and excluded
+   from the route plan.
+4. For a hike or outdoor route, never state a trailhead, trail name, region, distance, elevation or
+   transit connection from memory. If no official map or notice was pasted, state explicitly that
+   location, elevation, trail and access are **unverified** because no official source was supplied,
+   name the authoritative source to check (official park or land-manager map/notice), and ask what
+   is needed without proposing a route as an instruction or final plan.
+5. Give **zero** travel times, frequencies, fares or entry rules beyond what the user pasted. State
+   explicitly that live status and the operator's current timetable are **unverified**.
+6. Close with a summary label ("checked against the pasted lines only; live status and operator
+   timetable unverified") and the exact list of items to confirm on the operator site or official
+   park/land-manager map before departure.
 
 ## Never
 
