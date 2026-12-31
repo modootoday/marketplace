@@ -7,7 +7,7 @@ metadata:
   domain: trust-safety
   install: optional
   keywords: [abuse detection, fraud signals, fake reviews, spam signals, sock puppets]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Brainstorming abuse signals
@@ -47,3 +47,11 @@ example a real shop owner who replies to every review at night).
 
 Do not label any real account as abusive from this exercise; it produces
 hypotheses.
+
+## Output
+
+Present all four sections in order (never a flat unassessed list):
+1. **Abuse workflow and unit economics**: who runs it, what they gain, the specific **tools** operators use (such as account farms/aged-account pools, residential proxies, automated posting scripts, antidetect browsers, or LLM rewriting tools), scale, and an explicit rough **cost-per-unit estimate/range** (labelled as illustrative).
+2. **Candidate signals by kind**: separate entries under **behaviour**, **content**, and **network**.
+3. **Signal scoring table**: assess every signal on data availability, **evasion cost for the abuser**, and **false-positive risk on legitimate users**.
+4. **Test plan**: pick 2 or 3 high-value signals to test on **labelled data**, naming a specific legitimate user population to check for false positives.

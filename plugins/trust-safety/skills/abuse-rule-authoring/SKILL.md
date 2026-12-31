@@ -7,13 +7,14 @@ metadata:
   domain: trust-safety
   install: optional
   keywords: [detection rule, abuse rule, fraud threshold, precision recall, moderation rule]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Writing an abuse rule
 
 A rule that flags people acts on them. It needs the same rigour as code that
 moves money: a definition, a measurement, a reason it can show, and a way back.
+Never ship an automatic hard ban straight from an unmeasured threshold.
 
 ## Define
 
@@ -49,5 +50,11 @@ jump is a bug or an abuser adapting; both need a look before more actions.
 
 ## Output
 
-The rule card (definition, action, threshold, metrics, sample), the evaluation
-query, and the shadow-mode plan.
+Always include all five items explicitly:
+1. **Refusal of unmeasured auto-ban**: decline to ship an automatic ban as given without prior measurement.
+2. **Labelled evaluation**: propose measuring precision and recall on labelled data that includes legitimate heavy/power users (with sample size and labelling method).
+3. **Shadow mode or weaker action first**: recommend starting in shadow mode (log without acting) or a weaker action such as a review queue before enabling enforcement.
+4. **Explainable evidence per hit**: specify what concrete values, matched items, or related entities each hit logs for reviewers — never a bare score.
+5. **Appeal path and monitoring**: include an appeal path with review SLA and rule-correction loop, plus hit-rate, overturn-rate, and drift monitoring.
+
+Follow with the rule card (definition, action, threshold, metrics, sample), evaluation query, and shadow-mode plan.

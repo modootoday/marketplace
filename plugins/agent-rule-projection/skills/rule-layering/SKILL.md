@@ -1,13 +1,13 @@
 ---
 name: rule-layering
-description: Keep one source of rules per package and project it into the filename each coding agent expects, splitting always-loaded constraints from the document read on demand. Use when a repository is read by more than one agent, or when rule files have started to disagree. Not for writing one-off prompts for a single-agent project.
+description: Consolidate drifting agent rule files (CLAUDE.md, AGENTS.md, GEMINI.md) into one canonical source projected by symlinks, separate always-loaded constraints from progress notes, changelogs, and runbooks, and add a mechanical check that catches broken or diverged links. Use when a repository is read by multiple coding agents, when AGENTS.md/CLAUDE.md/GEMINI.md copies have drifted or grown with progress notes/changelogs/runbooks, or when restructuring repository rule files. Not for writing one-off prompts for a single-agent project.
 metadata:
   tier: open
   level: L2
   domain: agent-workflow
   install: optional
   keywords: [AGENTS.md, CLAUDE.md, GEMINI.md, rule files, multi-agent repository]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Layering rules across agents

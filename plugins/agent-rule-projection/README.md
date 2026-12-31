@@ -11,7 +11,7 @@ notes, task lists or changelogs.
 | Runtime     | Supported | Measured on              |
 | ----------- | --------- | ------------------------ |
 | Claude Code | yes       | 2.1.251                  |
-| Codex CLI   | partial   | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `instruction-token-audit`); see Verify |
+| Codex CLI   | partial   | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `instruction-token-audit`, `rule-layering`); see Verify |
 | Grok CLI    | yes       | 1.0.13                   |
 | Gemini CLI  | yes       | 0.57.0                   |
 
@@ -117,6 +117,7 @@ Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `instruction-token-audit` | instruction-token-audit | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `three-drifting-rule-files` | rule-layering | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## Security
 

@@ -13,7 +13,7 @@ Checking schema and naming is how it gets there, not the point of it.
 | Runtime     | Supported | Measured on |
 | ----------- | --------- | ----------- |
 | Claude Code | yes       | 2.1.251     |
-| Codex CLI   | partial   | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `plan-status-triage`); see Verify |
+| Codex CLI   | partial   | 0.151.0 and 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `plan-status-triage`, `pile-migration`, `spec-incremental-sync`); see Verify |
 | Grok CLI    | yes       | 1.0.13      |
 | Gemini CLI  | yes       | 0.57.0      |
 
@@ -301,6 +301,8 @@ Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `plans-folder-triage` | plan-status-triage | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `pile-recency-not-currency` | pile-migration | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `week-of-commits-spec-sync` | spec-incremental-sync | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## Security
 

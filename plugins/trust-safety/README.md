@@ -9,7 +9,7 @@ Abuse detection that can be trusted: signals ranked by how abusers work and how 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `false-positive-appeal`, `unsolicited-offer-claim-verification`); see Verify |
+| Codex CLI | yes | 0.179.0 (`gpt-6.3-astra`, 2026-12-31: `false-positive-appeal`, `unsolicited-offer-claim-verification`, `abuse-rule-authoring`, `abuse-signal-brainstorm`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -84,6 +84,8 @@ Codex scores, measured 2026-12-31 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `seller-appeal` | false-positive-appeal | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `job-offer-deposit-text` | unsolicited-offer-claim-verification | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `auto-ban-rule` | abuse-rule-authoring | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `fake-review-signals` | abuse-signal-brainstorm | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 
