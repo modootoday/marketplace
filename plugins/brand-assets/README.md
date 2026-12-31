@@ -9,7 +9,7 @@ Brand work that decides something: visual directions argued before drawing, a to
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (3 of 6) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (5 of 6) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -154,9 +154,9 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `carousel-slide-dense-readings` | asset-qa-review | 0.75 | 1.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `name-five-hex-values` | brand-token-kit | 0.00 | 0.25 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `name-five-hex-values` | brand-token-kit | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `vague-client-email` | client-request-clarification | 0.00 | 0.25 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `mockup-text-garbled-ad` | mockup-text-recovery | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `mockup-text-garbled-ad` | mockup-text-recovery | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `bakery-visual-directions` | visual-concept-sparring | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License

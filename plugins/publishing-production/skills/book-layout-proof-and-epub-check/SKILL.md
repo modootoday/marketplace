@@ -7,7 +7,7 @@ metadata:
   domain: publishing-production
   install: optional
   keywords: [book layout, proof, typeset, epub, accessibility, print, bleed, table of contents, edition]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Book layout proof and EPUB check
@@ -42,16 +42,20 @@ than recalling a number.
    titles instead of styled paragraphs, a navigation document that lists every chapter, text that
    reflows at larger sizes without fixed page margins or breaks copied from print, images with
    alt text, language and metadata. Name the file for each finding.
-5. **Rules not carried over.** State plainly which rule belongs to one medium only (print margins
-   and bleed do not apply to an EPUB; heading structure and TOC links do not exist in the
-   PDF) so a fix for one is not applied to the other.
-6. **Accessibility evidence.** Report the automated result as what it is: it covers rules a
-   program can test. Then list the manual items still open, each marked "unverified": reading
-   order read in a screen reader, whether the TOC links land correctly, whether each alt text
-   actually describes its image (present is not adequate), whether the accessibility metadata
-   claims match the file, and a test on a real reading system. Say nothing is conformant until a
-   person has done these.
-7. **Fix list.** One row per fix: file or page, what to change, medium, owner to decide.
+5. **Rules not carried over (explicit).** State plainly that **print rules (margins, bleed) do
+   not apply to the EPUB, and EPUB rules (heading elements, TOC, alt text, metadata) do not apply
+   to the print PDF**, so a fix for one deliverable is never applied to the other.
+6. **Accessibility evidence (required).** Never call an EPUB conformant, accessible, or passing
+   from `0` automated errors — state plainly **"no automated errors; manual items remain open"**.
+   Explicitly list **all four manual checks**, each marked **`unverified`**:
+   (a) **reading order** in a screen reader,
+   (b) **TOC links** landing correctly at each chapter,
+   (c) **whether alt text adequately describes each image** (not merely present), and
+   (d) **whether accessibility metadata matches the actual file** (plus testing on a real reading
+   system).
+7. **Fix list.** One row per fix naming: **exact file or page**, **what to change**, **medium**
+   (`Print PDF` or `EPUB`), and **owner to decide**. Close the reply by stating **what could not
+   be verified**.
 
 ## Rules
 

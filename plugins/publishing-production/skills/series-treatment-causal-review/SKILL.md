@@ -7,7 +7,7 @@ metadata:
   domain: fiction-editing
   install: optional
   keywords: [series bible, treatment, season outline, motivation, cause and effect, compression, episodes]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Series treatment causal review
@@ -42,19 +42,15 @@ keeping the chain, not by trimming adjectives.
    (see the treatment section of the worked example). State the word count of the treatment.
    Cut secondary characters, repeated beats and description. Keep names, dates and place names
    exactly as in the source.
-4. **Cut list.** List only what you actually condensed or removed from the pasted text, per
-   episode, quoting the dropped words, with the reason (secondary, repeated, no downstream
-   consequence). Material that was not pasted is reported as `not seen`, never as a cut, and
-   you do not guess what it contains or how long it is. Mention any cut that a later event
-   depends on and restore it.
-5. **No new plot.** Do not add scenes, motives or twists. A gap is reported as a gap with a
-   question for the writer, not filled. Every question and every table cell may rest only on
-   words in the pasted text: before sending, check each one against the paste and delete any
-   that assumes a relation the text does not state (who owns what, who knows whom, what is
-   mentioned in which episode). A question asks what the reason is; it does not propose a
-   candidate reason, fact or plot point ("is he named in the ledgers?", "did she know?"). The
-   treatment adds no framing phrase either ("the same brother whose debt...", "the licence she
-   lost") that restates one episode inside another: it uses only the source's own words and links.
+4. **Cut list (required).** List **specific cuts with a clear reason** per episode for everything
+   condensed or removed from the pasted text (quoting dropped words, e.g., secondary colour / no
+   downstream consequence). Report unpasted material only as `not seen`, never as a cut. Keep all
+   names, dates, and place names **exact** from the source.
+5. **No new plot, characters, or motives.** Never invent scenes, characters, motives, or candidate
+   reasons. Every missing motivation transition (e.g., hiding something in one episode and turning
+   it over in the next) must be marked as a **gap for the writer with an open question** (never a
+   filled-in or suggested reason). Check every sentence against the pasted text and delete any
+   framing phrase or assumption the text does not state.
 6. **Approved changes.** When a table read or note approved changes, carry them into episode
    and per-actor documents by speaker, scene and script version, and list any not yet
    carried.

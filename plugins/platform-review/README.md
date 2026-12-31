@@ -11,7 +11,7 @@ Pre-release leak audits of published artifacts are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (9 of 10) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | yes (10 of 10) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -172,7 +172,7 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Codex CLI | gpt-6.3-astra | `cf-placeholder-404` | cf-placeholder-404 | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `csp-live-verification` | csp-live-verification | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `unused-module-retire` | dead-code-keep-or-retire | 0.00 | 1.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `static-site-migration-parity` | static-site-migration-parity | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `static-site-migration-parity` | static-site-migration-parity | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

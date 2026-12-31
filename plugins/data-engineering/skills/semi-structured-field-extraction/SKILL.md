@@ -7,7 +7,7 @@ metadata:
   domain: data-engineering
   install: optional
   keywords: [log parsing, json extraction, type casting, unit normalization, test data, plotting]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Semi-structured field extraction
@@ -20,16 +20,18 @@ cast that errors or silently nulls, and a plot nobody checked against the raw po
 
 1. Inspect real samples first. List every field, its observed forms, its unit and its type
    variants (for example `T=21.4C` and `T=70.5F`; a `price` that is `"12.50"`, `12.5`,
-   absent or an array). If only two samples were given, say the list may be incomplete and
-   ask for more lines.
+   absent or an array; and lines that omit a measurement such as fault/status lines). Always state
+   explicitly that **the supplied samples may not cover all variations** and ask for/plan a wider
+   sample inspection before trusting the mapping in production.
 2. Write the mapping table: source field, target column, target type and unit, cast
-   expression, and the policy for each bad case. Choose one policy per case and state it:
-   missing becomes NULL (or a flagged default), string numbers are cast, arrays are
-   rejected to a quarantine table or exploded to rows (say which), wrong type goes to the
-   quarantine with the raw value kept. Prefer the safe cast (`TRY_CAST`, `SAFE_CAST`,
-   `try_` functions) and say why.
-3. Normalize units to one stated unit before anything else, with the formula (F to C is
-   `(F - 32) * 5 / 9`), and keep the original value and unit in raw columns.
+   expression, and **an explicit policy for every single bad case** (missing/absent field, string
+   number, numeric value, array, wrong type, and measurement-less log lines such as `fault` ->
+   explicitly `NULL` or quarantine). Always use a **safe cast** (`TRY_CAST`, `SAFE_CAST`, or
+   equivalent) so bad values never crash the whole load, and name **where rejected/quarantined
+   values are written** (with raw value preserved).
+3. Normalize mixed units to **one stated unit** with the explicit formula (e.g., F to C:
+   `(F - 32) * 5 / 9`), show a worked conversion check, and **keep or record the original value
+   and unit** in raw columns.
 4. Write the extraction (SQL or script) and test inputs for each bad case with the expected
    output row for each.
 5. Verify and report: input rows versus output rows plus quarantined rows (they must add
