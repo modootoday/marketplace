@@ -7,7 +7,7 @@ metadata:
   domain: industrial-config
   install: optional
   keywords: [modbus, register map, plc tags, tag import, device configuration]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Device config file from a register table
