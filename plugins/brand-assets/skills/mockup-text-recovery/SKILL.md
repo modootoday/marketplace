@@ -7,7 +7,7 @@ metadata:
   domain: brand-design
   install: optional
   keywords: [mockup, ad image, text recovery, transcription, ocr, font candidates, editable layout]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Mockup text recovery
@@ -19,22 +19,27 @@ image they attach or their description of it); it never generates or redraws any
 
 ## Steps
 
-1. Work from what is actually supplied. If only a description came with no image, say the
-   transcript is from the description and must be checked against the original image.
-2. Transcribe every text element in reading order and as seen, not as it should be. Mark
-   confidence per element: certain, or `[?]` after an uncertain word or letter, with the
-   reading you chose and the alternatives. A garbled glyph or non-word is flagged as a
-   defect of the mockup (do not correct it silently; propose a fix on a separate line for
-   the client to approve).
-3. List the hierarchy as levels: headline, sub-line, price or offer badge, call to action,
-   footer or handle, with the position and relative size of each.
-4. List fonts as candidates only ("looks like a high-contrast serif, candidates to check"),
-   with the features that suggest them, and say a font is confirmed only against the source
-   file or the client. Never state a font name as fact.
-5. Capture colours as approximate values read from the description or image, labelled as
-   estimates; ask for the brand HEX if the asset must match a brand (see brand-token-kit).
-6. End with a checklist for the human: compare each `[?]` with the original, confirm the
-   copy with the client, confirm font licences, confirm output size and format.
+1. Work strictly from what is supplied. When only a text description came with **no actual image**,
+   state clearly that **none of the actual wording, layout, or styling could be verified against
+   the original image**, never invent literal words/prices/separators not in the description, and
+   mark **no** element as `certain` — label every item `from description — unverified against
+   original image`.
+2. Transcribe only text elements actually given (or seen in an attached image) in reading order.
+   Mark confidence per element: `certain` **only** when directly read from an attached image, or
+   `[?]` / `unverified` for anything uncertain or description-only. A garbled glyph or non-word is
+   flagged as a defect (never correct it silently; propose a fix on a separate line for approval).
+3. List the **layout hierarchy** explicitly in levels (e.g., headline, sub-line, offer/price badge,
+   CTA, footer/handle), noting both **position** and **relative size** for every level.
+4. Fonts (**strictly candidates only**): describe the observed style (e.g., high-contrast serif,
+   rounded sans) and label any specific typeface name explicitly as a **candidate to check** —
+   never state any font name as confirmed fact. State explicitly that the font can be confirmed
+   only against the **source file or the client**.
+5. Colours (**approximate/estimated only**): label every colour explicitly as approximate or
+   estimated, never assumed official; state that **brand HEX values must come from the client or
+   brand guide** (see `brand-token-kit`).
+6. End with (a) **what could not be verified** and (b) a human checklist for comparing against the
+   original image (each `[?]`, copy, font licences, dimensions/format). Never generate an image or
+   offer to redraw it.
 
 ## Output
 

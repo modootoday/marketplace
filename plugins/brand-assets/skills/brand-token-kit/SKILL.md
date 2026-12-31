@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [design tokens, tokens.json, brand guidelines, colour palette, typography]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Brand tokens
@@ -53,25 +54,25 @@ are in `references/brand-tokens-checklist.ko.md`):
 
 When the request is only to name some HEX values (no full token file), do this and stop:
 
-1. Keep every HEX exactly as given, including the digit that looks like a typo. Never
-   round, snap to a "nearby" colour or merge two values; a near-duplicate is reported,
-   not fixed.
-2. Name by role first, then a short stable suffix: `color.brand.primary`, `color.accent.warm`,
-   `color.surface.base`, not "navy" or "sunshine". Put the role in the name and the HEX in
-   the value, and add a second name only when the user asks for a vocabulary name. Roles
-   come from how the user says each colour is used; with no usage given, say the role is a
-   guess.
-   Before writing the table read `references/naming-example.md`: the table carries a Basis column
-   that marks each role word the user did not use themselves as my label or a guess, and a value
-   with no stated use gets a placeholder name, not an invented role.
-3. Collision check: two values in the list that differ by 1 to 3 per channel are one colour
-   in two spellings or an error; list the pair, give the contrast ratio (about 1.0) and ask
-   which is intended. Also check that no two names are the same after lower-casing.
-4. Contrast pairs: compute the ratio for each text-on-background pair that will be used and
-   mark pass or fail (4.5:1 body, 3:1 large text). State ratios to two decimals and say they
-   were computed.
-5. Keep the scale: when the values form a ramp, name steps in order (`color.brand.100` to
-   `color.brand.900`) so adding a step later does not rename the others.
+1. Keep every HEX **verbatim** as given, including digits that look like typos. Never round, snap
+   to a nearby colour, or merge two values; report near-duplicates without altering them.
+2. Name **every** token by **role plus a stable scale/variant step** (e.g., `color.brand.primary` /
+   `color.brand.500`, `color.accent.400`, `color.surface.base`, `color.text.link`) so adding shades
+   later never forces renaming — never by visual look (no `navy`, `sunshine`, `yellow`). Roles come
+   strictly from what the user stated; mark any unstated role explicitly as a **guess/placeholder**.
+   Before writing the table read `references/naming-example.md`: carry a **Basis** column marking
+   every role word the user did not supply as a guess.
+3. Collision check (required): flag **any pair differing by 1 to 3 per RGB channel** as a
+   near-duplicate (note their contrast ratio is about `1.0:1`), never merge or round them silently,
+   and ask the owner which HEX is intended (or keep both labelled legacy/probable typo for owner
+   decision). Also confirm no two token names collide after lower-casing.
+4. Contrast pairs (required): compute and report the exact WCAG contrast ratio **to two decimal
+   places** (explicitly labelled computed) for **every** foreground/background pair the user
+   mentioned, mark **pass or fail** against `4.5:1` (body text) and `3:1` (large/UI text), and for
+   every failing pair propose a concrete fix (e.g., a different ink or surface from the supplied
+   palette) **without changing the supplied HEX value itself**.
+5. Always describe how the tokens extend as a scale (e.g., `100` to `900` steps or role + variant)
+   so future additions do not rename existing tokens.
 
 Say that colour names are a naming proposal from one source of requests, and that the brand
 owner decides.

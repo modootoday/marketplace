@@ -7,7 +7,7 @@ metadata:
   domain: data-engineering
   install: optional
   keywords: [dbt, model refactor, lineage, schema.yml, column documentation, staging models]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Warehouse model refactor and docs
@@ -29,20 +29,23 @@ The model names are not evidence; the compiled SQL and the lineage graph are.
    key counts, sums of each numeric column and a two-way key anti-join between the original
    model and the final split model, run on the same data. Seed one difference to show the
    check catches it.
-4. For descriptions: build the column list from the actual final `select`, then compare it
-   with `schema.yml`. Report three lists: documented but absent (stale), present but
-   undocumented, and renamed. Write a description only from what the code shows (source
-   column, formula, filter); mark any meaning not visible in the code as INFERRED or "needs
-   owner", never as fact.
+4. For descriptions (required): build the column list from the actual **final `select`**, then
+   compare it with `schema.yml`. Report **all three drift lists** explicitly: (a) **documented
+   but absent (stale)**, (b) **present in final select but undocumented**, and (c) **renamed**
+   (mapping old name to new name). Write a confirmed description **only** for a rename, formula,
+   or filter **explicitly printed in the pasted code/excerpt**. For **every** other column whose
+   calculation or meaning is not shown in the excerpt (even when its name sounds obvious), **do
+   not** call it confirmed or invent an aggregation/granularity — mark it explicitly as
+   **`INFERRED / undocumented (needs owner)`**.
 5. For lineage onboarding: state upstream sources, each transformation step, and downstream
    consumers visible in the project; say which consumers are outside the project and
    unverified.
    If the SQL body is not available, still deliver the proposal from the description given,
    labelled as based on the description and not on the code, and list what to confirm once
    the code is read; do not stop at a request for files.
-6. Do not write "the build passed" or "tests pass" unless `dbt build` or the equivalent was
-   run and its output seen. Otherwise give the exact commands to run and what a clean result
-   looks like.
+6. Never claim the build or tests passed unless `dbt build` (or equivalent) was actually run and
+   its output observed. Always state plainly **"dbt was not run here"** and list the exact
+   commands to run (e.g., `dbt compile`, `dbt build`, `dbt test`) plus what a clean result shows.
 
 ## Output
 

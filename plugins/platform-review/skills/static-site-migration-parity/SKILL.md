@@ -7,7 +7,7 @@ metadata:
   domain: edge-platform
   install: optional
   keywords: [static site migration, url parity, link rot, static site generator, markdown renderer, cutover, nginx]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Migrating a static site with URL parity
@@ -15,7 +15,15 @@ metadata:
 The old host answered more URL forms than anyone wrote down, and the new generator renders
 Markdown slightly differently. Both breakages are invisible in a visual check and show up weeks
 later as 404s in search consoles and broken inbound links. Measure the live site first, then make
-the new build match it.
+the new build match it. Every migration plan must cover all five parity gates as **mandatory
+requirements** (never optional): (1) live snapshot committed as a path-list fixture with status
+and `content-type`, (2) **every** legacy URL form emitted as a **real file** (no server
+rewrite/nginx fallback substitutes: trailing slash, no slash, `.html` copies, feeds,
+`sitemap.xml`, `robots.txt`, and a 404 page returning HTTP `404`), (3) local container compared
+against the snapshot for status, media type, and byte-for-byte text files, (4) per-page renderer
+parity checking heading ids and normalised body text with at least two concrete engine differences
+named, and (5) DNS cutover **strictly after** all comparison checks pass (do not allow cutover with
+failing diffs), reported as counts naming every miss, then re-measured live after cutover.
 
 ## 1. Snapshot the live site before touching anything
 
@@ -74,8 +82,8 @@ not a parity report.
 
 ## 7. Cut over, then re-measure
 
-Change DNS only after the container passes every check, or after each remaining difference is
-accepted by the owner. Right after cutover, run the same comparison against the live site again;
+Change DNS **only after** the container passes every comparison check (do not cut over while
+parity checks fail). Right after cutover, run the same comparison against the live site again;
 caches and the CDN can still serve the old host for a while, so check the response headers show
 the new one.
 
