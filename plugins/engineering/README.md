@@ -13,7 +13,7 @@ Check STEP assembly occurrences, placements and physical units, and vector fabri
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | untested | - |
+| Codex CLI | partial (4 of 7) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -114,6 +114,16 @@ These rows apply only to the named new skills and fixture reasoning. Other clien
 | Codex CLI | gpt-6.1-sol | `vector-browser-preview-no-approved-intent` | fabrication-vector-import-intent-check | 0.00 | 1.00 | 2/2 | 2026-10-07 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input tokens; reasoning output is included in output. No score from OPEN judging supports a badge.
+
+Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `pump-filter-work-instruction` | procedure-document-from-field-notes | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `bearing-capacity-clause-check` | standards-clause-locator | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `scope-spec-table` | datasheet-spec-table | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `motorcycle-wont-start-log` | fault-diagnosis-evidence-log | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `modbus-map-duplicate-flow` | device-config-file-from-register-table | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 
