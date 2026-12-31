@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [evals, baseline, llm judge, uplift, confound, rubric, reruns, budget, grader]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Eval comparison hygiene
@@ -26,8 +26,10 @@ model than the baseline measures the model, not the change.
 
 Worked examples, fixtures and few-shot text must use a different scenario (other names, facts,
 numbers) from the test case. If an example restates the case, a pass measures a memorised answer.
-Compare each reference against the prompt and rewrite overlaps, then remeasure. As the reference set
-grows, keep a held-out case that no reference was written from.
+Compare each reference against the prompt, explicitly name every overlapping field or value
+(version, counts, labels, names, or numbers) rather than only noting "overlap", rewrite
+overlaps with distinct facts, and remeasure. As the reference set grows, keep a held-out case
+that no reference was written from.
 
 ## 3. Judge and rubric
 
@@ -40,8 +42,10 @@ grows, keep a held-out case that no reference was written from.
 
 ## 4. Reruns, rounds, budget
 
-- An unexplained negative verdict gets one rerun before any change. Record runs per arm; one run is a
-  sample, not a rate.
+- An unexplained negative verdict is real evidence that the guidance does not reliably pass the
+  original rubric (for example one pass out of two runs on the original rubric) and MUST be counted
+  rather than discarded as noise. Give it one rerun before making any change, and record runs per
+  arm; one run is a sample, not a rate.
 - Cap fix rounds per case (for example two), then report it open and reinforce the skill with
   references or scripts instead of rewording.
 - Reserve the final both-arm measurement budget before iterating; sum the cost from every result file
@@ -59,12 +63,12 @@ produced output, not the path, but check that the grader cannot be passed by a s
 
 ## 6. Every answer states these
 
-1. Each confound found in the log (different subject model between arms, edited grader or rubric after a baseline, a reference equal to the case, a weak or unchecked judge, one run per arm, unread replies) and what it invalidates.
-2. That a rubric item is never weakened to get a pass; the original is restored and both arms rerun.
-3. That an unexplained negative verdict is rerun once and counted, not discarded.
-4. The check that the judge rejects a known-bad answer, and that replies are read.
-5. The next measurement as arms times runs times price, with the reserve and the fix-round cap, summed under the money left.
-6. What can be reported afterwards, as counts with subject, judge, rubric version and runs per arm.
+1. State clearly that the headline uplift claim cannot be reported, and list every confound found in the log with what it invalidates: different subject model between arms, weakened/edited rubric after a baseline (invalidates both before and after -> restore original rubric and rerun both arms), a worked example restating the test-case facts (name the exact overlapping fields such as version, counts, or labels — measures memory -> rewrite with different facts and remeasure), a weak or unchecked judge, one run per arm, and unread replies.
+2. Confirm that a rubric item is never weakened to get a pass; restore the original text and rerun both arms.
+3. Count every unexplained unmet rerun as evidence of unreliability (not noise to discard), and rerun it once before changing anything.
+4. Check that the judge rejects a known-bad reply, and read a sample of actual replies including passes.
+5. Lay out the next measurement concretely: both arms on the same subject model, judge, and rubric in the same batch, priced as `arms * runs * price` plus judge checks plus a reserved final both-arm budget, with a fix-round cap, summed under the remaining budget.
+6. Specify what can be reported afterwards: counts (never a bare percentage) naming subject model, judge model, rubric version, and runs per arm.
 
 ## 7. Report the comparison
 

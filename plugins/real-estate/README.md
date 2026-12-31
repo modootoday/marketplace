@@ -11,7 +11,7 @@ Bylaw and ordinance condition checks are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial | 0.179.0 (`gpt-6.3-astra`, 2026-12-30: `tenant-dispute-evidence-packet`); see Verify |
+| Codex CLI | yes | 0.179.0 (`gpt-6.3-astra`, 2026-12-30/2026-12-31: `tenant-dispute-evidence-packet`, `property-candidate-screening`, `room-layout-fixed-structure-check`); see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -82,6 +82,8 @@ Codex scores, measured 2026-12-30 on `codex-cli 0.179.0` (`gpt-6.3-astra` subjec
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `carpet-deposit-packet` | tenant-dispute-evidence-packet | 0.00 | 1.00 | 2/2 | 2026-12-30 |
+| Codex CLI | gpt-6.3-astra | `parking-must-have-unknown` | property-candidate-screening | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `room-layout-fixed-table` | room-layout-fixed-structure-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

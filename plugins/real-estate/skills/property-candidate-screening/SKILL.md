@@ -7,7 +7,7 @@ metadata:
   domain: real-estate
   install: optional
   keywords: [home search, listings, buyer requirements, viewing sheet, screening, shortlist]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Property candidate screening
@@ -36,6 +36,8 @@ risk in a screen.
 
 ## Output
 
-A comparison table (requirement group, requirement, one column per property with met, not met or
-UNKNOWN and the quote), a one-line status per property (does not fit as listed, unconfirmed, or
-fits on stated facts), then the viewing sheets. Do not state a recommendation to buy.
+Follow this exact order:
+1. **Requirements grouped**: sort every requirement into `must-have`, `trade-off`, and `nice-to-have` BEFORE comparing any listing; explicitly state any assumed group (or ask which group an ungrouped item such as price/budget belongs to).
+2. **Comparison table**: requirement group, requirement, one column per property marked `met`, `not met`, or `UNKNOWN` with exact listing words in quotes. Vague or non-identical phrases (for example street parking when a dedicated space is required, or a courtyard when a garden is asked for) are strictly `UNKNOWN` or `not met`, never `met`.
+3. **One-line status per property**: `does not fit as listed`, `unconfirmed`, or `fits on stated facts`. Never pick a winner or recommend buying while any must-have is `UNKNOWN` or `not met`; list what remains unconfirmed.
+4. **Viewing sheets**: one per candidate listing that stays in play, with address, stated viewing time, claimed facts, concrete on-site questions for every `UNKNOWN` item and key claim, and blank note lines.

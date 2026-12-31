@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [workflow script, pipeline, parallel, resume, schema, concurrency, map reduce, pilot, fan out]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Fan-out script design
@@ -51,8 +51,9 @@ retries are finite; plan for the item that never validates.
   agent and the agent cap does not see it. Serialize them through a lock or a queue, or run them once at
   the end of a chunk.
 - A per-agent turn or spend cap and a run-level agent cap; warn before a run projected to be large.
-  Write these into the outline as named settings with values (for example max turns per agent, a
-  total agent budget), not as a remark; an outline without them is incomplete.
+  Write these explicitly as named configuration fields in the script outline itself (for example
+  `maxTurnsPerAgent`, `maxSpendPerAgent`, `maxTotalAgents`), alongside the separate heavy-tool
+  concurrency cap (`maxHeavyConcurrency`), not just as prose.
 
 ## 5. Pilot and loops
 
@@ -69,8 +70,15 @@ Whatever form the outline takes, the explanation must say each of the following 
 1. The pilot: the slice size (as an argument) and that its outputs are read before the full run.
 2. The concurrency limit on the heavy tool and its arithmetic (limit times memory per run against the host).
 3. Where there is a barrier and why every other stage is a per-item pipeline.
-4. What resume reruns: the first changed or failed agent and every agent started after it, and so the
-   script is deterministic, per-item prompts depend only on the item, and stable expensive stages come
-   first. A status ledger written by finished items is an extra layer, not a replacement for this rule.
-5. One reduce agent at the end that groups results by cause and ranks them, even when counts are tallied in code; how null or failed agents are filtered and listed, and the schemas on hand-backs.
-6. The per-agent and run-level caps as named settings.
+4. **Determinism and resume** (state both explicitly in the outline and explanation): (a) forbid clock,
+   randomness, and outside state inside the script — pass them as arguments — *because* a relaunch
+   must emit the exact same agent calls to reuse finished work; (b) explain that on resume the first
+   agent whose prompt differs or that failed reruns together with every agent started after it, so
+   per-item prompts depend only on the item and brief (never sibling results) and stable expensive
+   stages come first. A status ledger written by finished items is an extra layer, not a replacement
+   for this rule.
+5. One reduce agent at the end that groups results by cause and ranks them, even when counts are
+   tallied in code; filter null or failed agents explicitly, list failed items in the final result,
+   and put typed schemas on every hand-back/merge point.
+6. Named configuration fields with concrete values in the script outline for per-agent cap
+   (`maxTurnsPerAgent` or spend cap) and run-level cap (`maxTotalAgents`).

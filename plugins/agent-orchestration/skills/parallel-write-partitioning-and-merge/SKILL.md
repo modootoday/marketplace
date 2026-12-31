@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [parallel agents, write conflicts, worktree, pending file, idempotent merge, compare and set, shared index, ownership]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Parallel write partitioning and merge
@@ -60,3 +60,21 @@ task list that is locked while updated. Two agents never start the same item.
 
 Run the validation over the merged state once, not per agent. Report per agent what merged, what was a
 conflict and what was stale.
+
+## 7. Every plan states these
+
+1. **Per-agent ownership list**: name the exact paths each agent owns and state explicitly that no two
+   agents write the same file.
+2. **No "edit carefully" on shared files**: reject shared edits; make shared registries and top-level
+   version bumps coordinator-owned, fed by one append-only pending file per agent.
+3. **What isolation misses**: explicitly list every external shared resource that separate copies or
+   worktrees do NOT isolate (every database/port and every shared cache directory named by the user),
+   and give a concrete fix for EACH one (for example per-agent database/schema/port or serialized runs
+   for the DB, and per-agent cache path or coordinator-owned/read-only cache for the cache).
+4. **Serial idempotent compare-and-set merge**: process pending files one at a time; skip entries that
+   already exist with identical content; bump any shared version only when the current value matches
+   the recorded `from` value; explain exact behaviour when the merge is re-run after a restart.
+5. **Single post-merge validation**: run the full check or test suite once over the merged state
+   after merging rather than relying only on per-agent checks.
+6. **Per-agent merge report**: list per agent what merged, what conflicted (an existing entry with
+   different content — stop and report, never silently overwrite), and what was stale.

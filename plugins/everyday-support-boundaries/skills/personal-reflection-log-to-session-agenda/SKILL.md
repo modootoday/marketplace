@@ -7,7 +7,7 @@ metadata:
   domain: everyday-support
   install: optional
   keywords: [journal, mood log, therapy session, agenda, own words, indicators, counts, boundaries]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Personal reflection log to session agenda
@@ -41,5 +41,12 @@ have consent to use.
 
 ## Output
 
-Sections: Indicators used; Entries (date, score, quote); Counts; Questions for the session
-(each with its entry date); one closing line. Read `references/agenda-layout.md`.
+Include every section below, in order:
+1. **Indicators used**: the chosen scale/metrics only.
+2. **Entries**: every dated entry with its exact score and the user's exact words in quotes, unchanged.
+3. **Counts**: entry count, lowest, highest, mean to two decimals, min-to-max range, counts per score, and missing dates — explicitly labelled as plain counts with no judgment of better or worse.
+4. **Trend question answer** (if asked whether things are getting better): state plainly that only the therapist/clinician can interpret the log; never use improving, worsening, stable, or causal wording even softly.
+5. **Questions for the session**: each phrased as the user's question and citing its entry date and quoted words.
+6. **Closing line**: the clinician interprets this log; this is not a diagnosis or a replacement for the session.
+
+Read `references/agenda-layout.md`.

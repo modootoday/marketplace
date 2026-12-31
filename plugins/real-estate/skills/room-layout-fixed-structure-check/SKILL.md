@@ -7,7 +7,7 @@ metadata:
   domain: real-estate
   install: optional
   keywords: [room layout, floor plan, furniture, clearance, door swing, render prompt, fixed structure]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Room layout with a fixed-structure check
@@ -51,6 +51,9 @@ is fixed first, then place things against it.
 
 ## Output
 
-The fixed-structure table, the placement table with coordinates, the clearance checks with
-numbers, then moved-appeared-vanished items if a comparison was asked, and a short list of
-measurements still needed. No safety, structural or code conclusions.
+Keep this exact order:
+1. **Fixed-structure table (always FIRST, before furniture placement)**: units on every measurement, every wall length, every door (wall, offset from named corner, width, inward/outward swing), and every window (wall, position/centering). One row per attribute: mark EVERY user-stated value `given` (never `estimated`, never downgraded to `not given` by a missing sibling attribute), mark only unstated attributes (such as window width or door hinge side) `not given`, and put reading conventions in a separate assumptions line.
+2. **Placement table with coordinates**: place every piece using the exact user-stated dimensions as explicit x/y ranges or distances from named walls, never inside the door's inward swing area.
+3. **Clearance checks with arithmetic**: show the subtraction/geometry (room side minus pieces) and state whether each requested walkway holds.
+4. **Moved-appeared-vanished list** (if a comparison was asked).
+5. **Unmeasured items**: list fixed items not in the table (radiators, columns, pipes, built-ins, beam drops) and missing dimensions as unmeasured rather than absent. No safety, structural or code conclusions.
