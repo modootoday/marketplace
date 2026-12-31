@@ -7,6 +7,7 @@ metadata:
   domain: spec-writing
   install: optional
   keywords: [spec sync, documentation drift, source of truth, update specs, stale docs, recent changes]
+  verified-runtimes: [codex-cli]
 ---
 
 # Incremental spec sync
@@ -67,3 +68,11 @@ make this judgement.
 Per group: the documents read, the verdict for each (unchanged, updated,
 defect reported), and the commits cited. Say which groups were dropped as
 non-behavioural, so the reader can disagree.
+
+## 7. Every answer states these
+
+1. Reject grep-and-replace as the main method and require reading each diff and candidate document with judgement — explicitly note that prose docs often express a rule without naming the changed code identifier, so name search misses them.
+2. Explicitly drop non-behavioural formatting or chore commits from the sync pass.
+3. Update behavioural statements in place in each document's own wording (never append a "changes since" section).
+4. Explicitly raise that a doc-vs-code contradiction may mean the **code broke a standing rule**: ask whether the change was intended, and report a defect instead of editing the doc if the doc is the rule.
+5. Record the new sync point (HEAD or last commit in the window) and cite the commits behind every edit.

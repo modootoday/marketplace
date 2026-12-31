@@ -7,7 +7,7 @@ metadata:
   domain: agent-workflow
   install: optional
   keywords: [living document, status page, update the doc, workstream document, checklist, open decisions]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Living document sync
@@ -62,3 +62,11 @@ bulleted changelog). Anything the user must check goes above it.
 No session narrative, no tool output dumps, no credentials or internal hosts if
 the document is shared beyond the team. A number without its date and source is
 left out until it can be measured.
+
+## 6. Checklist before sending
+
+1. Put the dated **current state** at the top of the page including ALL context: latest metric value, date, measurement window/sample/environment, and whether the target is met — never append a new dated Update section below older ones.
+2. Tick completed steps and remove or resolve cancelled/dropped steps in the checklist (never leave them unticked as pending).
+3. Move settled open questions out of Open decisions into a dated Decisions/History record.
+4. Replace superseded metrics as the current figure (drop stale numbers or keep them only as short dated lines in History).
+5. End the very bottom of the reply with the document URL followed by one single-line summary of what changed (not only at the top, and never a bulleted changelog).

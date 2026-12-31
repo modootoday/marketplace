@@ -1,13 +1,13 @@
 ---
 name: pile-migration
-description: Work through a dossier of existing documents and decide each one's status, relationships and placement by reading it. Use when normalising an accumulated document set into a schema. Not for writing a new single document or bulk-moving files by filename without reading their contents.
+description: Migrate accumulated design documents into a schema by reading their actual sentences to decide which overlapping document is current, superseded, or an unconfirmed experiment rather than picking the newer date. Use when normalizing a document set, resolving which of two docs on the same subject is current vs superseded, or triaging a standing rule against a newer trial/experiment. Not for writing a new single document or bulk-moving files by filename without reading their contents.
 metadata:
   tier: open
   level: L3
   domain: spec-writing
   install: optional
   keywords: [document migration, dossier, document triage]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Migrating a pile you did not write
