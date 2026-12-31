@@ -7,7 +7,7 @@ metadata:
   domain: household-admin
   install: optional
   keywords: [service history, ledger, maintenance emails, next due date, appointment log, family care log]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Household event ledger from records

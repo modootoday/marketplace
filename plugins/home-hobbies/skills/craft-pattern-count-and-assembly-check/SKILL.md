@@ -10,7 +10,7 @@ metadata:
   requires:
     bin: [node]
   keywords: [crochet, knitting, amigurumi, stitch count, pattern check, garment alteration, sewing]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Craft pattern count and assembly check
