@@ -7,6 +7,7 @@ metadata:
   domain: publishing-production
   install: optional
   keywords: [docx, tracked changes, revisions, comments, delivery identity]
+  verified-runtimes: [codex-cli]
 ---
 
 # DOCX revision and comment delivery check

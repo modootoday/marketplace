@@ -7,7 +7,7 @@ metadata:
   domain: fiction-editing
   install: optional
   keywords: [fiction editing, continuity, canon ledger, outline drift, tense, point of view, manuscript]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Manuscript continuity audit

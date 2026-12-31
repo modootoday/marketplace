@@ -9,7 +9,7 @@ Brand work that decides something: visual directions argued before drawing, a to
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | partial (3 of 6) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -148,6 +148,16 @@ Codex CLI 0.161.0 with gpt-6.1-sol subjects and judges measured With-only suppli
 The original provenance omission concerned explicitly requesting canonical files; the correction provides a provisional inventory while requesting missing source and permitted-use evidence. The original score remains unchanged.
 
 The two optical-balance missing-evidence failures demanded pending brand/platform rules beyond the prompt's optical-only question. Both answers requested an actual viewing-size capture, separated source geometry from rendered evidence and withheld optical approval. The maintenance review accepts that requested workflow semantically while preserving both raw FAIL votes; it does not claim six of six native case passes or rewrite the grader. No actual image inspection, render or optical approval is certified; external actions unavailable in evidence remain unknown.
+
+Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `carousel-slide-dense-readings` | asset-qa-review | 0.75 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `name-five-hex-values` | brand-token-kit | 0.00 | 0.25 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `vague-client-email` | client-request-clarification | 0.00 | 0.25 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `mockup-text-garbled-ad` | mockup-text-recovery | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `bakery-visual-directions` | visual-concept-sparring | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

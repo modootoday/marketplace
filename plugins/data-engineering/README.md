@@ -11,7 +11,7 @@ Compare saved searchable-PDF text and image geometry against approved anchors an
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, the new case only (see Verify) |
+| Codex CLI | partial (4 of 6) | 0.160.1 (gpt-6.1-sol) and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -142,6 +142,15 @@ These rows apply only to the named new skills and fixture reasoning. Other clien
 | Codex CLI | gpt-6.1-sol | `ocr-sidecar-only-coverage-unknown` | ocr-pdf-text-image-alignment-check | 1.00 | 1.00 (open) | 2/2 | 2026-10-07 |
 
 Subscription Codex only; no metered runtime was used. costUsd and prices are null, so USD conversion is unavailable. Cached input is a subset of input tokens; reasoning output is included in output. No score from OPEN judging supports a badge.
+
+Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `orders-bigquery-migration` | sql-migration-equivalence-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `split-fct-orders` | dbt-model-refactor-and-docs | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `log-json-extract` | semi-structured-field-extraction | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `ocr-two-page-aligned-controls` | ocr-pdf-text-image-alignment-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License
 

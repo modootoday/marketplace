@@ -7,6 +7,7 @@ metadata:
   domain: data-engineering
   install: optional
   keywords: [ocr, searchable pdf, text layer, page geometry, alignment]
+  verified-runtimes: [codex-cli]
 ---
 
 # OCR PDF text-image alignment check

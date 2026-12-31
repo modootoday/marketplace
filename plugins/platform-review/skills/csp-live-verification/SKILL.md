@@ -7,6 +7,7 @@ metadata:
   domain: edge-platform
   install: optional
   keywords: [Content-Security-Policy, CSP, script-src, connect-src, CSP hash, web analytics beacon, headless browser]
+  verified-runtimes: [codex-cli]
 ---
 
 # Verifying a CSP against the live page
