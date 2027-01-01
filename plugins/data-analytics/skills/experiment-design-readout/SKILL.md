@@ -7,7 +7,7 @@ metadata:
   domain: data-analysis
   install: optional
   keywords: [A/B test, experiment design, sample size, statistical significance, test readout]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Experiment design and readout
@@ -36,6 +36,22 @@ chance.
 Check only health: assignment split near 50/50 (a sample ratio mismatch means the
 test is broken, not that a variant won), logging works, guardrails are not
 collapsing.
+
+## Mid-test peek / early-stop checklist
+
+Whenever someone asks to stop a running test early or ship a variant on an interim
+result, cover all four points explicitly:
+
+1. **Do not stop or ship now**: refuse stopping on an unplanned significance peek
+   unless a sequential stopping method was fixed in advance.
+2. **Planned sample size and whole-week duration**: ask for the pre-planned sample
+   size and recommend running for whole weeks (1, 2, ... full weeks) so weekday and
+   weekend traffic patterns are balanced.
+3. **Post-hoc segments are exploratory**: label any subgroup noticed after looking
+   (for example a device, OS or browser split) as exploratory, not a basis to ship.
+4. **Effect with confidence interval and guardrails**: ask for or report the effect
+   estimate with its confidence interval (not only a p-value) and check guardrail
+   metrics plus assignment ratio health before making any decision.
 
 ## Readout
 

@@ -9,7 +9,7 @@ Numbers that mean what they say: ClickHouse SQL that reads the key and deduplica
 | Runtime     | Supported                | Measured on                                                  |
 | ----------- | ------------------------ | ------------------------------------------------------------ |
 | Claude Code | yes                      | 2.1.289, with the eval suite in `evals/` (see Verify)        |
-| Codex CLI   | partial (9 of 16)        | 0.163.0 with gpt-6.1-sol and 0.179.0 with gpt-6.3-astra; current and historical cases below |
+| Codex CLI   | partial (14 of 16)       | 0.163.0 with gpt-6.1-sol and 0.179.0 with gpt-6.3-astra; current and historical cases below |
 | Grok CLI    | two skills verified      | 1.0.50; naver-trend-analysis and cohort-retention only       |
 | Gemini CLI  | untested                 | -                                                            |
 
@@ -310,11 +310,11 @@ Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Codex CLI | gpt-6.3-astra | `regional-charts-recompute` | chart-geometry-and-claim-recompute | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `retrieval-slice-regression` | retrieval-ranking-readout | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `two-macros-shared-function` | macro-logic-recovery-refactor | 1.00 (open) | 1.00 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `stop-test-early` | experiment-design-readout | 0.50 | 0.50 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `tag-export-sankey-country-map` | figure-source-key-join-and-total-check | 0.00 | 0.50 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `list-diff-ids` | list-normalize-and-diff | 0.00 | 0.00 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `twelve-responses-idea-groups` | open-response-theme-triangulation | 0.50 | 0.25 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `calc-highlight-sum-formula` | spreadsheet-formula-environment-check | 0.00 | 0.75 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `survey-summary-recount` | survey-recount-and-anonymize | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `stop-test-early` | experiment-design-readout | 0.50 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `tag-export-sankey-country-map` | figure-source-key-join-and-total-check | 0.00 | 1.00 (open) | 1/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `list-diff-ids` | list-normalize-and-diff | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `twelve-responses-idea-groups` | open-response-theme-triangulation | 0.50 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `calc-highlight-sum-formula` | spreadsheet-formula-environment-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `survey-summary-recount` | survey-recount-and-anonymize | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 
-`bi-measure-context-debug`, `calculator-reference-case-verification`, `chart-geometry-and-claim-recompute`, and `retrieval-ranking-readout` pass cleanly (`0.00`/`1.00`, `2/2` fired) and earn `codex-cli` badges (`9 of 16`). `macro-logic-recovery-refactor` passes both arms (`1.00 (open)`/`1.00`, no lift) and earns no badge; the remaining 6 skills stay held.
+`bi-measure-context-debug`, `calculator-reference-case-verification`, `chart-geometry-and-claim-recompute`, `retrieval-ranking-readout`, `experiment-design-readout`, `list-normalize-and-diff`, `open-response-theme-triangulation`, `spreadsheet-formula-environment-check`, and `survey-recount-and-anonymize` pass cleanly (`Without < 1.00`, `With 1.00`, `2/2` fired) and earn `codex-cli` badges (`14 of 16`; the last five passed after Batch 11 remediation). `macro-logic-recovery-refactor` passes both arms (`1.00 (open)`/`1.00`, no lift) and earns no badge; `figure-source-key-join-and-total-check` stays held (`1/2` fired).

@@ -7,7 +7,7 @@ metadata:
   domain: content-writing
   install: optional
   keywords: [release notes, changelog, support article, tickets, pull requests, evidence, screen names]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Release note from change evidence
@@ -22,14 +22,28 @@ claims. A note is only as good as the evidence behind each line.
 2. Turn each source into one candidate line. Attach the id (for example #412) to every line.
    A line with no id or note behind it is removed or turned into a question.
 3. Use UI names only if they come from a screenshot, a string in code or the docs. Otherwise
-   write a neutral description and mark the name as unknown, for example "the filter on the
-   dashboard (screen name needed)". Never invent a menu, tab or button name.
-4. When a note is vague ("performance improvements"), do not write a number or a claim. Ask
-   for the measured change, the affected action and the ticket. Do not publish the vague
-   line as a note: put it in a "Not ready to publish" list with the question that blocks
-   it, so no release section contains a claim the sources do not support.
-5. Separate sections: new for users, fixes, known issues, not ready to publish and open questions. Say what a user
-   can do now, not how the code works.
-6. End with a list of questions for the author: each missing fact, with the line it blocks.
+   write a neutral description and explicitly mark ALL missing identifiers: both the
+   **feature/control name** (for example the filter, button, or menu name), the **screen
+   name**, and the **ticket id**, e.g. "a new filter on the dashboard [filter name, screen
+   name and ticket needed]". Never invent a menu, tab, button or filter name, and never ask
+   only for the screen name while forgetting the feature/control name itself.
+4. When a note is vague ("performance improvements"), do not write any number, percentage,
+   timing or specific action claim. Place it ONLY in **Not ready to publish** with a marked
+   placeholder and the exact question that blocks it (what got faster, measured change,
+   affected action, and ticket id), so no publishable section contains an unsupported claim.
+5. Output using these explicit sections in order (omit none; write "None supplied" if empty):
+   - **Fixed** (only items with a ticket/PR id, citing the id on every line and describing
+     the user-visible fix plainly, not internal code).
+   - **New** (neutral descriptions marked `[<feature/control> name, screen name and ticket
+     needed]` whenever no screenshot, code string, or ticket exists - e.g. `[filter name,
+     screen name and ticket needed]`).
+   - **Known issues** (only what the sources state).
+   - **Not ready to publish** (vague claims held back pending measured evidence and ticket).
+   - **Questions for the author** (one bullet per missing fact: BOTH the feature/control name
+     such as filter name AND screen name AND ticket id for any unnamed UI addition, plus
+     measured change, affected action and evidence/ticket for any vague performance note,
+     naming the line each question blocks).
+6. Before finishing, verify every claim in **Fixed** and **New** traces to a listed source
+   and zero invented UI names, numbers or performance claims appear anywhere in the note.
 
 Read `references/evidence-table.md` for the line format and a worked example.

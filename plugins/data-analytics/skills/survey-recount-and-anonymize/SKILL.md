@@ -7,7 +7,7 @@ metadata:
   domain: data-analytics
   install: optional
   keywords: [survey recount, tally check, interview results, anonymize, respondent privacy, aggregate only, research summary]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Survey recount and anonymize
@@ -22,10 +22,11 @@ be copied into a shared document or repository.
 
 - Get the per-row table (one row per respondent). Without it, record the
   summary as "reported, not recounted" and say so wherever it is cited.
-- Recount every number the summary states, directly from the rows: per
-  hypothesis or question, per answer bucket, and the totals.
-- Check that bucket counts add up to the number of rows. A remainder means a
-  row fits no bucket or two; list those rows.
+- Tally EVERY bucket row by row directly from the supplied rows (mentally numbering
+  rows `01..N` without writing identifying names in the reply). Verify each bucket
+  count independently before writing any number; never copy or trust the summary.
+- Check that bucket counts add up to the total number of rows. A remainder means a
+  row fits no bucket or two; list those anonymized row numbers.
 
 ## 2. Name the buckets
 
@@ -49,9 +50,11 @@ summary.
 
 ## 4. Anonymize what is shared
 
-- Replace company and respondent names with numbers (01, 02, ...) in every
-  shared table and quote. Quotes lose details that identify the speaker
-  (product names, cities, headcount when unusual).
+- Replace company and respondent names with numbers (`01`, `02`, ...) everywhere in
+  the reply, results section, tables and quotes. **Never echo ANY raw company or
+  respondent name anywhere in a repository-bound draft or reply** - not in examples,
+  not in difference notes, and not inside a search command. Quotes lose details that
+  identify the speaker (product names, cities, headcount when unusual).
 - Keep the key (number to name) only where the raw data already lives, with
   the same access as the raw data.
 - Small cells identify: a segment of one or two respondents is reported as a
@@ -60,17 +63,22 @@ summary.
 ## 5. Aggregates only in the repository
 
 A plan, spec or commit gets counts, bucket definitions and anonymized
-examples. The per-row table stays in the access-controlled place it came from,
+examples only. The per-row table stays in the access-controlled place it came from,
 linked, not copied.
 
-Before committing, search the changed files for every name in the key
-(case-insensitive, also without spaces and in other scripts the names are
-written in). Zero hits is the bar.
+Before committing, search the changed files for every name stored in the private
+mapping file (case-insensitive, also without spaces and in other scripts the names are
+written in). Zero hits is the bar. Output a generic placeholder command referencing
+the private key file (for example `rg -i -f /path/to/private-names.txt <changed-files>`)
+so zero identifying names appear in your reply.
 
 ## Output
 
-1. The recounted table with bucket definitions and the summary figure beside
-   each count that differed.
-2. Rows that fit no bucket or two.
-3. The shareable version: numbered respondents, aggregates, anonymized quotes.
-4. The name search command and its result.
+1. The recounted table with explicit bucket definitions, recounted counts, and the
+   summary figure beside each count that differed (zero raw names).
+2. Anonymized row numbers that fit no bucket or two (or state "None").
+3. The shareable results section: aggregates, bucket definitions, and (if included)
+   numbered respondents only - never repeating wrong summary counts as fact and never
+   including any identifying name.
+4. Repository hygiene note (keep per-row table out of the repo; link to raw source)
+   plus the generic placeholder name-search command referencing the private key file.
