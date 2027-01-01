@@ -7,7 +7,7 @@ metadata:
   domain: data-analytics
   install: optional
   keywords: [spreadsheet, formula, libreoffice, excel, locale, conditional formatting, sumif]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Spreadsheet formula environment check
@@ -45,7 +45,20 @@ cannot see, such as cell color. Check the environment first, then write the form
 
 ## Output
 
-Environment line, functions avoided, each formula with its sample-row test table, the
-fallbacks, and the untested list.
+Include all five labelled sections in order:
+1. **Environment** (engine, version, locale and argument separator, stated before any formula)
+   and **Functions avoided** (missing in that version).
+2. **Formulas** (written strictly with the locale's separator; for highlighted cells, note
+   a formula cannot read fill color and match the conditional formatting condition exactly).
+3. **Illustrative sample-row test table** (clearly labelled as sample rows: blank cell,
+   value exactly at the threshold showing exclusion for strict `>`, value above threshold,
+   and text-stored number, with expected result or `to test`).
+4. **Blank handling** (one dedicated line per formula explaining how blanks affect THAT formula)
+   and **Fallbacks** (for each formula, written as `"Use this when ..."` - for a latest-date
+   formula explicitly include the trigger where dates are stored as text and break `MAX`,
+   alongside an alternative such as `MAX` vs a `LOOKUP`-style form or helper column).
+5. **Untested / not run** (explicitly say formulas could not be executed here and list
+   what remains unverified, including dates stored as text and the exact conditional
+   formatting range).
 
 Neighbor: list-normalize-and-diff for comparing lists; bi-measure-context-debug for BI measures.

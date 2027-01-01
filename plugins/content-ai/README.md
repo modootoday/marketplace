@@ -11,7 +11,7 @@ Ad copy reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (7 of 14) | Codex CLI with gpt-6.1-sol (`client-rulebook-copy-check`), 0.173.0 with gpt-6.2-sol (`persona-tone-eval`, `blog-widget-html-builder`, `living-document-synthesis`, `headline-optimization-ladder`), and 0.179.0 with gpt-6.3-astra (`client-template-drafting`, `naver-blog-seo`); see Verify |
+| Codex CLI | partial (9 of 14) | Codex CLI with gpt-6.1-sol (`client-rulebook-copy-check`), 0.173.0 with gpt-6.2-sol (`persona-tone-eval`, `blog-widget-html-builder`, `living-document-synthesis`, `headline-optimization-ladder`), and 0.179.0 with gpt-6.3-astra (`client-template-drafting`, `naver-blog-seo`, `plain-language-technical-explainer`, `release-note-from-change-evidence`); see Verify |
 | Grok CLI | yes | negative case held on grok-4.7 and grok-4.7-build-fast, 20261006 (skill did not fire); see Other runtimes |
 | Gemini CLI | yes | negative case held on gemini-3.1-pro-preview and gemini-3.8-flash, 20261006 (skill did not fire); see Other runtimes |
 
@@ -155,10 +155,10 @@ Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Codex CLI | gpt-6.3-astra | `german-nicht-nur-sondern` | generated-prose-pattern-repair | 0.00 | 0.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `voice-drift-check` | ghostwriting-editorial | 0.00 | 0.00 | 0/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `eulogy-three-minutes` | length-and-element-constraint-writing | 0.00 | 0.50 | 0/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `ceo-outage-note` | plain-language-technical-explainer | 0.00 | 0.50 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `release-note-unsupported-claims` | release-note-from-change-evidence | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `ceo-outage-note` | plain-language-technical-explainer | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `release-note-unsupported-claims` | release-note-from-change-evidence | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 
-`client-template-drafting` and `naver-blog-seo` pass cleanly (`0.00`/`1.00`, `2/2` fired) and earn `codex-cli` badges (`7 of 14`). `ux-writing-toss` passes both arms (`1.00 (open)`/`1.00`, no lift) and earns no badge; the remaining 6 skills stay held.
+`client-template-drafting`, `naver-blog-seo`, `plain-language-technical-explainer`, and `release-note-from-change-evidence` pass cleanly (`0.00`/`1.00`, `2/2` fired) and earn `codex-cli` badges (`9 of 14`; the latter two passed after Batch 11 remediation). `ux-writing-toss` passes both arms (`1.00 (open)`/`1.00`, no lift) and earns no badge; the remaining 4 skills stay held.
 
 ## License
 

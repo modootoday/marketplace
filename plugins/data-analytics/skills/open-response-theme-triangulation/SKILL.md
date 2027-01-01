@@ -7,7 +7,7 @@ metadata:
   domain: data-analytics
   install: optional
   keywords: [open-ended responses, survey themes, idea deduplication, topic model comparison, qualitative coding, response ids]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Open-response theme triangulation
@@ -27,17 +27,21 @@ and say so.
 ## 2. Group ideas with ids
 
 For each idea group: a short label, the member response ids, the count, and one
-quote. Merge two responses only when they say the same thing, and write the
-reason in a few words ("both: delivery late"). Different aspects of one topic
-stay separate unless the user wants a coarser grouping. Never create a group
-that no response supports, and never reword a quote.
+exact quote. Merge responses that report the same underlying user issue or request
+even when phrased differently (for example slow/late delivery on the same service,
+crash/unable-to-use on the same login flow, unanswered support, or price too high),
+and write a short merge reason beside EVERY merged group (`>= 2` responses, e.g.
+`"both: delivery speed/lateness"`). Keep genuinely distinct single-mention topics
+(such as positive praise) as separate singletons or in Unclassified with their ids.
+Never create a group that no response supports, and never reword a quote.
 
 ## 3. Reconcile
 
-Report: received, in groups, unclassified, excluded (with why). The sum must
-equal received; say so explicitly or list the gap. Short or vague responses
-("ok") go to unclassified with their ids; they are not dropped and not forced
-into a theme.
+Report: received, in merged groups, singletons/unclassified, excluded (with why),
+and show the explicit arithmetic sum across every group count plus unclassified
+equals total received (for example `3 + 3 + 2 + 2 + 2 = 12`). Short or vague
+responses (`"ok"`) go to Unclassified with their ids; they are never dropped and
+never forced into another group.
 
 ## 4. Large sets
 
