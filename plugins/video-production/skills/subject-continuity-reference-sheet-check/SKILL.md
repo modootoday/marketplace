@@ -7,7 +7,7 @@ metadata:
   domain: video-production
   install: optional
   keywords: [character consistency, reference sheet, continuity, generated video, drift, storyboard, episodes]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Subject continuity reference sheet check
