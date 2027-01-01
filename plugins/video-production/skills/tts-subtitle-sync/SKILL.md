@@ -12,25 +12,33 @@ metadata:
   requires:
     bin: [python3]
     capabilities: [speech.align]
+  verified-runtimes: [codex-cli]
 ---
 
 # Subtitles timed to Korean speech
 
 ## Applicability
 
-Continue only when the user requests timed captions, speech alignment or voice-timed screen
-cues for known Korean narration text and an identifiable audio take. Having a script and
-track alone does not make this workflow applicable.
+Continue for ANY Korean subtitle timing, speech-alignment, or workflow-choice question
+involving known Korean narration text and TTS (including planning questions such as
+whether to use Whisper/ASR word timestamps before audio files exist - do NOT stop to
+request the recording when answering a workflow question; proceed directly through
+Sections 1-5).
 
-If the request is to discover words from unknown speech, stop this timing workflow. Request
-the recording or perform transcription with an available suitable tool; preserve that task.
-Do not replace it with a request for an existing transcript, authored display/spoken pairs or
-alignment. If a timing request lacks text or audio identity, ask only for the missing inputs
-needed for that timing request. Apply the procedures below only after this branch qualifies.
+If the request is solely to transcribe unknown speech into a brand-new script, stop this
+timing workflow and preserve that transcription task.
 
-Two Korean problems break generic subtitle tools: the voice reads a time written in digits as
-words, so the audio and the screen text differ, and a line broken inside an eojeol reads wrongly.
-Time on the spoken text, show the display text, and break only between eojeol.
+Three non-negotiable rules for Korean TTS subtitles:
+1. **Do NOT endorse Whisper/ASR word timestamps as-is**: explicitly cite **both**
+   failure modes - (a) ASR writes numbers/times as digits instead of spoken words, AND
+   (b) ASR **can mis-hear / misrecognize words**, so its words do not match the known
+   script.
+2. **Time on spoken text, map back to display text**: get timestamps from **TTS
+   alignment** or **forced alignment** of the audio to the known spoken script, then
+   map those timings back to the display text pairs (e.g. spoken native words mapped back
+   to displayed digit forms).
+3. **Break lines ONLY between eojeol** (never split inside an eojeol or strand a
+   particle alone on a line).
 
 ## 1. Keep display and spoken text as pairs
 

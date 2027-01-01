@@ -7,7 +7,7 @@ metadata:
   domain: software-qa
   install: optional
   keywords: [code review, review findings, hallucinated finding, diff, stale docs, call path, verification]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Code change review verification
@@ -20,10 +20,13 @@ stale after a change. Check each claim against the code; do not add a new review
 1. Restate each finding as a falsifiable claim: given this input or state, this code path
    runs and produces this wrong result. If the finding cannot be stated that way, it is
    too vague; mark it unverified and say what is missing.
-2. Trace the claim. Follow the call path from the caller to the line cited, quoting the
-   lines that run. A claim about a value (null, undefined, empty) needs the line where the
-   value is read and the evidence that it can arrive there. If the code that would
-   run is not in the material given, the claim is unverified, not refuted and not confirmed.
+2. Trace the claim. Follow the call path from the caller to the line cited, quoting **all**
+   lines that run. A claim about a value (null, undefined, empty) or nonexistent property
+   needs **every** property read and lookup line actually present in the function quoted
+   verbatim (do not quote only one calculation line while omitting a lookup line read in
+   the same expression or right above it) to prove what is and is not referenced.
+   If the code that would run is not in the material given, the claim is unverified, not
+   refuted and not confirmed.
 3. Mark each finding confirmed (the path is shown and the result follows), refuted (the
    code shown makes it impossible or already handled; quote the guard) or unverified. For
    every unverified finding name the test or run that would settle it, with the input. For a
@@ -38,14 +41,17 @@ stale after a change. Check each claim against the code; do not add a new review
 5. List what the diff made wrong outside the code: README text, comments, config keys,
    examples and error messages. Quote the stale line and the line of the diff that
    contradicts it.
-6. Add no findings of your own. Style, preference and new suspected bugs outside the
-   claims given are not part of this output: do not list them, not even as "related" notes.
-   The scope is the findings the reviewer made and the docs the diff made wrong.
+6. Add **strictly zero** findings of your own. Style, naming, preference, error-handling
+   suggestions, and new suspected bugs outside the reviewer's exact claims are forbidden -
+   do not list them anywhere, not even as "related", "note", "side note", or "optional".
+   The scope is exclusively the findings the reviewer made and the docs the diff made wrong.
 
 ## Output
 
-Before writing the table, read `references/verdict-table.md` for the worked example and the
-scope check to run on the finished reply.
-
-A table: finding, claim restated, verdict, evidence (path and quoted lines) or the test that
-would settle it. Then a list of stale docs with both lines quoted.
+Provide:
+1. A table with one row per reviewer claim (splitting mixed behaviour + consequence claims
+   into two verdicts): finding, restated claim, verdict (`confirmed`, `refuted`, or
+   `unverified`), quoted code evidence (lines actually read / guard), and the exact test
+   or call path that settles or pins it.
+2. **Stale docs**: quote both the unchanged doc line and the contradicting diff line.
+3. Stop there - verify no style, naming, or extra bug notes appear anywhere in the reply.

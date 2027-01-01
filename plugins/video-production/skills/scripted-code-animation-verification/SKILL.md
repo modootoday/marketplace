@@ -7,6 +7,7 @@ metadata:
   domain: video-production
   install: optional
   keywords: [code animation, deterministic timeline, scene continuity, Manim, HTML animation, frame timing, motion reuse]
+  verified-runtimes: [codex-cli]
 ---
 
 # Scripted animation verification
@@ -47,8 +48,20 @@ delivered code and its output against the request. It does not generate the anim
 
 ## Output
 
-A table of required events (order, start, end, status), the duration check, a continuity
-table per cut, the linkage or reuse checks that apply, and a list of unverified items.
+Always include all five explicit blocks (never accept or declare the animation working
+from reading source code alone):
+1. **Duration check**: exact duration computed by the code vs requested duration, with
+   difference in seconds.
+2. **Required events timeline table**: order, code start/end range, driver function,
+   and status (`present`, `missing`, `out of order`, or `overlapping` when sequential
+   events overlap).
+3. **Continuity table per cut**: exact object position/scale/state at the end of one
+   scene vs the start of the next, flagging every numeric jump explicitly.
+4. **Constraint & time-axis flags**: explicit flags for forbidden elements (such as
+   `fillText` violating a no-text requirement) and non-deterministic wall-clock timing
+   (such as `performance.now()` / `Date.now()` instead of a fixed clock/frame counter).
+5. **Unverified checks & frames to sample**: list checks that could not be run, exact
+   timestamps/frames to sample, and explicit non-acceptance until sampled.
 
 ## Conversation and interactive-state continuity
 

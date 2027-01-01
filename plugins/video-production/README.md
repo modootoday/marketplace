@@ -9,7 +9,7 @@ Video work that can be executed and verified: briefs and storyboards someone els
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (12 of 19) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (17 of 19) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -244,14 +244,14 @@ Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Codex CLI | gpt-6.3-astra | `roman-market-locked-shot` | generated-video-clip-spec-check | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `roman-market-locked-shot` | generated-video-clip-spec-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `bird-beak-long-narration` | lipsync-viseme-timeline-check | 0.00 | 0.50 | 1/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `three-scene-durations` | remotion-explainer | 0.25 | 0.75 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `rabbit-train-timeline` | scripted-code-animation-verification | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `three-scene-durations` | remotion-explainer | 0.25 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `rabbit-train-timeline` | scripted-code-animation-verification | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `webseries-reference-sheet-drift` | subject-continuity-reference-sheet-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `subtitle-offset-heldout` | subtitle-media-timebase-check | 1.00 | 1.00 (open) | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `podcast-clip-incomplete-end` | transcript-cut-boundary-check | 0.00 | 0.00 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `subtitles-from-whisper` | tts-subtitle-sync | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `podcast-clip-incomplete-end` | transcript-cut-boundary-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `subtitles-from-whisper` | tts-subtitle-sync | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 
 ## License
 
