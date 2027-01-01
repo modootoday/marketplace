@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [Korean TTS, speech synthesis, narration, pronunciation dictionary, SSML]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Korean TTS production
@@ -27,9 +28,17 @@ path instead; do not infer consent from access to recordings.
 ## 1. Script for the ear
 
 Spell numbers, dates, units and English as they are spoken, split long sentences,
-and mark pauses (voice-script-writing covers this when installed). Korean number
-readings are the most common mistake; examples in
-`references/readings.ko.md`.
+and mark pauses (voice-script-writing covers this when installed). Never send raw
+Arabic numerals for times, floors, dates or months straight into TTS — tell the
+user clearly not to pass the text as written and rewrite every numeric item into
+spoken Korean words (see `references/readings.ko.md` for Hangul spellings):
+
+- **Clock hours** always use **native Korean numerals** (for example: 7 o'clock =
+  native `ilgop si`, never Sino-Korean `chil si`; 10 o'clock = native `yeol si`).
+- **Minutes and building floors** use **Sino-Korean numerals** (for example: 30
+  minutes = `samsip bun` or native `ban`; 2nd floor = `i cheung`).
+- **Irregular month names**: month 6 is always pronounced `yuwol` (never
+  `yukwol`), and month 10 is always pronounced `siwol` (never `sipwol`).
 
 ## 2. Voice and licence
 

@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [citation check, hallucinated references, DOI verification, measurement instrument, literature screening]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Research source verification
@@ -29,7 +29,13 @@ measurement instruments that do not exist. A reference is a claim until an index
    "match a known paper" or look accurate) — mark it `unverifiable` and require manual
    index verification by the user.
 3. A near match is not a match. A wrong year, an author spelled differently or a different title
-   is a mismatch: report the differing field, do not fix it silently.
+   is a mismatch: report the differing field, do not fix it silently. When no search tool is
+   available and a supplied reference shows an apparent conflict on a field (such as a known
+   work listed with a conflicting publication year, author, or venue), explicitly mark it
+   `mismatch` (suspected, still unverified without an index) and list both values rather than
+   silently correcting it or hiding it under a bare `unverifiable`. Reserve `unverifiable` for
+   unrecognized or fabricated entries (never describe content, invent a DOI, or suggest a
+   replacement) and for entries needing index confirmation.
 4. Instruments, scales, item counts, subscales and statistics are extracted only as text that
    appears in the supplied paper or abstract, with page or section. Anything not in the text is
    written as "not stated". Do not fill from memory, and separate a scale that is used in the
@@ -41,9 +47,9 @@ measurement instruments that do not exist. A reference is a claim until an index
 
 A table, one row per source: source as given, status, evidence, next step.
 
-- `verified`: every field matched, with the index entry you matched it to.
-- `mismatch`: name the field that differs and both values.
-- `unverifiable`: no index entry found, or no search was possible. Do not guess a replacement.
+- `verified`: every field matched, with the index entry you matched it to. Never use this on memory alone when no search tool was available.
+- `mismatch`: name the field that differs and both values (when no search tool was available, label it suspected and still requiring manual index confirmation).
+- `unverifiable`: no index entry found, or no search was possible. Do not guess content, invent a DOI, or suggest a replacement.
 
 Then a second table for extracted measures: item, quoted text, location, or "not stated".
 End with the count per status and the sources the user must check by hand. Korean check-in

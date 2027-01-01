@@ -9,7 +9,7 @@ Analyze and critique technical papers for IMRaD and reproducibility checklists, 
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (5 of 10) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (9 of 10) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | yes | measured 20261006 on grok-4.7-build-fast for 1 case; see Other runtimes |
 | Gemini CLI | yes | measured 20261006 on gemini-3.8-flash; see Other runtimes |
 
@@ -159,10 +159,10 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Codex CLI | gpt-6.3-astra | `unverified-citations` | research-source-verification | 0.00 | 0.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `policy-timeline-audit` | research-coverage-chronology-audit | 0.00 | 0.50 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `method-port-matlab` | paper-method-reimplementation-check | 0.00 | 0.50 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `renumber-delete-and-move` | reference-renumber-sync | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `unverified-citations` | research-source-verification | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `policy-timeline-audit` | research-coverage-chronology-audit | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `method-port-matlab` | paper-method-reimplementation-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `renumber-delete-and-move` | reference-renumber-sync | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `creator-source-mode-missing` | bibliography-creator-export-semantics-check | 0.00 | 0.00 | 0/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `ome-calibration-series-missing` | ome-series-calibration-roundtrip-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
