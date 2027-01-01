@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [flowchart, workflow, process diagram, missing branch, dead end, loop, exit condition, exception path]
+  verified-runtimes: [codex-cli]
 ---
 
 # Flow diagram completeness check

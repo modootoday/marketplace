@@ -9,7 +9,7 @@ Reading passages that hit a measured grade level, language drills, Korean school
 | Runtime     | Supported                    | Measured on                                           |
 | ----------- | ---------------------------- | ----------------------------------------------------- |
 | Claude Code | yes                          | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | named fixture cases measured | `codex-cli 0.160.1` (`gpt-6.1-sol`) and `codex-cli 0.177.4` (`gpt-6.3-astra`); see Verify |
+| Codex CLI   | partial (8 of 15)            | `codex-cli 0.160.1` (`gpt-6.1-sol`), `0.177.4` and `0.179.0` (`gpt-6.3-astra`); see Verify |
 | Grok CLI    | untested                     | -                                                     |
 | Gemini CLI  | untested                     | -                                                     |
 
@@ -175,3 +175,23 @@ Retained valid historical regression fixtures remain held for their original fin
 | early-passage-measure-and-revise | held: unsupported execution claim              |
 
 These are maintenance checks on unchanged skill procedures and runtime metadata. They establish no new paired effect or runtime badge. Earlier evidence and held outcomes remain separate.
+
+Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `calculus-key-double-correct` | assessment-rubric-and-item-check | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `valve-quiz-import-diff` | authoring-import-fidelity-check | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `panel-safety-facilitator-guide` | course-draft-from-sme-material | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `egyptian-arabic-drill` | language-drill-coach | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `lecture-90-minute-fit` | lecture-script-timing-fit | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `mean-median-45-minute-plan` | lesson-plan-constraints | 0.25 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `biology-notes-recall-cards` | notes-to-recall-cards | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `grade3-soccer-volcano` | reading-level-calibration | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `brief-coverage-urban-heat` | requirements-coverage-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `wordsearch-and-melody-check` | rule-checked-puzzle-and-score-generation | 0.50 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `osmosis-disagreement-triage` | second-reader-grading-triage | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `homeschool-20-week-calendar` | study-calendar-allocation | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `integration-by-parts-first-error` | worked-solution-step-audit | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+
+`course-draft-from-sme-material`, `lesson-plan-constraints`, `notes-to-recall-cards`, `reading-level-calibration`, `requirements-coverage-check`, and `worked-solution-step-audit` pass cleanly (`Without < 1.00`, `With 1.00`, `2/2` fired) and earn `codex-cli` badges (`8 of 15`). The remaining 7 skills stay held.

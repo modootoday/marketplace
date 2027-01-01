@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [decision memo, recommendation, options analysis, executive summary]
+  verified-runtimes: [codex-cli]
 ---
 
 # Decision memos

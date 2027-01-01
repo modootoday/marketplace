@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [PRD, product requirements, acceptance criteria, Korean spec]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # Korean PRD

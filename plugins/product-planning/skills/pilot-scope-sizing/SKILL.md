@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [pilot sizing, scope sizing, quote, skill build, workflow size, S M L, scoping call]
+  verified-runtimes: [codex-cli]
 ---
 
 # Pilot scope sizing

@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [customer discovery, customer interview, hypothesis validation, questionnaire, demo script, B2B validation, willingness to pay]
+  verified-runtimes: [codex-cli]
 ---
 
 # Customer discovery kit

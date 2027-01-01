@@ -13,7 +13,7 @@ can check, and putting a decision on one page with the recommendation first.
 | Runtime     | Supported | Measured on                                         |
 | ----------- | --------- | --------------------------------------------------- |
 | Claude Code | yes       | 2.1.288, with the eval suite in `evals/` (see Verify) |
-| Codex CLI   | untested  | -                                                   |
+| Codex CLI   | partial (10 of 13) | 0.179.0 with gpt-6.3-astra; see Verify            |
 | Grok CLI    | untested  | -                                                   |
 | Gemini CLI  | untested  | -                                                   |
 
@@ -120,6 +120,26 @@ per arm: 0.00 without the plugin, 1.00 with it (moved 20261006).
 
 A case that already passes without the plugin stays in the suite to catch a
 regression, not as evidence that the skill helps.
+
+Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `discovery-interview-kit` | customer-discovery-kit | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `memo-for-founder` | exec-decision-memo | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `flow-missing-branches` | flow-diagram-completeness-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `thin-context-feature-idea` | idea-sparring | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `size-one-workflow` | pilot-scope-sizing | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `prd-ko-ui-copy` | prd-writing-ko | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `priority-uncertain-estimates` | prioritization-scoring | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `framing-solution-first-request` | problem-framing | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `plan-change-order-buffer` | project-plan-scope-and-schedule-check | 1.00 (open) | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `weekly-status-conflicting-sources` | project-status-rollup-from-sources | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `stories-unmeasurable-export` | requirement-to-testable-stories | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `notes-conflict-and-solution` | stakeholder-notes-to-requirements-trace | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `survey-themes-to-actions` | user-feedback-synthesis | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+
+Ten skills pass cleanly (`0.00`/`1.00`, `2/2` fired) and earn `codex-cli` badges (`10 of 13`). `project-plan-scope-and-schedule-check` passes both arms (`1.00 (open)`/`1.00`, no lift) and earns no badge; `idea-sparring` and `project-status-rollup-from-sources` stay held.
 
 ## License
 

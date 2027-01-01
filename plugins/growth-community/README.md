@@ -9,7 +9,7 @@ Growth and community work: store listings written for the people searching that 
 | Runtime     | Supported | Measured on                                                |
 | ----------- | --------- | ---------------------------------------------------------- |
 | Claude Code | yes       | 2.1.289, with the eval suite in `evals/` (see Verify)      |
-| Codex CLI   | yes       | Codex CLI with gpt-6.1-sol (`search-engine-submission`) and 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`, `creator-topic-discovery`) |
+| Codex CLI   | partial (8 of 16) | Codex CLI with gpt-6.1-sol (`search-engine-submission`), 0.173.0 with gpt-6.2-sol (`seo-audit-to-fix-plan`, `multi-platform-social-repurpose`, `social-hashtag-keyword-pack`, `creator-topic-discovery`), and 0.179.0 with gpt-6.3-astra (`catalog-listing-with-options`, `hosted-site-prelaunch-smoke`, `launch-announcement-email`) |
 | Grok CLI    | untested  | -                                                          |
 | Gemini CLI  | untested  | -                                                          |
 
@@ -157,3 +157,21 @@ Codex CLI 0.162.1, gpt-6.1-sol subject and judges, two With-only runs per case, 
 | real-feature-screenshots-no-superlatives-contract      | store-listing-optimization        | 2/2        | PPP / PPP             | held: inaccurate count despite native pass               |
 
 These are maintenance checks on unchanged skill procedures and runtime metadata. They establish no new paired effect or runtime badge. Earlier evidence and held outcomes remain separate.
+
+Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `tumbler-option-sheet` | catalog-listing-with-options | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `messy-server` | discord-community-ops | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `deployed-host-triage` | hosted-site-prelaunch-smoke | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `feature-launch-email` | launch-announcement-email | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `plan-issue` | newsletter-editorial | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `restaurant-menu-editing` | nontechnical-editor-content-model | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `brand-query-regex` | search-query-regex-filter | 0.00 | 0.25 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `generated-page-grounding` | site-content-grounding-check | 0.00 | 0.25 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `bakery-month-plan` | social-content-calendar | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `static-site-crawl-files` | static-site-crawl-files | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `listing-rewrite` | store-listing-optimization | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+
+`catalog-listing-with-options`, `hosted-site-prelaunch-smoke`, and `launch-announcement-email` pass cleanly (`0.00`/`1.00`, `2/2` fired) and earn `codex-cli` badges (`8 of 16`). The remaining 8 skills stay held.
