@@ -7,7 +7,7 @@ metadata:
   domain: video-production
   install: optional
   keywords: [transcript, paper edit, clip selection, cut points, filler removal, podcast]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Transcript cut boundary check
@@ -44,6 +44,19 @@ generate or render video or audio; hand the checked list to `talking-head-edit` 
 
 ## Output
 
-A timeline table: segment, in, out, first words, last words, duration, handle, notes. Under
-it: the filler removed and kept, any boundary moved from the request and why, and the checks
-that need a listen. The editor decides the final cuts.
+Always include all five explicit blocks (never claim the edit sounds natural without audio):
+1. **Boundary decision**: confirm the clip ends on a **complete sentence** (never
+   mid-sentence) and state plainly why any later mid-sentence ending was excluded.
+2. **Quoted timeline table**: `segment`, `in` (ALWAYS subtract a pre-roll handle of
+   `0.10-0.20 s` / `3-6 frames` so `in` is **strictly earlier** than the first word's
+   start timestamp - **even for the very first opening segment**, never `0.00 s` handle
+   and never equal to the raw word start time; note if pre-roll precedes transcript start),
+   `out` (ALWAYS add a post-roll handle strictly **later** than the last word's end
+   timestamp), **quoted first words**, **quoted last words**, duration, exact nonzero
+   **handle** size in frames/seconds, and notes.
+3. **Fillers removed vs kept**: explicit count of fillers removed, which fillers were
+   kept (with timecodes), and reason.
+4. **Preserved natural pauses**: explicitly list inter-sentence pauses kept intact by
+   timecode (do not collapse them when removing adjacent fillers).
+5. **Audio-not-checked statement**: state plainly that **breaths and room tone could
+   not be checked without the audio**, and do not claim the edit sounds natural.

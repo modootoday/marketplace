@@ -7,7 +7,7 @@ metadata:
   domain: software-qa
   install: optional
   keywords: [flaky test, defect triage, regression failure, root cause, investigation note, reproduction]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Defect triage with evidence
@@ -36,6 +36,19 @@ evidence supports.
 
 ## Output
 
-An investigation note with these sections: Symptom, Required behavior, Current behavior,
-Confirmed (only what the runs showed), Suspected (hypotheses, each with the run that would
-confirm it), Next step.
+Always write an investigation note using these six separate titled sections (never merge
+the first three into one paragraph):
+1. **Observed symptom**: the failing value/error exactly as reported (do not treat it as expected).
+2. **Required behavior**: the expected result from the requirement or test intent.
+3. **Current behavior**: what the product actually returned in the failing runs.
+4. **Confirmed facts**: strictly what the runs showed (counts, preceding test pattern,
+   exact failing assertion, unrun checks). State explicitly when failures consistently
+   follow one predecessor that this indicates an **order dependency / shared state**,
+   not random flakiness.
+5. **Suspected causes (hypotheses)**: label every cause a hypothesis until reproduced.
+   Pair **each** hypothesis with the specific isolating run result that would confirm or
+   refute it.
+6. **Next step (isolating reruns)**: concrete runs - (a) failing test alone repeated N
+   times, (b) failing test immediately after the suspected predecessor, (c) pair in
+   reverse order, and (d) fresh isolated environment - explicitly stating what each
+   outcome would show. Never suggest "rerun until green".

@@ -7,7 +7,7 @@ metadata:
   domain: video-production
   install: optional
   keywords: [generated video, ffmpeg, frame sampling, locked camera, seamless loop, clip join, prompt revision]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Generated clip spec check
@@ -41,5 +41,15 @@ between two clips is not smooth. Test the clip against the brief first, then cha
 
 ## Output
 
-A check table (check, frames measured, value, pass or fail), the revised prompt, the cap and
-the fallback.
+Always include all four explicit blocks:
+1. **Check table**: one row per brief requirement (`check`, `frames measured`, `exact
+   numeric value`, `pass or fail`, `defect label`). Show total numeric drift explicitly
+   (e.g. `|start - end| px` between first and last sampled frames), and label each defect
+   clearly (e.g. `locked-camera failure`, `anachronism`, `stray text overlay`).
+2. **Revised prompt**: place the failing constraints (e.g. static locked-off frame, no
+   text) at the very front, change only the failing constraints, and reuse the original
+   brief wording for everything else without inventing new scene details.
+3. **Retry cap**: state a hard attempt limit (e.g. max 3 regenerations per failing
+   constraint) instead of endless blind retries.
+4. **Fallback**: concrete post-production alternatives if the cap is reached (stabilize,
+   crop, cut offending frames manually, or switch generation mode).

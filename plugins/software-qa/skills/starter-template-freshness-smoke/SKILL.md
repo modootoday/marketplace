@@ -7,7 +7,7 @@ metadata:
   domain: software-qa
   install: optional
   keywords: [boilerplate, starter template, dependencies, lockfile, support policy, clean install, smoke test]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Starter template freshness smoke
@@ -25,4 +25,23 @@ Developers copy an old starter for every project and doubt whether it still inst
 
 ## Output
 
-The feature to dependency table with cut candidates, the version comparison with sources or marked unverified, the clean-directory command sequence, the first failure (or not yet run), and the dated record.
+Always structure the review using all five explicit sections:
+1. **Inputs and missing inputs**: list what was provided and explicitly ask for missing
+   files - especially the **lockfile** when only `package.json` is given - before judging
+   installability.
+2. **Feature-to-dependency table and cut candidates**: map each needed feature to its
+   supporting dependencies, and list unused dependencies tied to no needed feature strictly
+   as **cut candidates for the owner to decide** (never say "remove immediately" or decide
+   the cut yourself).
+3. **Version support status**: when no network is available, explicitly mark **every**
+   version judgement **unverified**, state that current support policies must be fetched
+   at run time, and NEVER call any version old, outdated, current, supported, or EOL from
+   memory.
+4. **Clean-directory smoke sequence (not yet run)**: state plainly that **nothing was run
+   and do NOT execute commands, report local Node/npm versions, or say whether the starter
+   builds or fails** when the premise says nothing was run. Provide exact commands to run
+   in a **fresh clean directory** (not the existing working copy): fresh copy -> install
+   from lockfile -> build -> minimal start/request check. Explicitly state to **report the
+   first failure only** and not treat later errors as separate findings.
+5. **Dated result record**: a blank template record with placeholders (`<date>`, `<node>`,
+   `<npm>`, commands, first failure) - never fill in observed local versions.

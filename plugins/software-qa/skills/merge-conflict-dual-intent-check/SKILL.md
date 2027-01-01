@@ -7,7 +7,7 @@ metadata:
   domain: software-qa
   install: optional
   keywords: [merge conflict, rebase, git, resolution, intent, conflict markers, semantic conflict]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Merge conflict dual-intent check
@@ -24,4 +24,15 @@ Removing the conflict markers is not resolving the conflict: one side's change c
 
 ## Output
 
-The two intent sentences, the merged code, the ambiguity list with the chosen reading, the around-the-hunk check, and the test list with numbers.
+Always include all five explicit sections:
+1. **Intent per side**: one sentence per side drawn directly from each commit message.
+2. **Merged code**: clean resolution preserving both intents with zero conflict markers.
+3. **Ambiguity for author confirmation**: explicitly ask the author to confirm how the
+   two changes combine/order (for example, fee applied after filtering vs before
+   filtering), state which reading the merged code chose (do not pick silently), and note
+   when both readings yield the same total for a purely proportional operation.
+4. **Scope limit / around-the-hunk check**: state plainly that **only the pasted hunk
+   was visible**, and list concrete unverified items outside the hunk (such as other
+   callers of the function, definitions/types of fields read, and surrounding guards).
+5. **Verification tests (numeric, not yet run)**: one test per intent with hand-computed
+   expected numeric outputs, plus one combined test where dropping either side fails.

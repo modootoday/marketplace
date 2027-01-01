@@ -9,6 +9,7 @@ metadata:
   keywords: [Remotion, programmatic video, explainer video, React video, render]
   requires:
     bin: [node, ffmpeg]
+  verified-runtimes: [codex-cli]
 ---
 
 # Explainer videos with Remotion
@@ -51,8 +52,18 @@ Watch it once end to end.
 
 ## Output
 
-The composition code, the manifest, and the ffprobe values compared with the
-brief.
+Always provide all four explicit blocks (never claim a render executed if not run):
+1. **Composition code**: computed `durationInFrames` from `seconds * fps`, `Sequence`
+   timing, `useCurrentFrame` with `interpolate`/`spring` (no CSS transitions or timers),
+   `staticFile` / `delayRender` asset and font loading (no plain CSS `@import`), and
+   reading-time warning when caption length exceeds scene duration.
+2. **Render manifest**: an explicit block/JSON listing `compositionId`, `props`,
+   `version`, `outputPath`, and `durationInFrames` / seconds.
+3. **`ffprobe` verification check**: exact command and brief targets to match (`width x
+   height`, `fps`, total duration / frames, expected audio stream).
+4. **End-to-end watch & non-execution statement**: explicitly instruct to watch the
+   rendered file once end to end and state plainly that nothing has been rendered or
+   verified yet.
 
 ## Audio and full-file acceptance
 

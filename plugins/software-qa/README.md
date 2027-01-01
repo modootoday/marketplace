@@ -9,7 +9,7 @@ Keep test cases aligned with change: a trace from requirement to changed behavio
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (8 of 12) | 0.160.1 (gpt-6.1-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | yes (12 of 12) | 0.160.1 (gpt-6.1-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -150,13 +150,13 @@ Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 
 | Runtime | Model | Case | Skill | Without | With | Fired | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Codex CLI | gpt-6.3-astra | `discount-review-claims` | code-change-review-verification | 0.00 | 0.50 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `checkout-total-flaky` | defect-triage-evidence | 0.00 | 0.00 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `merge-fee-and-free-items` | merge-conflict-dual-intent-check | 0.50 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `discount-review-claims` | code-change-review-verification | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `checkout-total-flaky` | defect-triage-evidence | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `merge-fee-and-free-items` | merge-conflict-dual-intent-check | 0.50 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `stale-issue-duplicate-pr` | oss-issue-pr-triage | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `perf-single-run-claim` | perf-experiment-loop | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `discount-change-cases` | qa-change-test-mapping | 0.00 | 1.00 | 2/2 | 2027-01-01 |
-| Codex CLI | gpt-6.3-astra | `starter-three-year-old` | starter-template-freshness-smoke | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `starter-three-year-old` | starter-template-freshness-smoke | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `fixture-and-mock-speedup` | test-fixture-and-mock-build | 0.50 | 1.00 | 2/2 | 2027-01-01 |
 
 ## License
