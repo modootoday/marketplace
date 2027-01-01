@@ -7,7 +7,7 @@ metadata:
   domain: data-analytics
   install: optional
   keywords: [calculator, unit conversion, reference cases, round trip, boundary values, numeric precision]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Calculator reference-case verification
