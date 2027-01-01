@@ -10,7 +10,7 @@ metadata:
   output-license: the user's own template and fonts; the skill adds no third-party content
   requires:
     bin: [node]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # OG thumbnails from HTML

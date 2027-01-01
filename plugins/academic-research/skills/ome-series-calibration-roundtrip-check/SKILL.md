@@ -7,6 +7,7 @@ metadata:
   domain: academic-research
   install: optional
   keywords: [OME-TIFF, microscopy metadata, physical pixel size, calibration, series, plane mapping]
+  verified-runtimes: [codex-cli]
 ---
 
 # OME series and calibration roundtrip check
