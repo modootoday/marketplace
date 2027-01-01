@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [webaudio, python dsp, supercollider, strudel, midi, procedural audio, foley, zero-crossing, true peak, lufs]
   output-license: "the user's own synthesized audio and DSP code; the skill adds no third-party content"
+  verified-runtimes: [codex-cli]
 ---
 
 # Programmatic Soundtrack and Foley Synthesis
