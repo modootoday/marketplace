@@ -7,7 +7,7 @@ metadata:
   domain: growth
   install: optional
   keywords: [cms, editable content, menu, admin page, non-developer, content model, permissions, owner how-to]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # An editing path the owner can actually use
@@ -19,10 +19,12 @@ skill rests on a handful of first-person reports; keep to the editors and change
 
 ## 1. Name the editors and the frequent changes
 
-Before choosing a structure, write down: who edits (owner, staff, a guest-list keeper), on
-what device, and the three most frequent changes (change a price, add a weekly item, add a
-post). Ask if the user has not said. Rare changes (a new page layout) may stay with a developer;
-say so in the plan.
+Before choosing any structure, explicitly open by listing:
+- Every named editor (for example the owner AND any named staff member) and what each
+  may change, plus the device they use (ask if unknown).
+- At least three concrete frequent changes (for example changing a price, adding or
+  replacing a weekly special, and adding or removing a dish or post).
+Rare changes (a new page layout) may stay with a developer; say so in the plan.
 
 ## 2. Content as data, layout as template
 
@@ -37,9 +39,11 @@ say so in the plan.
 ## 3. Permission
 
 Name who may edit and how they prove it. An editing page without login is a defect: add
-authentication on the server side (a hidden URL is not protection), with the smallest set of
-accounts, and keep the publish credentials out of the page source. If the data lives in a shared
-sheet, restrict the sheet's sharing instead of publishing it openly.
+authentication enforced on the **server side** (explicitly state that a hidden URL or
+obscure address is NOT protection), with the smallest set of accounts restricted ONLY to
+the named editors (plus per-editor scope if one person edits only a subset such as weekly
+specials), and keep publish credentials out of the page source. If the data lives in a
+shared sheet, restrict the sheet's sharing instead of publishing it openly.
 
 ## 4. Run the real edit
 

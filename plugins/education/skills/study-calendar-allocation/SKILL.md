@@ -7,7 +7,7 @@ metadata:
   domain: education
   install: optional
   keywords: [homeschool, pacing, calendar, textbook units, school weeks, multi-child schedule, study plan]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Study calendar allocation
@@ -47,5 +47,18 @@ work across weeks.
 
 ## Output
 
-Capacity and demand arithmetic, the shortfall or slack with and without optional blocks, the week table,
-the weekly slot grid with the conflict check, the slippage scenario and the decisions left to the user.
+Include all six sections explicitly:
+1. **Capacity and demand arithmetic**: show usable weeks (total weeks minus break weeks)
+   and capacity hours; show demand BOTH with and without optional review chapters or
+   appendices; state exact shortfall (with optionals) and exact slack in hours and weeks
+   (without optionals). Leave the choice to the parent (never drop optionals silently).
+2. **Week-by-week allocation table** keeping slack as a named buffer week.
+3. **Weekly slot grid & parent supervision check**: place shared subjects and every
+   child's extra supervised hours ONLY on parent-available days (NEVER on parent work
+   days); confirm one-child-at-a-time non-overlap explicitly. Flag when required weekly
+   study days exceed parent-available days and state how away days are handled
+   (for example independent work or a different arrangement).
+4. **One-missed-week slippage for BOTH plans**: exact hours lost, new capacity, and
+   new shortfall/slack for the plan WITH optionals AND the plan WITHOUT optionals, plus
+   what to cut first.
+5. **Decisions left to the parent** (optional chapters, away-day supervision, pace).

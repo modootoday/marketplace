@@ -7,7 +7,7 @@ metadata:
   domain: content-writing
   install: optional
   keywords: [newsletter, email newsletter, subject line, community digest, editorial calendar]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Newsletter issues
@@ -44,3 +44,18 @@ test send has been read end to end.
 
 Note opens, clicks per section and replies; drop segments nobody clicks for
 several issues.
+
+## Output
+
+Always structure a planned or drafted issue in this order (never return a flat list of
+items):
+1. **Reason for this issue & lead item**: one sentence stating the single reason this
+   issue exists, and the lead item chosen to match it.
+2. **Subject line & preview text**: concrete subject (under about 40 characters) plus
+   complementary preview text stating that reason (never "view in browser").
+3. **Issue body**: short sections (two to four sentences, **strictly ONE link or action
+   per section** - if given two blog links or items, give each link its own separate
+   heading and short section, never bundle two links inside one section) and one primary
+   call to action for the issue.
+4. **Pre-send check**: links and tracking parameters, image alt text, phone and dark-mode
+   rendering, working unsubscribe link, and an end-to-end test send.

@@ -7,7 +7,7 @@ metadata:
   domain: community
   install: optional
   keywords: [Discord server, community management, moderation, onboarding, forum channel, announcements]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Running a Discord community
@@ -52,3 +52,14 @@ announcement channel for those only, so following it is worth it.
 
 Each bot gets only the permissions its features need; review them when features
 change. Rate-limit what bots post so they do not drown people.
+
+## Output checklist
+
+For any server-cleanup or reorganization answer, address all three areas explicitly:
+1. **Channel structure**: merge or remove quiet channels and reorganize around what
+   members come to do (ask, share, get news, talk), not the team's org chart.
+2. **FAQ and stale facts**: remove changing facts (prices, versions, dates) from static
+   FAQ posts, link to where the live source resides, and set a scheduled review.
+3. **Consistent moderation**: write rules with examples, publish a fixed action ladder
+   (note, warn, timeout, ban), and keep a private moderation log with evidence so every
+   moderator takes the same action.

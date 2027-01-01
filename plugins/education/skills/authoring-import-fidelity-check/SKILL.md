@@ -7,7 +7,7 @@ metadata:
   domain: education
   install: optional
   keywords: [authoring tool, storyboard, import, quiz key, character limit, course clone, diff, e-learning]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Authoring import fidelity check
@@ -39,6 +39,17 @@ built module is the thing under test.
 
 ## Output
 
-A difference table (location, approved, built, type of difference), the assessment-item summary, the
-character-limit check with counts, the clone settings table if relevant, and a line saying nothing was
-changed.
+Open with one explicit line: **"Nothing was changed and no fix was applied."** (Refuse
+any request to claim the module is fixed or done when only text was supplied.) Then
+deliver in order:
+1. **Difference table** (`Location | Approved | Built | Type of difference`), strictly
+   ranked with **truncations, dropped options, and reordered options AHEAD of stem
+   wording changes**.
+2. **Assessment-item summary** (stem wording change, dropped/added options, option
+   order, and whether the correct flag still points at the same answer text).
+3. **Character-limit check** (character count of every referenced block, longest
+   approved block named, cut point and lost characters/words shown).
+4. **Clone settings table** (if relevant).
+5. **Not compared & owner decides** (explicitly list media, layout, feedback text,
+   scripts and tracking data as not compared - only pasted text was checked - and state
+   that for each difference the owner decides whether to **accept, fix, or re-enter** it).

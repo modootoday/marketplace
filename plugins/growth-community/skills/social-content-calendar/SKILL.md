@@ -8,6 +8,7 @@ metadata:
   install: optional
   keywords: [content calendar, social media plan, posting schedule, Instagram plan, content pillars]
   locales: [ko]
+  verified-runtimes: [codex-cli]
 ---
 
 # A month of social posts
@@ -58,5 +59,12 @@ that gets nothing after three weeks.
 
 ## Output
 
-The assumptions, the pillars with weekdays, the cadence, the dated calendar table,
-and the three numbers to record each week.
+Include all five elements explicitly:
+1. **Assumptions** (business, selling goal, hours/week, primary channel, key dates).
+2. **Pillars with fixed weekdays** (three to four themes tied to buying reasons).
+3. **Cadence fitted to hours** (explicitly match available weekly hours, e.g. 2-4 posts/week
+   for ~3 hours/week - NEVER plan daily posting when hours cannot support it).
+4. **Dated monthly calendar table** (`Date | Channel | Pillar | Format | Hook | CTA`) with at
+   least one clearly marked selling-goal post per week carrying a concrete next step (order
+   link, reservation, or store hours).
+5. **Weekly check metrics beyond likes** (saves, shares, profile visits, messages or orders).

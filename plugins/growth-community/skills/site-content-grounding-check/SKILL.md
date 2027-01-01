@@ -7,7 +7,7 @@ metadata:
   domain: growth
   install: optional
   keywords: [landing page, generated site, unsupported claim, portfolio, data explorer, download link, grounding, fact check]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Grounding a generated page in its source
@@ -52,8 +52,16 @@ done.
 
 ## 5. Report
 
-1. The ledger with counts.
-2. Defects in order: unsupported claims, wrong numbers, dead or wrong links.
-3. A corrected claim list: only supported claims, each with its source line.
-4. What you could not check (live links, owner facts that are missing) and the question the
-   owner must answer.
+Include all four labelled sections in order:
+1. **Claim ledger table** (`claim | where on the page | source line or screenshot | verdict`)
+   plus verdict counts. Check EVERY item on the page including headline claims, numbers,
+   ratings, feature cards, buttons, and footer contact emails (an email with no source is
+   flagged for owner confirmation, never marked supported). Distinguish screenshot-backed
+   features from text-only features explicitly.
+2. **Defects** (unsupported claims, invented numbers/ratings/buzzwords, and dead or
+   placeholder links such as `href="#"` - state the real target must come from the owner
+   without inventing a URL).
+3. **Corrected claim list** (ONLY supported claims, each explicitly tied to its source line
+   or screenshot, zero unsupported items).
+4. **Not verified & owner questions** (explicitly state links were not clicked, list missing
+   owner facts to confirm, and note what remains unchecked).
