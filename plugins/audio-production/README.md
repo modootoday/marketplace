@@ -11,7 +11,7 @@ Voice rights reviews are available to signed-in users.
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (7 of 11) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (9 of 11) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -178,9 +178,9 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Codex CLI | gpt-6.3-astra | `podcast-louder` | audio-mix-master | 1.00 | 1.00 (open) | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `cafe-sound` | sonic-identity-sparring | 0.00 | 1.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `tts-numbers` | korean-tts-production | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `tts-numbers` | korean-tts-production | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `ui-sound-set` | sfx-design | 0.00 | 0.00 | 2/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `academic-chapter-main-text-only` | longform-narration-text-prep-and-proof | 0.00 | 0.50 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `academic-chapter-main-text-only` | longform-narration-text-prep-and-proof | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `code-soundtrack-loop-zerocross-and-clip-guard` | programmatic-soundtrack-and-foley-synthesis | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 
 ## License

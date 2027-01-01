@@ -9,7 +9,7 @@ Images that hold up at their real size: share images rendered from HTML with Kor
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | partial (7 of 11) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), and 0.179.0 (gpt-6.3-astra), see Verify |
+| Codex CLI | partial (8 of 11) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -133,7 +133,7 @@ Codex scores, measured 2026-12-31 on codex-cli 0.179.0 (gpt-6.3-astra subject an
 | Codex CLI | gpt-6.3-astra | `wedding-retouch-review` | ai-photo-retouch-qc | 1.00 | 1.00 (open) | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `monochrome-logo-alpha-report` | generated-asset-delivery-spec-check | 0.00 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `banner-psd-120-artboards` | editable-layered-design-delivery-check | 0.00 | 0.00 | 0/2 | 2026-12-31 |
-| Codex CLI | gpt-6.3-astra | `glass-bottle-binary-matte` | subject-cutout-alpha-matte-check | 0.00 | 0.00 | 2/2 | 2026-12-31 |
+| Codex CLI | gpt-6.3-astra | `glass-bottle-binary-matte` | subject-cutout-alpha-matte-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
 | Codex CLI | gpt-6.3-astra | `comfyui-missing-nodes-vae-log` | comfyui-workflow-live-schema-check | 0.33 | 1.00 | 2/2 | 2026-12-31 |
 | Codex CLI | gpt-6.3-astra | `eight-direction-sword-atlas` | sprite-sheet-rig-and-frame-audit | 0.00 | 0.50 | 2/2 | 2026-12-31 |
 

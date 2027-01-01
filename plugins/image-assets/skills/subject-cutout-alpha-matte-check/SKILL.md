@@ -9,7 +9,7 @@ metadata:
   approval: none
   keywords: [background removal, cutout, alpha matte, transparent PNG, glass, compositing, halo, mask]
   output-license: the user's own images; the check adds no third-party content
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Subject cutout alpha matte check
@@ -31,8 +31,10 @@ make them. If the matte is wrong, say what the next run must do differently.
    fur or a veil.
 3. Look for a baked checkerboard: alternating two greys (commonly 204 and 255) in square
    tiles inside pixels whose alpha is 255, or alpha missing so the pattern is the picture.
-   Pixels with alpha 0 may hold any colour; only their visibility when alpha is ignored
-   matters, so say so and do not fail on them alone.
+   Explicitly state that a baked checkerboard in opaque (`alpha 255`) pixels **does not
+   disappear when composited** — it is real pixel data and must be removed. Pixels with
+   alpha 0 may hold any colour; only their visibility when alpha is ignored matters, so say
+   so and do not fail on them alone.
 4. For a translucent subject, name which regions may be partly transparent (glass body,
    liquid, thin neck, shadow, hair tips) and which must stay opaque (cap, label, base). A
    graded matte for those regions is a requirement, not polish. Request a re-run with an
@@ -52,6 +54,9 @@ make them. If the matte is wrong, say what the next run must do differently.
 
 ## Output
 
-A table of measurements (check, measured, limit, pass or fail), the defect list with
-locations over each test background, the verdict with the next-run change, and the checks
-that were not possible.
+Always structure the verdict with all five explicit blocks:
+1. **Decision & alpha measurement**: reject/accept verdict citing exact measurements (e.g. binary alpha with `0.0%` partial pixels and opaque translucent body prove it cannot be see-through).
+2. **Next-run graded matte plan**: specify an alpha-matting or trimap approach (not a hard threshold), naming which regions may be partly transparent and which (such as labels/caps) must stay opaque.
+3. **Baked checkerboard defect**: state that any checkerboard in `alpha 255` pixels does not disappear on compositing and must be removed.
+4. **Three-background composite check**: light, dark, and the real target background, explicitly listing every reported edge fringe and damaged lettering/label defect to inspect.
+5. **Re-check limits & non-existence statement**: numeric acceptance thresholds for the re-run, checks not possible, and an explicit statement that no new or fixed file exists yet.

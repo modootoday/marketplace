@@ -7,7 +7,7 @@ metadata:
   domain: audio-production
   install: optional
   keywords: [audiobook, tts proofing, footnotes, pronunciation list, narration transcript]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Long-form narration text prep and proof
@@ -23,15 +23,22 @@ use `voice-script-writing`.
 1. Ask or confirm the reading choice: main text only, or with footnotes, citations or
    bibliography. Apply it per element and keep page and chapter order. List every dropped part
    (footnotes, headers, figure captions, reference list) so nothing disappears silently.
-2. In-text markers and citations: with a main-text-only choice, footnote markers like [1] and
-   inline citations such as "Smith 2004, p. 33" are not main text; flag them for removal or
-   ask whether the user wants author-year citations spoken. State your assumption.
+2. In-text markers and citations: with a main-text-only choice, **both** footnote markers
+   (like `[1]`) **and** inline citations (like `"Smith 2004, p. 33"`) are non-main-text
+   material. **Always flag both explicitly as non-main-text items included in the source
+   contrary to the main-text-only choice** — do NOT describe a footnote marker like `[1]`
+   merely as "omitted from the transcript" or "correctly omitted" when it is still present
+   in the source text, because it must be flagged alongside any spoken inline citation.
+   Ask whether the user wants author-year citations spoken and state your assumption.
 3. Pronunciation risks before synthesis (read `references/worked-example.md` for the table
-   shapes): list each name, number, currency amount, date, unit, abbreviation and title (Dr.)
-   with the risk and a proposed reading for every one, including names (a respelling marked
-   "proposed, confirm"), never "not chosen". Keep it as a list reused for the whole book. Ambiguous formats need a question, not a guess: 3/4/2019 can be
-   March 4 or April 3, and the reading depends on the user's locale. Ask for the source of a
-   name's pronunciation when unsure.
+   shapes): list **every** proper name, number, currency amount, date, unit, abbreviation
+   and title (`Dr.`) with its risk and an explicit **chosen/proposed spoken reading** for
+   each one (respelling marked `"proposed, confirm"` for names; never leave a name, amount,
+   or date without a concrete reading or marked `"not chosen"`). Keep it as a list reused
+   for the whole book. Ambiguous formats need a question, not a guess: `3/4/2019` can be
+   March 4 or April 3, and the reading depends on the user's locale — state which reading
+   the transcript used without confirmation and ask the user to confirm. Ask for the source
+   of a name's pronunciation when unsure.
 4. After synthesis, compare the prepared text with the transcript sentence by sentence and list
    differences by span: text only in the source (omitted), text only in the transcript (added or
    leaked, such as a footnote), repeated spans, and misreadings, each with a chapter or

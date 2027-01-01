@@ -7,7 +7,7 @@ metadata:
   domain: academic-research
   install: optional
   keywords: [literature survey, chronology, coverage gaps, policy timeline, claim source table]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Coverage and chronology audit
@@ -25,15 +25,24 @@ rules, and real and fictional or same-name people mixed.
 3. Give every item a date and a source, then sort by date. Mark the earliest known source,
    and say when an earlier one might exist.
 4. Separate the categories that get blurred: proposed versus enacted versus in effect
-   (each has its own date), claim versus finding, commentary versus policy, real versus
-   fictional, and people or works that share a name.
-5. Check the period for holes: a stretch with no items, an item known to be central that is
-   absent, an outcome after the last item (exemption, reversal, suspension).
+   (each keeps its own separate dated entry or field), claim versus finding, commentary or
+   opinion articles versus policy or enacted rules, real versus fictional, and people or
+   works that share a name.
+5. Check the period for holes: empty early or middle sub-periods inside the requested window,
+   an item known to be central that is absent, outcomes after the last item (exemptions,
+   amendments, reversals, or suspensions), and whether each single-source item still lacks a
+   second independent source.
 6. Report the coverage gaps and the searches or sources not tried, so the reader knows
    what the list does not show.
 
 ## Output
 
-A claim-source table (date, item, status, source or "source needed"), then the gap list and
-the searches not run. Do not fill a gap from memory; write it as "to search". When no search was possible, say in
-one sentence that nothing in the list has been verified against a source.
+Provide three explicit sections in every audit:
+1. A claim-source table (date in chronological order, item, status/category, source or
+   `"source needed"`). When no search was possible, state in one sentence that nothing in the
+   list has been verified against a source, and do not invent sources or dates.
+2. **Coverage gaps**: list empty sub-periods in the stated window, post-final-item outcomes
+   (exemptions, later changes, reversals, or suspensions), and the missing second independent
+   source for each single-source entry.
+3. **Searches and sources not tried**: list the registries, databases, or primary records not
+   checked. Do not fill a gap from memory; write it as `"to search"`.
