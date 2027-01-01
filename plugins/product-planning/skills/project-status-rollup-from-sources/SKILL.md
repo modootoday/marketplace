@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [weekly status, project report, epic history, ticket tracker, cross-system brief, status rollup]
+  verified-runtimes: [codex-cli]
 ---
 
 # Project status rollup from sources
@@ -43,8 +44,19 @@ shows its evidence and its gaps.
 
 ## Output
 
-Header, written out in the body: window (start to end dates), sources queried, sources
-unavailable. Then done, in progress, blocked and slipped sections, each item with its link or
-id, date and change since last time; a conflicts section holding every disputed item; and what
-to confirm with whom. Add no figures or items beyond the sources. Keep it short enough to read
-before a meeting.
+Write out every section below explicitly and add zero items or figures beyond the sources:
+1. **Header**: `Window` (exact start to end dates), `Sources queried`, and `Sources
+   unavailable` (explicitly naming what stays unverified because of each unavailable
+   source, for example merge history or deployment/release status). Say `"no previous
+   report supplied"` rather than claiming a previous report was unavailable if the user
+   simply did not provide one.
+2. **Status sections**: separate `Done`, `In progress`, `Blocked`, and `Slipped`
+   headings (write `"None evidenced"` when empty). Every item carries its ticket id or
+   source and exact date. NEVER list a conflicting item under `Done` - put it only in
+   `Conflicts`.
+3. **Scope / Epic changes**: exact prior count, current count, delta, and exact date of
+   each change.
+4. **Conflicts**: every disputed item with both statements, source, date, which is newer,
+   and an explicit **question asking who can confirm the real current state** (do NOT
+   silently assign confirmation responsibility to people merely named in the ticket or
+   chat message).

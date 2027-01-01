@@ -7,7 +7,7 @@ metadata:
   domain: growth
   install: optional
   keywords: [regex, RE2, search console, query filter, brand queries, segmentation, lookahead]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Regex filters for search queries
@@ -42,21 +42,28 @@ test set you have.
 
 ## 4. Test table
 
-Give a table of at least 10 queries: query | expected | pattern result | reason. Include every
-example the user gave, plus near misses you add: a substring hit, a word-order change, a query
-with the term in the middle, and one with extra characters. Evaluate each row by reading the
-pattern, and mark any row where the pattern disagrees with the expectation; fix the pattern
-or flag the row. If you can run a regex engine, run it, and say which; if not, say the table
-was traced by hand.
+Give a table of **at least 10 queries**: `query | expected | pattern result | reason`.
+Include every example the user gave, plus near misses you add: a substring hit inside a
+longer word, a word-order change, a query with the term in the middle, and one with extra
+characters (plural or comparison phrasing). Evaluate EVERY row against the exact pattern
+and fix the pattern if any row disagrees. Explicitly state whether the table was **traced
+by hand** or run in a named regex engine.
 
 ## 5. Risks
 
-List false positives (matches that should not) and false negatives (misses) that the sample
-cannot expose: substring hits inside longer words, other brands containing the string, word
-order, spelling variants not in the sample, queries in other scripts. Say the filter should be
-rechecked against a real export of top queries before it is used for reporting.
+- **Substring risk**: explain explicitly why anchoring is required (an unanchored pattern
+  matches inside longer words or unrelated brand names).
+- **Beyond-sample false positives and false negatives**: list unlisted typos, plural or
+  comparison phrases the exclude filter may miss, word-order variations, and other scripts.
+- **Real data check**: state that the filter must be rechecked against a real export of top
+  queries before using it for reporting.
 
 ## 6. Deliver
 
-The pattern or the ordered pair of filters (with the include or exclude setting for each), the
-test table, the risks, and the dialect you assumed.
+In order:
+1. Regex dialect stated first (for Search Console: **RE2**, no lookahead, lookbehind or
+   backreferences) plus the anchoring choice.
+2. Pattern or ordered pair of filters (using a second `"doesn't match regex"` filter or
+   explicit alternation, NEVER negative lookahead).
+3. Test table of at least 10 queries + whether traced by hand or executed.
+4. Substring, false-positive and false-negative risks + real-export recheck note.

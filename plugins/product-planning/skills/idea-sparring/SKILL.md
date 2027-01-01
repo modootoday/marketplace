@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [brainstorm, ideation, sparring, what to try first]
+  verified-runtimes: [codex-cli]
 ---
 
 # Idea sparring
@@ -21,12 +22,14 @@ fewer options, each argued against, and one recommendation the user can test.
 
 ## Thin context: ask, do not list
 
-Ask 3 to 5 questions, numbered. Each must be one whose answer would change which
-option is right: the goal and how it will be measured, who the users are, what
-they value, the hard constraint (budget, staff, abuse risk, deadline). Skip
-questions whose answer would not change the recommendation.
+Ask **strictly 3 to 5 numbered questions** (count them before sending; one question per
+number, never pack sub-questions that push the count above 5). Each must change which
+option is right: the goal and how it will be measured, who the users are, what they
+value, and the hard constraint (budget, staff, abuse risk, deadline). Skip questions
+whose answer would not change the recommendation.
 
-Do not list ideas yet. At most one sentence saying why the answers matter.
+Include **zero feature ideas, zero design options, and zero commitment to any design**.
+At most one short framing sentence explaining why the answers matter.
 
 ## Enough context: diverge, argue, converge
 

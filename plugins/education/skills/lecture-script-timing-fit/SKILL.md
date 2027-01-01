@@ -7,7 +7,7 @@ metadata:
   domain: education
   install: optional
   keywords: [lecture timing, slides, speaking rate, words per minute, script, activity time, overrun]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Lecture script timing fit
@@ -42,5 +42,19 @@ the number.
 
 ## Output
 
-The rate used and why, the timing table with totals, the overrun, the flagged slides, the cut list with
-saved minutes and the new total, and the run-through recommendation.
+Include all six elements explicitly:
+1. **Assumed speaking rate** (wpm) and note to confirm by timing one page aloud.
+2. **Timing table per section** (`Section/Slides | Words | Spoken min | Min/slide |
+   Activity min | Section total`) plus grand total vs allotted time and exact overrun.
+3. **Flagged long sections/slides** (highest min/slide above deck average).
+4. **Cut table closing the overrun**:
+   `Section/Slides | Cut amount (words/slides) | Minutes saved | Running total saved |
+   Where cut content goes (speaker notes/handout/later session) | Learning-goal check`
+   Every single cut row MUST fill in a concrete destination (`speaker notes`, `handout`,
+   or `later session`) - never leave a cut row without a destination. Verify running total
+   saved >= overrun so the new total is `<= allotted time`. Mark every cut as safe vs
+   touches a goal and ask the lecturer to confirm core goals are untouched.
+5. **Activity-time option** (note shortening activities as an option, not a decision).
+6. **Lecturer decides & timed run-through**: leave final cuts to the lecturer and
+   recommend ONE timed run-through of the cut version, explicitly noting that speaking
+   rate varies with **pauses and audience**.

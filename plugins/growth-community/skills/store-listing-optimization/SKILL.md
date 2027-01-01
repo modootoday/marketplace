@@ -7,6 +7,7 @@ metadata:
   domain: growth
   install: optional
   keywords: [store listing, ASO, Chrome Web Store listing, app store screenshots, listing copy]
+  verified-runtimes: [codex-cli]
 ---
 
 # Store listings that convert
@@ -45,3 +46,12 @@ Every claim is true today; required disclosures (data use, pricing, AI use) are
 present; no keyword lists, competitor names or misleading images, which stores
 reject or demote. Measure with the store's own analytics (impressions to
 installs) before and after, over the same length of time.
+
+## Short description rewrite output
+
+When asked to rewrite a store short description, include:
+1. **Rewritten short description**: ONE plain, outcome-focused line containing the main
+   search phrase **exactly once**, with ZERO superlatives and ZERO keyword lists.
+2. **What was removed and why**: list the dropped superlatives/keyword stuffing and
+   explicitly state that stores penalise, demote or reject unprovable claims and keyword
+   stuffing.

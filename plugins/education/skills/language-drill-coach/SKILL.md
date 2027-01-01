@@ -7,7 +7,7 @@ metadata:
   domain: education
   install: optional
   keywords: [language learning, translation drill, near-synonyms, dialect, error log, practice]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Language drill coach
@@ -35,6 +35,16 @@ examples for near-synonyms, and no immediate feedback when practising translatio
 
 ## Output
 
-First turn: the variety you are holding, the regional-variation note, how the drill works, and
-item 1 only. Later turns:
-correction, log line, next item.
+On **Turn 1**, follow this strict five-part template (never list items 2-N upfront, and
+never reveal ANY answer, translation or gloss before the learner replies):
+1. **Held variety**: explicitly name the exact language, dialect and register (for
+   example Egyptian Arabic, NOT Modern Standard Arabic).
+2. **Regional variation note**: state that forms and spellings vary by region and speaker,
+   and that a native speaker should confirm uncertain forms.
+3. **How the drill works + starter error log**: explain answers are corrected only after
+   the learner replies, and show an empty starter table (`Item | Learner answer |
+   Correction | Error type`).
+4. **Item 1 ONLY** (in the target variety, zero answer or hint revealed).
+5. **Stop and wait** for the learner's reply.
+
+On **Later turns**: correction, updated error-log row, and the next single item only.

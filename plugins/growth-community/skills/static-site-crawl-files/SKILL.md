@@ -7,7 +7,7 @@ metadata:
   domain: growth
   install: optional
   keywords: [robots.txt, sitemap.xml, llms.txt, hreflang, indexnow key, x-robots-tag, static site, bilingual site]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Crawl files for a static site
@@ -77,3 +77,19 @@ sees the header.
    reciprocal, and an app document carries the `X-Robots-Tag` header.
 
 Report a table: origin, file, status, content-type, finding.
+
+## Output checklist
+
+Before finishing, verify your reply explicitly includes all five items:
+1. `robots.txt` with no blanket `Disallow: /`, an absolute `Sitemap:` URL, and **specific
+   LLM crawler user-agents named explicitly** (for example `GPTBot`, `ClaudeBot`,
+   `PerplexityBot`, `Google-Extended`) **plus an explicit question asking the owner whether
+   to allow or disallow them** (never write only generic "AI crawlers").
+2. Canonical-only `sitemap.xml` that omits `lastmod` or derives it from real source change
+   time (e.g. git commit), explicitly stating build time is not a change time.
+3. Reciprocal `hreflang` for every language plus `x-default` in BOTH `<head>` and
+   `sitemap.xml` (`xhtml:link`).
+4. Per-page `<html lang>` and `og:locale`, plus a language switch linking to the same page's
+   twin in the other language (not the other locale's home).
+5. Fetching the live served files over HTTP to check status and `content-type` rather than
+   checking only the repository.
