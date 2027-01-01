@@ -9,7 +9,7 @@ Video work that can be executed and verified: briefs and storyboards someone els
 | Runtime | Supported | Measured on |
 | --- | --- | --- |
 | Claude Code | yes | 2.1.289, with the eval suite in `evals/` (see Verify) |
-| Codex CLI | yes | Codex CLI with gpt-6.1-sol, 0.173.0 with gpt-6.2-sol (`video-brief-storyboard`, `audiovisual-render-self-qa-loop`), and 0.177.4 with gpt-6.3-astra (`manim-math-animation-verification`, `ffmpeg-mastering-and-multiformat-assembly`, `beat-and-melody-driven-multicam-cut`, `saas-screen-capture-to-launch-video`, `sports-and-action-video-trajectory-overlay`, `video-podcast-multicam-diarization-cut`, `documentary-motion-map-and-archival-timeline`); see Verify |
+| Codex CLI | partial (12 of 19) | 0.160.1 (gpt-6.1-sol), 0.173.0 (gpt-6.2-sol), 0.177.4 and 0.179.0 (gpt-6.3-astra), see Verify |
 | Grok CLI | untested | - |
 | Gemini CLI | untested | - |
 
@@ -239,6 +239,19 @@ Codex scores, measured 2026-12-15 (Wave 9) on `codex-cli 0.177.4` (`gpt-6.3-astr
 | Codex CLI | gpt-6.3-astra | `sports-monocular-homography-and-audio-cue` | sports-and-action-video-trajectory-overlay | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 | Codex CLI | gpt-6.3-astra | `podcast-multicam-vfr-bleed-and-crosstalk` | video-podcast-multicam-diarization-cut | 0.00 | 1.00 | 2/2 | 2026-12-15 |
 | Codex CLI | gpt-6.3-astra | `docu-map-projection-citation-and-quarantine` | documentary-motion-map-and-archival-timeline | 0.00 | 1.00 | 2/2 | 2026-12-15 |
+
+Codex scores, measured 2027-01-01 on codex-cli 0.179.0 (gpt-6.3-astra subject and judge, 3 votes):
+
+| Runtime | Model | Case | Skill | Without | With | Fired | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex CLI | gpt-6.3-astra | `roman-market-locked-shot` | generated-video-clip-spec-check | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `bird-beak-long-narration` | lipsync-viseme-timeline-check | 0.00 | 0.50 | 1/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `three-scene-durations` | remotion-explainer | 0.25 | 0.75 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `rabbit-train-timeline` | scripted-code-animation-verification | 0.00 | 0.50 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `webseries-reference-sheet-drift` | subject-continuity-reference-sheet-check | 0.00 | 1.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `subtitle-offset-heldout` | subtitle-media-timebase-check | 1.00 | 1.00 (open) | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `podcast-clip-incomplete-end` | transcript-cut-boundary-check | 0.00 | 0.00 | 2/2 | 2027-01-01 |
+| Codex CLI | gpt-6.3-astra | `subtitles-from-whisper` | tts-subtitle-sync | 0.00 | 0.00 | 2/2 | 2027-01-01 |
 
 ## License
 
