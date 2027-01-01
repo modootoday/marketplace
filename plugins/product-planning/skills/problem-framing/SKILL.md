@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [problem statement, framing, feature request, goal, success metric]
+  verified-runtimes: [codex-cli]
 ---
 
 # Problem framing

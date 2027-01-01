@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [business analysis, requirements, traceability, stakeholder notes, transcript, legacy documents, open questions]
+  verified-runtimes: [codex-cli]
 ---
 
 # Stakeholder notes to requirements, with a trace

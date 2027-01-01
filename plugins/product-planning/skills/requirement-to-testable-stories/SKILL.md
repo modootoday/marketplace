@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [user stories, acceptance criteria, Given When Then, requirements, tickets, dependencies, testable, business analysis]
+  verified-runtimes: [codex-cli]
 ---
 
 # Requirement to testable stories

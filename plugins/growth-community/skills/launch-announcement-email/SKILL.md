@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [launch email, product launch, announcement email, email marketing, subject line]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Launch announcement email

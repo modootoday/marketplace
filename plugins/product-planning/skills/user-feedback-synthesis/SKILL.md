@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [user feedback, support tickets, reviews, interview notes, themes, voice of customer]
+  verified-runtimes: [codex-cli]
 ---
 
 # User feedback synthesis

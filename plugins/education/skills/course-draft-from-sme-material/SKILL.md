@@ -8,7 +8,7 @@ metadata:
   install: optional
   keywords: [instructional design, facilitator guide, storyboard, subject matter expert, content gaps, session timing]
   locales: [ko]
-  verified-runtimes: [claude-code]
+  verified-runtimes: [claude-code, codex-cli]
 ---
 
 # Course draft from SME material

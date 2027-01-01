@@ -7,6 +7,7 @@ metadata:
   domain: product-planning
   install: optional
   keywords: [prioritization, RICE, backlog, ranking, roadmap, scoring]
+  verified-runtimes: [codex-cli]
 ---
 
 # Prioritization scoring
